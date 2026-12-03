@@ -11,6 +11,10 @@ Das Dashboard zeigt:
 
 > Informationsübersicht ohne Anspruch auf Vollständigkeit, keine Rechtsberatung.
 
+![Dashboard mit Kennzahlen, Weltkarte und Tabellen zu geltenden und geplanten Regelungen (Datenstand 03.12.2026)](docs/screenshot.png)
+
+*Datenstand des Screenshots: 03.12.2026*
+
 ## Installation
 
 In Claude Code:
