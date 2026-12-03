@@ -1,0 +1,65 @@
+{
+  "erstellt_am": "2026-12-03",
+  "beschreibung": "CIRCIA (USA) als nicht berücksichtigte Regelung aufnehmen (Betreiberpflicht, keine Produktregulierung)",
+  "aenderungen": [
+    {
+      "aktion": "hinzufuegen",
+      "begruendung": "Neuer Eintrag für CIRCIA (USA), damit er unter „Nicht berücksichtigte Regelungen“ erscheint. Gesetz seit 15.03.2022 in Kraft; die Meldepflichten gelten erst ab der Final Rule der CISA, die zum 03.12.2026 nicht veröffentlicht ist, daher Status 'verabschiedet'. Meldepflicht für Unternehmen, keine Anforderung an Produkte, daher Anwendbarkeit 'nein'.",
+      "belege": [
+        "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia",
+        "https://www.govinfo.gov/content/pkg/FR-2024-04-04/html/2024-06526.htm",
+        "https://www.federalregister.gov/documents/2024/04/04/2024-06526/cyber-incident-reporting-for-critical-infrastructure-act-circia-reporting-requirements",
+        "https://www.govinfo.gov/content/pkg/FR-2026-05-26/html/2026-10417.htm",
+        "https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=1670-AA04",
+        "https://www.law.cornell.edu/uscode/text/6/681b"
+      ],
+      "eintrag": {
+        "id": "us-circia",
+        "name": "Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA)",
+        "kurzname": "CIRCIA",
+        "jurisdiktion": "Vereinigte Staaten",
+        "laender": [
+          {"iso3": "USA", "iso_n3": "840", "name": "Vereinigte Staaten", "name_en": "United States"}
+        ],
+        "status": "verabschiedet",
+        "verbindlichkeit": "pflicht",
+        "anwendbarkeit_industriemaschinen": "nein",
+        "begruendung_anwendbarkeit": "Meldepflicht für Unternehmen (Covered Entities) zu Cybervorfällen und Lösegeldzahlungen, die ihre eigenen Systeme betreffen. Es gibt keine Anforderungen an Hardware- oder Softwareprodukte, keine Konformitätsbewertung und kein Label. Maschinenhersteller können nach dem Regelungsentwurf als Unternehmen erfasst sein (geplanter 6 CFR 226.2(b)(3)(ii) „Machinery manufacturing“), aber nicht ihre Produkte.",
+        "geltungsbereich": "Covered Entities in den Sektoren kritischer Infrastruktur. Wer erfasst ist, legt die CISA per Verordnung fest. Nach dem Regelungsentwurf (6 CFR Part 226) sind das Unternehmen über der Kleinunternehmensgrenze der SBA (je NAICS-Code) sowie Unternehmen, die sektorbezogene Kriterien erfüllen. Dazu zählen im Sektor Critical Manufacturing Primärmetall-, Maschinen-, Elektro- und Fahrzeugbau.",
+        "kernpflichten": [
+          "Meldung erheblicher Cybervorfälle (Covered Cyber Incidents) an die CISA spätestens 72 Stunden, nachdem das Unternehmen den Vorfall mit hinreichendem Grund annimmt",
+          "Meldung von Lösegeldzahlungen nach Ransomware-Angriffen an die CISA spätestens 24 Stunden nach der Zahlung",
+          "Pflichten gelten erst ab dem Stichtag der Final Rule der CISA"
+        ],
+        "stichtage": [
+          {"datum": "2022-03-15", "ereignis": "Gesetz unterzeichnet (Pub. L. 117-103, kodifiziert in 6 U.S.C. 681–681g)"},
+          {"datum": "2024-04-04", "ereignis": "Regelungsentwurf (NPRM) der CISA veröffentlicht (89 FR 23644, 6 CFR Part 226)"},
+          {"datum": "2025-10-04", "ereignis": "Gesetzliche Frist für die Final Rule verstrichen, ohne dass sie veröffentlicht wurde"},
+          {"datum": "2026-06-15", "ereignis": "Town Halls der CISA zu Umfang und Aufwand des Entwurfs (15.–18.06.2026, 91 FR 30498)"}
+        ],
+        "quelle": "https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia",
+        "geprueft_am": "2026-12-03",
+        "hinweis": "Stand 03.12.2026: Eine Final Rule ist nicht im Federal Register veröffentlicht; laut CISA wird weiter daran gearbeitet. Bis die Final Rule gilt, besteht keine Meldepflicht. Die Unified Agenda (RIN 1670-AA04) plante die Final Rule für 09/2026; dieser Termin ist verstrichen. Die Town Halls 2026 dienten dazu, Umfang und Aufwand des Entwurfs zu verringern; Kriterien und Fristen können sich also noch ändern. Betreiberpflicht, keine Produktregulierung.",
+        "en": {
+          "name": "Cyber Incident Reporting for Critical Infrastructure Act of 2022 (CIRCIA)",
+          "kurzname": "CIRCIA",
+          "jurisdiktion": "United States",
+          "begruendung_anwendbarkeit": "Reporting obligation for companies (covered entities) on cyber incidents and ransom payments affecting their own systems. There are no requirements for hardware or software products, no conformity assessment and no label. Under the proposed rule, machinery manufacturers may be covered as companies (proposed 6 CFR 226.2(b)(3)(ii) \"Machinery manufacturing\"), but not their products.",
+          "geltungsbereich": "Covered entities in critical infrastructure sectors. CISA defines who is covered by regulation. Under the proposed rule (6 CFR Part 226), this means entities above the SBA small business size standard (per NAICS code) and entities meeting sector-based criteria. In the Critical Manufacturing sector these include primary metal, machinery, electrical equipment and transportation equipment manufacturing.",
+          "kernpflichten": [
+            "Report covered cyber incidents to CISA no later than 72 hours after the entity reasonably believes the incident has occurred",
+            "Report ransom payments after ransomware attacks to CISA no later than 24 hours after payment",
+            "Obligations apply only from the effective date of CISA's final rule"
+          ],
+          "stichtage": [
+            "Act signed into law (Pub. L. 117-103, codified at 6 U.S.C. 681–681g)",
+            "CISA notice of proposed rulemaking (NPRM) published (89 FR 23644, 6 CFR Part 226)",
+            "Statutory deadline for the final rule passed without it being published",
+            "CISA town halls on the scope and burden of the proposal (15–18 June 2026, 91 FR 30498)"
+          ],
+          "hinweis": "As of 3 December 2026: no final rule has been published in the Federal Register; according to CISA, work on it continues. Until the final rule takes effect, there is no reporting obligation. The Unified Agenda (RIN 1670-AA04) projected the final rule for 09/2026; that date has passed. The 2026 town halls aimed at reducing the scope and burden of the proposal, so criteria and deadlines may still change. Operator obligation, not product regulation."
+        }
+      }
+    }
+  ]
+}
