@@ -38,7 +38,7 @@ EN_TEXTFELDER = ["name", "kurzname", "jurisdiktion", "begruendung_anwendbarkeit"
 # Anerkennung über Abkommen: Länder, in denen Konformität mit EU-Maschinenverordnung (mvo)
 # bzw. CRA (cra) über ein Abkommen oder eine Anerkennungsregelung Marktzugang verschafft.
 ART = {"gleiches_recht", "gegenseitige_anerkennung", "zollunion", "einseitige_anerkennung",
-       "konformitaetsbewertung", "assoziierung"}
+       "konformitaetsbewertung", "assoziierung", "nationale_regelung"}
 ABDECKUNG = {"ja", "teilweise", "nein", "offen"}
 ANERKENNUNG_PFLICHT = ["id", "abkommen", "kurzname", "art", "laender", "abdeckung", "stichtage",
                        "quelle", "geprueft_am"]
@@ -55,6 +55,9 @@ MELDUNGEN_EN = [
     (r"ungültige art '(.*?)'", r"invalid art '\1'"),
     (r"abdeckung\.(\w+)\.stufe muss eines von (.*) sein", r"abdeckung.\1.stufe must be one of \2"),
     (r"abdeckung\.(\w+)\.begruendung ist leer", r"abdeckung.\1.begruendung is empty"),
+    (r"abdeckung\.(\w+)\.legal_frage ist leer \(Feld weglassen oder Frage angeben\)",
+     r"abdeckung.\1.legal_frage is empty (omit the field or state the question)"),
+    (r"en\.legal_frage\.(\w+) fehlt", r"en.legal_frage.\1 missing"),
     (r"bei art 'konformitaetsbewertung' genügt EU-Konformität nicht; abdeckung\.(\w+)\.stufe muss 'nein' "
      r"oder 'offen' sein \(Umfang in der Begründung nennen\)",
      r"with art 'konformitaetsbewertung' EU compliance is not enough; abdeckung.\1.stufe must be 'nein' or "
@@ -123,6 +126,9 @@ def validiere_anerkennungen(daten, fehler, warnungen):
                 fehler.append(f"{ref}: abdeckung.{k}.stufe muss eines von {sorted(ABDECKUNG)} sein")
             if not str(abd.get("begruendung", "")).strip():
                 fehler.append(f"{ref}: abdeckung.{k}.begruendung ist leer")
+            # Optionales Zusatzmerkmal: durch die Rechtsabteilung zu klären (konkrete Frage, jede Stufe möglich)
+            if "legal_frage" in abd and not str(abd.get("legal_frage") or "").strip():
+                fehler.append(f"{ref}: abdeckung.{k}.legal_frage ist leer (Feld weglassen oder Frage angeben)")
             # Stufe beschreibt, ob EU-Konformität Marktzugang verschafft. Reine Prüfstellen-MRAs tun das nicht.
             if a.get("art") == "konformitaetsbewertung" and abd.get("stufe") in ("ja", "teilweise"):
                 fehler.append(f"{ref}: bei art 'konformitaetsbewertung' genügt EU-Konformität nicht; "
@@ -150,6 +156,9 @@ def validiere_anerkennungen(daten, fehler, warnungen):
         for k in ("mvo", "cra"):
             if not str((en.get("abdeckung") or {}).get(k, "")).strip():
                 fehler.append(f"{ref}: en.abdeckung.{k} (Begründung) fehlt")
+            if (a.get("abdeckung") or {}).get(k, {}).get("legal_frage") and \
+                    not str((en.get("legal_frage") or {}).get(k, "")).strip():
+                fehler.append(f"{ref}: en.legal_frage.{k} fehlt")
         if len(en.get("stichtage", [])) != len(a.get("stichtage", [])):
             fehler.append(f"{ref}: en.stichtage muss je Stichtag einen Ereignistext enthalten")
 

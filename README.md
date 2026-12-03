@@ -39,7 +39,7 @@ claude --plugin-dir <path to the cloned repository>
 | Command | Effect |
 |---|---|
 | `/cra-map country <country>` | All recorded regulations for a country as a list with links to the sources (e.g. `/cra-map country Germany`, `/cra-map country UK`, `/cra-map country CHE`) |
-| `/cra-map agreements [machinery\|cra]` | Countries outside the EU where compliance with the Machinery Regulation and/or the CRA gives market access via agreements (EEA, customs union with Türkiye, etc.). Also available in the dashboard as map views, e.g. `?ansicht=mvo` |
+| `/cra-map agreements [machinery\|cra]` | Countries outside the EU where compliance with the Machinery Regulation and/or the CRA gives market access via agreements (EEA, customs union with Türkiye, etc.). Also available in the dashboard as map views, e.g. `?ansicht=mvo`. Cases marked "⚖ Legal review" carry a concrete question for the legal department (hatched in red on the map) |
 | `/cra-map pdf [regulations\|machinery\|cra]` | Export map, key figures and tables as PDF (A4 landscape) via headless Edge/Chrome. The dashboard also has a "PDF / Print" button |
 | `/cra-map agreements refresh` | Research the agreements again and present changes for approval |
 | `/cra-map refresh` | Full update: check all entries, search for new initiatives, present changes for approval, apply them, render and update the published dashboard |

@@ -1,0 +1,557 @@
+{
+  "erstellt_am": "2026-12-03",
+  "beschreibung": "Kandidaten gegen Primärquellen geprüft; Zusatzmerkmal „Durch Legal zu klären“ gesetzt",
+  "aenderungen": [
+    {
+      "aktion": "aendern",
+      "bereich": "anerkennungen",
+      "id": "eea-abkommen",
+      "begruendung": "Legal klären: mögliche Lücke ab 20.01.2027, falls der EWR-Beschluss bis dahin nicht in Kraft ist",
+      "belege": [
+        "https://www.efta.int/eea-lex/32023r1230"
+      ],
+      "felder": {
+        "abdeckung": {
+          "mvo": {
+            "stufe": "offen",
+            "begruendung": "Übernahme durch Beschluss Nr. 171/2025 des Gemeinsamen EWR-Ausschusses beschlossen; in Kraft erst, wenn alle drei Staaten ihre verfassungsrechtlichen Anforderungen erfüllt haben (Art. 103 EWR-Abkommen). Danach gilt die Verordnung dort wie in der EU.",
+            "legal_frage": "Dürfen Maschinen, die ab 20.01.2027 nur nach Verordnung (EU) 2023/1230 bewertet und CE-gekennzeichnet sind, in Norwegen, Island und Liechtenstein in Verkehr gebracht werden, solange Beschluss Nr. 171/2025 des Gemeinsamen EWR-Ausschusses noch nicht in Kraft ist?"
+          },
+          "cra": {
+            "stufe": "nein",
+            "begruendung": "Von den EWR/EFTA-Staaten noch in Prüfung; kein Beschluss des Gemeinsamen EWR-Ausschusses."
+          }
+        },
+        "en": {
+          "abkommen": "Agreement on the European Economic Area (EEA)",
+          "kurzname": "EEA Agreement",
+          "abdeckung": {
+            "mvo": "Incorporation adopted by EEA Joint Committee Decision No 171/2025; enters into force only once all three states have fulfilled their constitutional requirements (Art. 103 EEA Agreement). The regulation then applies there as in the EU.",
+            "cra": "Still under scrutiny by the EEA EFTA States; no EEA Joint Committee decision."
+          },
+          "stichtage": [
+            "Decision No 171/2025 incorporating the Machinery Regulation",
+            "Publication of the decision (OJ L 2025/2107)"
+          ],
+          "hinweis": "Norway: consent bill Prop. 7 LS (2026–2027) in progress. If the decision has not entered into force by 20 January 2027, there will be a gap. EEA-Lex notes that the page may not be up to date.",
+          "legal_frage": {
+            "mvo": "May machinery assessed and CE-marked solely under Regulation (EU) 2023/1230 be placed on the market in Norway, Iceland and Liechtenstein from 20 January 2027 while EEA Joint Committee Decision No 171/2025 has not yet entered into force?"
+          }
+        }
+      }
+    },
+    {
+      "aktion": "hinzufuegen",
+      "bereich": "anerkennungen",
+      "begruendung": "Schweiz: MRA-Kapitel Maschinen nicht aktualisiert; Legal klären: Marktzugang ab 20.01.2027",
+      "belege": [
+        "https://www.seco.admin.ch/de/newnsb/Vw47o_OIAjefyvEdNuC0o",
+        "https://www.europa.eda.admin.ch/en/content-package-switzerland-eu",
+        "https://www.seco.admin.ch/en/mra-switzerland-eu",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A02002A0430%2805%29-20171222"
+      ],
+      "eintrag": {
+        "id": "ch-mra",
+        "abkommen": "Abkommen EU–Schweiz über die gegenseitige Anerkennung von Konformitätsbewertungen (MRA, SR 0.946.526.81), Kapitel 1 Maschinen",
+        "kurzname": "MRA EU–Schweiz",
+        "art": "gegenseitige_anerkennung",
+        "laender": [
+          {
+            "iso3": "CHE",
+            "iso_n3": "756",
+            "name": "Schweiz",
+            "name_en": "Switzerland"
+          }
+        ],
+        "abdeckung": {
+          "mvo": {
+            "stufe": "offen",
+            "begruendung": "Das Maschinenkapitel des MRA beruht noch auf Richtlinie 2006/42/EG; ein Beschluss des Gemischten Ausschusses zur Verordnung (EU) 2023/1230 liegt nicht vor (letzter Beschluss in Kraft seit 22.12.2017). Ob die totalrevidierte Schweizer MaschV rechtzeitig in Kraft tritt und das Kapitel aktualisiert wird, ist offen.",
+            "legal_frage": "Darf eine Maschine, die ab 20.01.2027 nur nach Verordnung (EU) 2023/1230 bewertet und CE-gekennzeichnet ist, in der Schweiz in Verkehr gebracht werden, solange die totalrevidierte MaschV nicht in Kraft und MRA-Kapitel 1 nicht aktualisiert ist, etwa über den Verweis in der MaschV oder Art. 16a THG?"
+          },
+          "cra": {
+            "stufe": "nein",
+            "begruendung": "Das MRA wurde seit 2017 nicht geändert und enthält kein Kapitel zur Cybersicherheit von Produkten; der CRA ist nicht erfasst."
+          }
+        },
+        "stichtage": [
+          {
+            "datum": "2025-09-19",
+            "ereignis": "Vernehmlassung zur Totalrevision der MaschV eröffnet"
+          },
+          {
+            "datum": "2027-01-20",
+            "ereignis": "Anwendung der Verordnung (EU) 2023/1230; MRA-Kapitel bisher nicht angepasst"
+          }
+        ],
+        "quelle": "https://www.seco.admin.ch/de/newnsb/Vw47o_OIAjefyvEdNuC0o",
+        "geprueft_am": null,
+        "hinweis": "Die EU aktualisiert das MRA seit Mai 2021 nicht mehr (Faktenblatt des Bundesrats vom 13.03.2026); das Paket Schweiz–EU sieht die regelmäßige Anpassung vor. Laut Agenturmeldung vom 26.11.2026 (nur Sekundärquelle) prüft die Kommission eine Übergangslösung. Stand der MaschV-Revision und eine einseitige Anerkennung über die MaschV bzw. Art. 16a THG nicht an Primärquellen geprüft.",
+        "en": {
+          "abkommen": "EU–Switzerland Agreement on Mutual Recognition in relation to Conformity Assessment (MRA, SR 0.946.526.81), Chapter 1 Machinery",
+          "kurzname": "MRA EU–Switzerland",
+          "abdeckung": {
+            "mvo": "The MRA machinery chapter is still based on Directive 2006/42/EC; there is no Joint Committee decision on Regulation (EU) 2023/1230 (last decision in force since 22 December 2017). Whether the revised Swiss Machinery Ordinance enters into force in time and the chapter is updated remains open.",
+            "cra": "The MRA has not been amended since 2017 and contains no chapter on product cybersecurity; the CRA is not covered."
+          },
+          "stichtage": [
+            "Consultation on the total revision of the Swiss Machinery Ordinance opened",
+            "Regulation (EU) 2023/1230 applies; MRA chapter not yet updated"
+          ],
+          "hinweis": "The EU has not updated the MRA since May 2021 (Federal Council fact sheet of 13 March 2026); the Switzerland–EU package provides for regular adaptation. According to a news agency report of 26 November 2026 (secondary source only), the Commission is examining a transitional arrangement. Status of the Machinery Ordinance revision and unilateral recognition via the Ordinance or Art. 16a TBTA not verified against primary sources.",
+          "legal_frage": {
+            "mvo": "May machinery assessed and CE-marked solely under Regulation (EU) 2023/1230 be placed on the Swiss market from 20 January 2027 while the revised Machinery Ordinance is not in force and MRA Chapter 1 has not been updated, for example via the reference in the Ordinance or Art. 16a of the Federal Act on Technical Barriers to Trade?"
+          }
+        }
+      }
+    },
+    {
+      "aktion": "hinzufuegen",
+      "bereich": "anerkennungen",
+      "begruendung": "Großbritannien: Anerkennung der EU-Maschinenverordnung ab 20.01.2027 (SI 2026/867) am Volltext geprüft; Legal klären: statischer Verweis",
+      "belege": [
+        "https://www.legislation.gov.uk/uksi/2026/867/regulation/2/made",
+        "https://www.legislation.gov.uk/uksi/2026/867/regulation/1/made",
+        "https://www.legislation.gov.uk/uksi/2026/867/regulation/3/made",
+        "https://www.legislation.gov.uk/uksi/2024/696/note/made",
+        "https://www.legislation.gov.uk/uksi/2008/1597/regulation/12A"
+      ],
+      "eintrag": {
+        "id": "gb-ce-anerkennung",
+        "abkommen": "Einseitige Anerkennung der CE-Kennzeichnung in Großbritannien (Supply of Machinery (Safety) Regulations 2008, reg. 12A in der Fassung von SI 2026/867)",
+        "kurzname": "CE-Anerkennung Großbritannien",
+        "art": "einseitige_anerkennung",
+        "laender": [
+          {
+            "iso3": "GBR",
+            "iso_n3": "826",
+            "name": "Vereinigtes Königreich",
+            "name_en": "United Kingdom"
+          }
+        ],
+        "abdeckung": {
+          "mvo": {
+            "stufe": "ja",
+            "begruendung": "Ab 20.01.2027 gelten die Pflichten nach den Supply of Machinery (Safety) Regulations 2008 in England, Schottland und Wales als erfüllt, wenn die Maschine der Verordnung (EU) 2023/1230 entspricht, einschließlich EU-Konformitätserklärung, CE-Kennzeichnung nach Art. 24 und englischsprachiger Unterlagen (reg. 12A neu, SI 2026/867). Der bisherige Weg über die Richtlinie 2006/42/EG entfällt dann; vorher in Verkehr gebrachte Maschinen dürfen weiter bereitgestellt werden (reg. 3).",
+            "legal_frage": "Umfasst der statische Verweis auf „Regulation (EU) 2023/1230 of 14 June 2023“ in reg. 2(1A)/12A der Regulations 2008 in der Fassung von SI 2026/867 auch spätere Änderungen der EU-Maschinenverordnung, und welche Bedingungen gelten bei einer Konformitätsbewertung durch eine EU-notifizierte Stelle nach Art. 25(3)?"
+          },
+          "cra": {
+            "stufe": "nein",
+            "begruendung": "SI 2026/867 und die Regulations 2008 enthalten keine Anerkennung der Konformität nach Verordnung (EU) 2024/2847; der CRA gilt in Großbritannien nicht."
+          }
+        },
+        "stichtage": [
+          {
+            "datum": "2026-07-22",
+            "ereignis": "SI 2026/867 erlassen"
+          },
+          {
+            "datum": "2027-01-20",
+            "ereignis": "Anerkennung der Konformität nach Verordnung (EU) 2023/1230 in Kraft (SI 2026/867)"
+          }
+        ],
+        "quelle": "https://www.legislation.gov.uk/uksi/2026/867/regulation/2/made",
+        "geprueft_am": "2026-12-03",
+        "hinweis": "Gilt für England, Schottland und Wales; einseitig und damit jederzeit änderbar. Volltext reg. 1–3 geprüft: keine Befristung; Bezug auf die Maschinenverordnung statisch formuliert; Übergang für Bestandsware nach reg. 3.",
+        "en": {
+          "abkommen": "Unilateral recognition of CE marking in Great Britain (Supply of Machinery (Safety) Regulations 2008, reg. 12A as amended by SI 2026/867)",
+          "kurzname": "CE recognition Great Britain",
+          "abdeckung": {
+            "mvo": "From 20 January 2027 the obligations under the Supply of Machinery (Safety) Regulations 2008 in England, Scotland and Wales are treated as met if the machinery complies with Regulation (EU) 2023/1230, including the EU declaration of conformity, CE marking under Art. 24 and documentation in English (new reg. 12A, SI 2026/867). The route via Directive 2006/42/EC then ends; machinery placed on the market before may continue to be made available (reg. 3).",
+            "cra": "SI 2026/867 and the 2008 Regulations contain no recognition of conformity with Regulation (EU) 2024/2847; the CRA does not apply in Great Britain."
+          },
+          "stichtage": [
+            "SI 2026/867 made",
+            "Recognition of conformity with Regulation (EU) 2023/1230 in force (SI 2026/867)"
+          ],
+          "hinweis": "Applies to England, Scotland and Wales; unilateral and therefore changeable at any time. Full text of reg. 1–3 checked: no time limit; reference to the Machinery Regulation is static; transition for existing stock under reg. 3.",
+          "legal_frage": {
+            "mvo": "Does the static reference to \"Regulation (EU) 2023/1230 of 14 June 2023\" in reg. 2(1A)/12A of the 2008 Regulations as amended by SI 2026/867 also cover later amendments to the EU Machinery Regulation, and what conditions apply where an EU notified body carries out the conformity assessment under Art. 25(3)?"
+          }
+        }
+      }
+    },
+    {
+      "aktion": "hinzufuegen",
+      "bereich": "anerkennungen",
+      "begruendung": "Nordirland: Maschinenverordnung gilt über den Windsor-Rahmen; Legal klären: CRA ohne Beschluss des Gemeinsamen Ausschusses",
+      "belege": [
+        "https://www.legislation.gov.uk/uksi/2026/867/note/made",
+        "https://www.legislation.gov.uk/eut/withdrawal-agreement/attachment/1",
+        "https://www.gov.uk/government/collections/withdrawal-agreement-joint-committee",
+        "https://www.niassembly.gov.uk/assembly-business/brexit-and-beyond/eu-law-scrutiny-tracker/regulation-eu-20242847"
+      ],
+      "eintrag": {
+        "id": "gb-ni-windsor",
+        "abkommen": "Windsor-Rahmen (Protokoll zu Irland/Nordirland), Anhang 2",
+        "kurzname": "Windsor-Rahmen (Nordirland)",
+        "art": "gleiches_recht",
+        "laender": [
+          {
+            "iso3": "GBR",
+            "iso_n3": "826",
+            "name": "Vereinigtes Königreich",
+            "name_en": "United Kingdom"
+          }
+        ],
+        "abdeckung": {
+          "mvo": {
+            "stufe": "ja",
+            "begruendung": "Nur Nordirland: Die Verordnung (EU) 2023/1230 ersetzt die in Anhang 2 Nr. 14 des Windsor-Rahmens gelistete Richtlinie 2006/42/EG und gilt nach Art. 13 Abs. 3 ab 20.01.2027 unmittelbar, wie die Explanatory Note zu SI 2026/867 bestätigt. Wird eine britische Konformitätsbewertungsstelle eingesetzt, ist zusätzlich die Kennzeichnung UK(NI) anzubringen (SI 2026/867, reg. 5)."
+          },
+          "cra": {
+            "stufe": "offen",
+            "begruendung": "Nur Nordirland: Der Rat hat mit Beschluss (EU) 2025/799 den EU-Standpunkt festgelegt, den CRA (ohne Art. 5 und 67) unter Nr. 47 in Anhang 2 aufzunehmen. Ein Beschluss des Gemeinsamen Ausschusses liegt bis 03.12.2026 nicht vor; nach Art. 13 Abs. 3 sind nur Art. 66 und 68 erfasst.",
+            "legal_frage": "Welche Pflichten aus der Verordnung (EU) 2024/2847 gelten für Produkte mit digitalen Elementen, die in Nordirland in Verkehr gebracht werden, solange kein Beschluss des Gemeinsamen Ausschusses nach Art. 13 Abs. 4 vorliegt, und welche Wirkung hat dort die Geltung allein von Art. 66 und 68?"
+          }
+        },
+        "stichtage": [
+          {
+            "datum": "2026-07-22",
+            "ereignis": "SI 2026/867 erlassen (Durchführung in Nordirland)"
+          },
+          {
+            "datum": "2027-01-20",
+            "ereignis": "Anwendung der Maschinenverordnung in Nordirland"
+          }
+        ],
+        "quelle": "https://www.legislation.gov.uk/uksi/2026/867/note/made",
+        "geprueft_am": "2026-12-03",
+        "hinweis": "Die Karte zeigt das Vereinigte Königreich als Ganzes; dieser Eintrag betrifft nur Nordirland. Kennzeichnung UK(NI) und Marktüberwachung regelt SI 2026/867, Teil 3. Die Beschlüsse 3/2026 und 4/2026 des Gemeinsamen Ausschusses betreffen KI-Verordnung und Zwangsarbeit, nicht den CRA.",
+        "en": {
+          "abkommen": "Windsor Framework (Protocol on Ireland/Northern Ireland), Annex 2",
+          "kurzname": "Windsor Framework (Northern Ireland)",
+          "abdeckung": {
+            "mvo": "Northern Ireland only: Regulation (EU) 2023/1230 replaces Directive 2006/42/EC listed in Annex 2 point 14 of the Windsor Framework and applies directly under Art. 13(3) from 20 January 2027, as confirmed by the Explanatory Note to SI 2026/867. Where a UK conformity assessment body is used, the UK(NI) indication must also be affixed (SI 2026/867, reg. 5).",
+            "cra": "Northern Ireland only: by Council Decision (EU) 2025/799 the EU set its position to add the CRA (except Art. 5 and 67) to Annex 2 under point 47. No Joint Committee decision had been adopted by 3 December 2026; only Art. 66 and 68 are covered under Art. 13(3)."
+          },
+          "stichtage": [
+            "SI 2026/867 made (implementation in Northern Ireland)",
+            "Machinery Regulation applies in Northern Ireland"
+          ],
+          "hinweis": "The map shows the United Kingdom as a whole; this entry concerns Northern Ireland only. UK(NI) marking and market surveillance are governed by SI 2026/867, Part 3. Joint Committee Decisions 3/2026 and 4/2026 concern the AI Act and forced labour, not the CRA.",
+          "legal_frage": {
+            "cra": "Which obligations under Regulation (EU) 2024/2847 apply to products with digital elements placed on the market in Northern Ireland as long as no Joint Committee decision under Art. 13(4) has been adopted, and what is the effect there of only Art. 66 and 68 applying?"
+          }
+        }
+      }
+    },
+    {
+      "aktion": "hinzufuegen",
+      "bereich": "anerkennungen",
+      "begruendung": "MRA mit Australien, Neuseeland und Kanada: nur Prüfstellen, keine Anerkennung der CE-Erklärung",
+      "belege": [
+        "https://single-market-economy.ec.europa.eu/single-market/goods/international-aspects-single-market/mutual-recognition-agreements_en",
+        "https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/ceta-aecg/text-texte/P2.aspx?lang=eng"
+      ],
+      "eintrag": {
+        "id": "mra-konformitaetsbewertung",
+        "abkommen": "Abkommen über die gegenseitige Anerkennung von Konformitätsbewertungen mit Australien und Neuseeland (1998, geändert 2012) und Kanada (CETA-Protokoll, 2017), jeweils Sektor Maschinen",
+        "kurzname": "MRA Australien, Neuseeland, Kanada",
+        "art": "konformitaetsbewertung",
+        "laender": [
+          {
+            "iso3": "AUS",
+            "iso_n3": "036",
+            "name": "Australien",
+            "name_en": "Australia"
+          },
+          {
+            "iso3": "NZL",
+            "iso_n3": "554",
+            "name": "Neuseeland",
+            "name_en": "New Zealand"
+          },
+          {
+            "iso3": "CAN",
+            "iso_n3": "124",
+            "name": "Kanada",
+            "name_en": "Canada"
+          }
+        ],
+        "abdeckung": {
+          "mvo": {
+            "stufe": "nein",
+            "begruendung": "Der Sektor Maschinen ist erfasst, aber nur so, dass in der EU ansässige Prüfstellen die Konformität mit den Vorschriften des Partnerlands bewerten dürfen (CETA-Protokoll Art. 2.6 und 3.1). Eine EU-Konformitätserklärung oder CE-Kennzeichnung nach Verordnung (EU) 2023/1230 wird nicht als Nachweis anerkannt."
+          },
+          "cra": {
+            "stufe": "nein",
+            "begruendung": "Keines der Abkommen enthält einen Sektor für die Cybersicherheit von Produkten."
+          }
+        },
+        "stichtage": [
+          {
+            "datum": "2017-09-21",
+            "ereignis": "Vorläufige Anwendung des CETA einschließlich Protokoll über Konformitätsbewertung"
+          }
+        ],
+        "quelle": "https://single-market-economy.ec.europa.eu/single-market/goods/international-aspects-single-market/mutual-recognition-agreements_en",
+        "geprueft_am": null,
+        "hinweis": "Nicht geprüft: Stand der Sektoranhänge für Australien und Neuseeland, ob für Maschinen tatsächlich Stellen benannt sind (NANDO nicht abrufbar) und der Stichtag im Text von ABl. L 238/2017. Das Freihandelsabkommen EU–Australien (Verhandlungen im März 2026 abgeschlossen) ist nicht in Kraft.",
+        "en": {
+          "abkommen": "Mutual recognition agreements on conformity assessment with Australia and New Zealand (1998, amended 2012) and Canada (CETA Protocol, 2017), machinery sector",
+          "kurzname": "MRA Australia, New Zealand, Canada",
+          "abdeckung": {
+            "mvo": "The machinery sector is covered, but only in that bodies established in the EU may assess conformity with the partner's rules (CETA Protocol Art. 2.6 and 3.1). An EU declaration of conformity or CE marking under Regulation (EU) 2023/1230 is not accepted as proof of compliance.",
+            "cra": "None of the agreements covers product cybersecurity."
+          },
+          "stichtage": [
+            "Provisional application of CETA including the Protocol on conformity assessment"
+          ],
+          "hinweis": "Not verified: status of the sector annexes for Australia and New Zealand, whether bodies are actually designated for machinery (NANDO not reachable), and the date in the text of OJ L 238/2017. The EU–Australia free trade agreement (negotiations concluded March 2026) is not in force."
+        }
+      }
+    },
+    {
+      "aktion": "hinzufuegen",
+      "bereich": "anerkennungen",
+      "begruendung": "USA: keine Maschinen im MRA; Sektorliste und Abkommensjahr korrigiert",
+      "belege": [
+        "https://www.govinfo.gov/content/pkg/DCPD-202500861/html/DCPD-202500861.htm",
+        "https://www.govinfo.gov/content/pkg/FR-1998-11-06/html/98-29609.htm",
+        "https://single-market-economy.ec.europa.eu/single-market/goods/international-aspects-single-market/mutual-recognition-agreements_en"
+      ],
+      "eintrag": {
+        "id": "us-mra",
+        "abkommen": "Abkommen EG–USA über die gegenseitige Anerkennung (1998, ABl. L 31/1999), Abkommen über Schiffsausrüstung (2004) und Gemeinsame Erklärung vom 21.08.2025",
+        "kurzname": "MRA EU–USA",
+        "art": "konformitaetsbewertung",
+        "laender": [
+          {
+            "iso3": "USA",
+            "iso_n3": "840",
+            "name": "Vereinigte Staaten",
+            "name_en": "United States"
+          }
+        ],
+        "abdeckung": {
+          "mvo": {
+            "stufe": "nein",
+            "begruendung": "Weder das MRA von 1998 (Telekommunikation, EMV, elektrische Sicherheit, Sportboote, Pharma-GMP, Medizinprodukte) noch das Abkommen über Schiffsausrüstung von 2004 erfasst Maschinen. Die Gemeinsame Erklärung von 2025 kündigt nur allgemein weitere Industriesektoren an."
+          },
+          "cra": {
+            "stufe": "nein",
+            "begruendung": "Kein Sektor für den CRA. Die Gemeinsame Erklärung vom 21.08.2025 (Ziff. 13) kündigt Verhandlungen über ein MRA zur Cybersicherheit an; ein Text liegt nicht vor."
+          }
+        },
+        "stichtage": [
+          {
+            "datum": "2025-08-21",
+            "ereignis": "Gemeinsame Erklärung: Verhandlungen über ein MRA zur Cybersicherheit angekündigt"
+          }
+        ],
+        "quelle": "https://www.govinfo.gov/content/pkg/DCPD-202500861/html/DCPD-202500861.htm",
+        "geprueft_am": "2026-12-03",
+        "hinweis": "US-Stellen dürfen im Telekom-Anhang als benannte Stellen für alle wesentlichen Anforderungen der Funkanlagenrichtlinie handeln, einschließlich Cybersicherheit; das betrifft die RED, nicht den CRA.",
+        "en": {
+          "abkommen": "EC–US Mutual Recognition Agreement (1998, OJ L 31/1999), Marine Equipment Agreement (2004) and Joint Statement of 21 August 2025",
+          "kurzname": "MRA EU–USA",
+          "abdeckung": {
+            "mvo": "Neither the 1998 MRA (telecommunications, EMC, electrical safety, recreational craft, pharmaceutical GMP, medical devices) nor the 2004 marine equipment agreement covers machinery. The 2025 Joint Statement only refers in general terms to additional industrial sectors.",
+            "cra": "No sector for the CRA. The Joint Statement of 21 August 2025 (point 13) announces negotiations on a cybersecurity MRA; no text is available."
+          },
+          "stichtage": [
+            "Joint Statement: negotiations on a cybersecurity MRA announced"
+          ],
+          "hinweis": "US bodies may act as notified bodies under the telecom annex for all essential requirements of the Radio Equipment Directive, including cybersecurity; this concerns the RED, not the CRA."
+        }
+      }
+    },
+    {
+      "aktion": "hinzufuegen",
+      "bereich": "anerkennungen",
+      "begruendung": "Ukraine: ACAA nicht geschlossen, Maschinenrecht bereits auf 2023/1230 umgestellt; Stufe Maschinenverordnung auf nein korrigiert",
+      "belege": [
+        "https://www.eeas.europa.eu/delegations/ukraine/one-step-closer-european-market-ukrainian-manufacturers-preparations-agreement-conformity-assessment_en",
+        "https://publications.europa.eu/resource/cellar/ec7a2701-d869-11f1-8501-01aa75ed71a1.0001.03/DOC_1",
+        "https://me.gov.ua/News/Print/f0670d6d-c03d-4419-87f4-1d920d127ae8?lang=uk-UA"
+      ],
+      "eintrag": {
+        "id": "ua-acaa",
+        "abkommen": "Abkommen über Konformitätsbewertung und Anerkennung gewerblicher Produkte (ACAA) EU–Ukraine, Verhandlungen noch nicht eröffnet",
+        "kurzname": "ACAA EU–Ukraine",
+        "art": "gegenseitige_anerkennung",
+        "laender": [
+          {
+            "iso3": "UKR",
+            "iso_n3": "804",
+            "name": "Ukraine",
+            "name_en": "Ukraine"
+          }
+        ],
+        "abdeckung": {
+          "mvo": {
+            "stufe": "nein",
+            "begruendung": "Das ACAA ist weder geschlossen noch sind Verhandlungen eröffnet; eine einseitige Anerkennung der EU-Konformität besteht nicht. Die ukrainische Technische Regelung für Maschinen (Beschluss Nr. 1630/2025) beruht ab 20.01.2027 auf der Verordnung (EU) 2023/1230; die Konformitätsbewertung erfolgt nach ukrainischem Recht."
+          },
+          "cra": {
+            "stufe": "nein",
+            "begruendung": "Der CRA gehört nicht zu den geplanten ACAA-Sektoren (Maschinen, Niederspannung, EMV); eine ukrainische Umsetzung des CRA wurde nicht gefunden."
+          }
+        },
+        "stichtage": [
+          {
+            "datum": "2025-12-10",
+            "ereignis": "Kabinettsbeschluss Nr. 1630: Technische Regelung Maschinen auf Basis der Verordnung (EU) 2023/1230"
+          },
+          {
+            "datum": "2026-11-04",
+            "ereignis": "Ukraine-Bericht 2026 der Kommission: ACAA-Verhandlungen noch nicht eröffnet"
+          },
+          {
+            "datum": "2027-01-20",
+            "ereignis": "Anwendung der neuen ukrainischen Technischen Regelung Maschinen"
+          }
+        ],
+        "quelle": "https://www.eeas.europa.eu/delegations/ukraine/one-step-closer-european-market-ukrainian-manufacturers-preparations-agreement-conformity-assessment_en",
+        "geprueft_am": "2026-12-03",
+        "hinweis": "Die Ukraine verwendet ein eigenes Konformitätszeichen. Ein Ratsdokument (AD-78-2026, LIMITE) soll Verhandlungen seit 2019 nennen; nicht verifiziert, vermutlich ist der 2019 begonnene Vorbewertungsprozess gemeint. Volltext von Beschluss Nr. 1630/2025 nicht gelesen.",
+        "en": {
+          "abkommen": "EU–Ukraine Agreement on Conformity Assessment and Acceptance of Industrial Products (ACAA), negotiations not yet opened",
+          "kurzname": "ACAA EU–Ukraine",
+          "abdeckung": {
+            "mvo": "The ACAA has not been concluded and negotiations have not been opened; there is no unilateral recognition of EU conformity. Ukraine's Technical Regulation on machinery (Resolution No 1630/2025) is based on Regulation (EU) 2023/1230 from 20 January 2027; conformity assessment follows Ukrainian law.",
+            "cra": "The CRA is not among the planned ACAA sectors (machinery, low voltage, EMC); no Ukrainian transposition of the CRA was found."
+          },
+          "stichtage": [
+            "Cabinet Resolution No 1630: Technical Regulation on machinery based on Regulation (EU) 2023/1230",
+            "Commission 2026 Ukraine Report: ACAA negotiations not yet opened",
+            "New Ukrainian Technical Regulation on machinery applies"
+          ],
+          "hinweis": "Ukraine uses its own conformity mark. A Council document (AD-78-2026, LIMITE) reportedly refers to negotiations since 2019; not verified, presumably the pre-assessment process begun in 2019. Full text of Resolution No 1630/2025 not read."
+        }
+      }
+    },
+    {
+      "aktion": "hinzufuegen",
+      "bereich": "anerkennungen",
+      "begruendung": "Andorra, San Marino: unterzeichnet, nicht in Kraft; Legal klären: Umfang der Anhänge",
+      "belege": [
+        "https://luxembourg.representation.ec.europa.eu/actualites-et-evenements/actualites/andorra-and-san-marino-sign-association-agreement-move-closer-eu-2026-10-19_en",
+        "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1887796",
+        "https://www.consigliograndeegenerale.sm/on-line/documento17156524.html"
+      ],
+      "eintrag": {
+        "id": "and-smr-assoziierung",
+        "abkommen": "Assoziierungsabkommen EU–Andorra und EU–San Marino (Binnenmarktbeteiligung), unterzeichnet, noch nicht in Kraft",
+        "kurzname": "Assoziierungsabkommen Andorra, San Marino",
+        "art": "assoziierung",
+        "laender": [
+          {
+            "iso3": "AND",
+            "iso_n3": "020",
+            "name": "Andorra",
+            "name_en": "Andorra"
+          },
+          {
+            "iso3": "SMR",
+            "iso_n3": "674",
+            "name": "San Marino",
+            "name_en": "San Marino"
+          }
+        ],
+        "abdeckung": {
+          "mvo": {
+            "stufe": "offen",
+            "begruendung": "Das Assoziierungsabkommen ist seit 19.10.2026 unterzeichnet, aber weder in Kraft noch vorläufig angewendet. Ob die Anhänge die Verordnung (EU) 2023/1230 oder nur die Richtlinie 2006/42/EG erfassen, ist am Vertragstext noch zu prüfen; sonst wäre ein Beschluss des Gemeinsamen Ausschusses nötig.",
+            "legal_frage": "Erfasst Anhang II der Protokolle Andorra und San Marino ab vorläufiger Anwendung die Verordnung (EU) 2023/1230 oder nur die Richtlinie 2006/42/EG, und entsteht damit ab 20.01.2027 eine Lücke bei der Anerkennung von EU-Maschinen?"
+          },
+          "cra": {
+            "stufe": "nein",
+            "begruendung": "Das Abkommen ist nicht in Kraft. Der CRA wurde erst nach Abschluss der Verhandlungen erlassen; eine Aufnahme in die Anhänge ist nicht belegt.",
+            "legal_frage": "Wird die Verordnung (EU) 2024/2847 in Andorra und San Marino erst durch einen Beschluss des Gemeinsamen Ausschusses anwendbar, und bis dahin nicht?"
+          }
+        },
+        "stichtage": [
+          {
+            "datum": "2026-07-16",
+            "ereignis": "Ratsbeschluss über Unterzeichnung und vorläufige Anwendung"
+          },
+          {
+            "datum": "2026-10-19",
+            "ereignis": "Unterzeichnung"
+          }
+        ],
+        "quelle": "https://luxembourg.representation.ec.europa.eu/actualites-et-evenements/actualites/andorra-and-san-marino-sign-association-agreement-move-closer-eu-2026-10-19_en",
+        "geprueft_am": null,
+        "hinweis": "Verhandlungen im Dezember 2023 abgeschlossen. Vorläufige Anwendung erst nach den Ratifikationsverfahren in Andorra und San Marino; San Marino strebt den 01.01.2027 an, in Andorra ist ein Referendum angekündigt. Anhang II und Artikelnummern nicht am Vertragstext geprüft. Monaco ist nicht Teil des Abkommens.",
+        "en": {
+          "abkommen": "EU–Andorra and EU–San Marino Association Agreement (internal market participation), signed, not yet in force",
+          "kurzname": "Association Agreement Andorra, San Marino",
+          "abdeckung": {
+            "mvo": "The Association Agreement was signed on 19 October 2026 but is neither in force nor provisionally applied. Whether the annexes cover Regulation (EU) 2023/1230 or only Directive 2006/42/EC remains to be verified against the treaty text; otherwise a Joint Committee decision would be needed.",
+            "cra": "The agreement is not in force; the CRA was adopted only after negotiations concluded, and its inclusion in the annexes is not documented."
+          },
+          "stichtage": [
+            "Council decision on signature and provisional application",
+            "Signature"
+          ],
+          "hinweis": "Negotiations concluded in December 2023. Provisional application only after the ratification procedures in Andorra and San Marino; San Marino is aiming for 1 January 2027, Andorra has announced a referendum. Annex II and article numbers not checked against the treaty text. Monaco is not party to the agreement.",
+          "legal_frage": {
+            "mvo": "Does Annex II of the Andorra and San Marino Protocols cover Regulation (EU) 2023/1230 from provisional application, or only Directive 2006/42/EC, creating a recognition gap for EU machinery from 20 January 2027?",
+            "cra": "Will Regulation (EU) 2024/2847 become applicable in Andorra and San Marino only through a Joint Committee decision, and not before?"
+          }
+        }
+      }
+    },
+    {
+      "aktion": "hinzufuegen",
+      "bereich": "anerkennungen",
+      "begruendung": "Serbien: keine einseitige CE-Anerkennung im Gesetz; neu als nationale Regelung; Legal klären: EU-Erklärung als Grundlage",
+      "belege": [
+        "https://www.paragraf.rs/propisi/zakon_o_tehnickim_zahtevima_za_proizvode_i_ocenjivanju_usaglasenosti.html",
+        "https://tehnis.privreda.gov.rs/sr/pitanja-i-odgovori/105/Potvrda+o+usagla%C5%A1enosti.html",
+        "https://www.paragraf.rs/propisi/pravilnik_o_bezbednosti_masina.html"
+      ],
+      "eintrag": {
+        "id": "srb-national",
+        "abkommen": "Serbisches Gesetz über technische Anforderungen an Produkte und Konformitätsbewertung (Amtsblatt RS 49/2021)",
+        "kurzname": "Nationale Regelung Serbien",
+        "art": "nationale_regelung",
+        "laender": [
+          {
+            "iso3": "SRB",
+            "iso_n3": "688",
+            "name": "Serbien",
+            "name_en": "Serbia"
+          }
+        ],
+        "abdeckung": {
+          "mvo": {
+            "stufe": "offen",
+            "begruendung": "Nach dem Gesetz 49/2021 (Art. 14, 32, 53) ersetzt das CE-Zeichen das serbische Konformitätszeichen erst mit einem ACAA oder dem EU-Beitritt. Eine allgemeine Anerkennung der EU-Konformitätserklärung besteht nicht; nach Angaben des Ministeriums kann sie aber Grundlage für das serbische Zeichen sein. Ob der neue Pravilnik o mašinama (ab 20.01.2027) die Verordnung (EU) 2023/1230 übernimmt, ist nicht geprüft.",
+            "legal_frage": "Genügen für eine in der EU nach Verordnung (EU) 2023/1230 bewertete Maschine ab 20.01.2027 in Serbien die EU-Konformitätserklärung mit serbischer Übersetzung und das serbische Konformitätszeichen, oder ist eine erneute Bewertung durch eine serbische benannte Stelle nötig (Art. 32 Gesetz 49/2021, Pravilnik o mašinama 2/2026)?"
+          },
+          "cra": {
+            "stufe": "nein",
+            "begruendung": "Keine serbische Umsetzung des CRA und keine Anerkennung der CRA-Konformität gefunden."
+          }
+        },
+        "stichtage": [
+          {
+            "datum": "2027-01-20",
+            "ereignis": "Anwendung des Pravilnik o mašinama (Amtsblatt RS 2/2026)"
+          }
+        ],
+        "quelle": "https://www.paragraf.rs/propisi/zakon_o_tehnickim_zahtevima_za_proizvode_i_ocenjivanju_usaglasenosti.html",
+        "geprueft_am": null,
+        "hinweis": "Kein Abkommen mit der EU, sondern nationales Recht. Heute gilt der Pravilnik o bezbednosti mašina (Umsetzung der Richtlinie 2006/42/EG) mit serbischem Zeichen, in Serbien benannten Stellen und registriertem Vertreter oder Importeur. Aussagen des Serbien-Berichts 2026 und der Text des neuen Pravilnik nicht verifiziert.",
+        "en": {
+          "abkommen": "Serbian Law on Technical Requirements for Products and Conformity Assessment (Official Gazette RS 49/2021)",
+          "kurzname": "National rules Serbia",
+          "abdeckung": {
+            "mvo": "Under Law 49/2021 (Art. 14, 32, 53), CE marking replaces the Serbian conformity mark only upon an ACAA or EU accession; there is no general recognition of the EU declaration of conformity, although according to the ministry it can serve as the basis for the Serbian mark. Whether the new Rulebook on machinery (from 20 January 2027) transposes Regulation (EU) 2023/1230 has not been checked.",
+            "cra": "No Serbian transposition of the CRA and no recognition of CRA conformity found."
+          },
+          "stichtage": [
+            "Rulebook on machinery (Official Gazette RS 2/2026) applies"
+          ],
+          "hinweis": "Not an agreement with the EU but national law. Currently the Rulebook on machinery safety (transposing Directive 2006/42/EC) applies, with the Serbian mark, bodies designated in Serbia and a registered representative or importer. Statements of the 2026 Serbia Report and the text of the new Rulebook not verified.",
+          "legal_frage": {
+            "mvo": "From 20 January 2027, does an EU declaration of conformity under Regulation (EU) 2023/1230 with a Serbian translation plus the Serbian conformity mark suffice in Serbia, or is a new assessment by a Serbian designated body required (Art. 32 Law 49/2021, Rulebook on machinery 2/2026)?"
+          }
+        }
+      }
+    }
+  ]
+}

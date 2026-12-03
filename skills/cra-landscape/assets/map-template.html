@@ -71,6 +71,10 @@
   .ansicht-hinweis { padding: 6px 12px 0; font-size: 13px; color: var(--text-muted); margin: 0; }
   .legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 12px; font-size: 13px; }
   .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .legend span.legal::before { background: repeating-linear-gradient(45deg, var(--signal) 0 1.5px, transparent 1.5px 4px); outline: 1px solid var(--signal); outline-offset: -1px; }
+  .legal-marke { display: inline-block; font-size: 12px; padding: 1px 6px; color: var(--signal); border: 1px solid var(--signal); margin-left: 4px; white-space: nowrap; }
+  .legal-frage { margin-top: 4px; padding: 4px 8px; border-left: 3px solid var(--signal); background: var(--surface); font-size: 13px; }
+  #map path.legal { fill: url(#legal-schraffur); pointer-events: none; stroke: none; }
   .tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--border); padding: 6px 10px; font-size: 13px; display: none; box-shadow: 0 2px 6px rgba(0,0,0,.15); max-width: 260px; }
   aside { background: var(--surface); padding: 16px; align-self: start; }
   aside h2 { font-size: 18px; margin: 0 0 8px; }
@@ -278,9 +282,12 @@ const T = {
     ansHinweis: { mvo: "Länder, in denen die Erfüllung der EU-Maschinenverordnung (EU) 2023/1230 über Abkommen Marktzugang verschafft.",
                   cra: "Länder, in denen die Erfüllung des Cyber Resilience Act (EU) 2024/2847 über Abkommen Marktzugang verschafft." },
     legEu: "EU (gilt unmittelbar)",
+    legalMarke: "⚖ Legal klären",
+    legalLeg: "Durch Legal zu klären",
+    legalFrage: "Frage an Legal",
     stufe: { ja: "Abgedeckt", teilweise: "Teilweise abgedeckt", offen: "Offen", nein: "Nicht abgedeckt" },
     art: { gleiches_recht: "Gleiches Recht", zollunion: "Zollunion", gegenseitige_anerkennung: "Gegenseitige Anerkennung",
-           einseitige_anerkennung: "Einseitige Anerkennung", assoziierung: "Assoziierung", konformitaetsbewertung: "Nur Konformitätsbewertung" },
+           einseitige_anerkennung: "Einseitige Anerkennung", assoziierung: "Assoziierung", konformitaetsbewertung: "Nur Konformitätsbewertung", nationale_regelung: "Nationale Regelung" },
     euMitglied: "EU-Mitgliedstaat: Maschinenverordnung und CRA gelten unmittelbar.",
     abkTitel: "Anerkennung über Abkommen",
     abkSub: "Länder außerhalb der EU, in denen die Erfüllung von Maschinenverordnung bzw. CRA über ein Abkommen oder eine Anerkennungsregelung Marktzugang verschafft. „Nur Konformitätsbewertung“ heißt: EU-Prüfstellen dürfen nach den Vorschriften des Partnerlands prüfen; EU-Konformität allein genügt dort nicht.",
@@ -329,9 +336,12 @@ const T = {
     ansHinweis: { mvo: "Countries where compliance with the EU Machinery Regulation (EU) 2023/1230 gives market access via agreements.",
                   cra: "Countries where compliance with the Cyber Resilience Act (EU) 2024/2847 gives market access via agreements." },
     legEu: "EU (applies directly)",
+    legalMarke: "⚖ Legal review",
+    legalLeg: "To be clarified by Legal",
+    legalFrage: "Question for Legal",
     stufe: { ja: "Covered", teilweise: "Partly covered", offen: "Open", nein: "Not covered" },
     art: { gleiches_recht: "Same law", zollunion: "Customs union", gegenseitige_anerkennung: "Mutual recognition",
-           einseitige_anerkennung: "Unilateral recognition", assoziierung: "Association", konformitaetsbewertung: "Conformity assessment only" },
+           einseitige_anerkennung: "Unilateral recognition", assoziierung: "Association", konformitaetsbewertung: "Conformity assessment only", nationale_regelung: "National rules" },
     euMitglied: "EU Member State: the Machinery Regulation and the CRA apply directly.",
     abkTitel: "Recognition via agreements",
     abkSub: "Countries outside the EU where compliance with the Machinery Regulation or the CRA gives market access via an agreement or recognition arrangement. \"Conformity assessment only\" means EU bodies may certify against the partner's rules; EU compliance alone is not enough there.",
@@ -402,6 +412,8 @@ const EU = new Set(DATA.regelungen.filter(r => r.id === "eu-cra" || r.id === "eu
 const STUFE_RANG = { ja: 0, teilweise: 1, offen: 2, nein: 3 };
 const STUFE_FARBE = { ja: "--st-verabschiedet", teilweise: "--st-entwurf", offen: "--st-freiwillig" };
 const besteStufe = (land, k) => land.abk.map(a => a.abdeckung[k].stufe).sort((x, y) => STUFE_RANG[x] - STUFE_RANG[y])[0];
+const legalFrage = (a, k) => a.abdeckung[k].legal_frage ? ((LANG === "en" && a.en?.legal_frage?.[k]) || a.abdeckung[k].legal_frage) : null;
+const hatLegal = (id, k) => !!anerk.get(id)?.abk.some(a => a.abdeckung[k].legal_frage);
 const abkBegr = (a, k) => (LANG === "en" && a.en?.abdeckung?.[k]) ? a.en.abdeckung[k] : a.abdeckung[k].begruendung;
 const abkEreignis = (a, i) => (LANG === "en" && a.en?.stichtage?.[i]) ? a.en.stichtage[i] : a.stichtage[i].ereignis;
 
@@ -467,7 +479,8 @@ function zeigeAnerkennung(det) {
   if (!a0) { det.innerHTML = `<h2>${esc(t().details)}</h2><p class="leer">${esc(t().detailsLeer)}</p>`; return; }
   const html = a0.abk.map(a => {
     const tl = a.stichtage.map((s, i) => `<li>${fmt(s.datum)} – ${esc(abkEreignis(a, i))}</li>`).join("");
-    const zeile = k => `<div style="margin-top:6px;font-size:13px"><strong>${t()[k]}: ${t().stufe[a.abdeckung[k].stufe]}.</strong> ${esc(abkBegr(a, k))}</div>`;
+    const zeile = k => `<div style="margin-top:6px;font-size:13px"><strong>${t()[k]}: ${t().stufe[a.abdeckung[k].stufe]}.</strong> ${esc(abkBegr(a, k))}</div>` +
+      (legalFrage(a, k) ? `<div class="legal-frage"><strong>⚖ ${esc(t().legalFrage)}:</strong> ${esc(legalFrage(a, k))}</div>` : "");
     return `<div class="reg-card">
       <h3>${esc(tx(a, "abkommen"))}</h3>
       <div class="badges">
@@ -537,7 +550,8 @@ function renderTexte() {
       `<span style="--c:var(--land-leer)">${t().keineRegelung}</span>`
     : `<span style="--c:var(--st-in_kraft)">${t().legEu}</span>` +
       Object.entries(STUFE_FARBE).map(([k, v]) => `<span style="--c:var(${v})">${t().stufe[k]}</span>`).join("") +
-      `<span style="--c:var(--land-leer)">${t().stufe.nein}</span>`;
+      `<span style="--c:var(--land-leer)">${t().stufe.nein}</span>` +
+      (ABK.some(a => a.abdeckung[ANSICHT].legal_frage) ? `<span class="legal">${t().legalLeg}</span>` : "");
 
   // Anerkennung über Abkommen (Tabelle)
   document.getElementById("abkommen-box").hidden = !ABK.length;
@@ -549,7 +563,9 @@ function renderTexte() {
                   || landName(x.l).localeCompare(landName(y.l)));
   for (const { l, a } of paare) {
     const tr = document.createElement("tr");
-    const st = k => { const s = a.abdeckung[k].stufe; return s === "nein" ? t().stufe.nein : `<span class="badge" style="--c:var(${STUFE_FARBE[s]})">${t().stufe[s]}</span>`; };
+    const st = k => { const s = a.abdeckung[k].stufe;
+      const basis = s === "nein" ? t().stufe.nein : `<span class="badge" style="--c:var(${STUFE_FARBE[s]})">${t().stufe[s]}</span>`;
+      return basis + (legalFrage(a, k) ? `<span class="legal-marke" title="${esc(legalFrage(a, k))}">${t().legalMarke}</span>` : ""); };
     tr.innerHTML = `<td>${esc(landName(l))}</td><td>${esc(tx(a, "kurzname"))}</td><td>${t().art[a.art]}</td>
       <td>${st("mvo")}</td><td>${st("cra")}</td><td>${geprueftZelle(a)}</td>`;
     tr.addEventListener("click", () => { if (ANSICHT === "regelungen") setzeAnsicht("mvo"); waehle({ iso: l.iso_n3 }); });
@@ -662,9 +678,12 @@ fetch("countries-50m.json")
       }
       if (EU.has(d.id)) return tipAn(ev, `<strong>${esc(landName(laender.get(d.id)))}</strong><br>${esc(t().legEu)}`);
       const l = anerk.get(d.id);
-      tipAn(ev, `<strong>${esc(landName(l))}</strong><br>${l.abk.map(a => `${esc(tx(a, "kurzname"))} · ${t().stufe[a.abdeckung[ANSICHT].stufe]}`).join("<br>")}`);
+      tipAn(ev, `<strong>${esc(landName(l))}</strong><br>${l.abk.map(a => `${esc(tx(a, "kurzname"))} · ${t().stufe[a.abdeckung[ANSICHT].stufe]}${a.abdeckung[ANSICHT].legal_frage ? " · " + t().legalMarke : ""}`).join("<br>")}`);
     };
 
+    const muster = svg.append("defs").append("pattern").attr("id", "legal-schraffur")
+      .attr("patternUnits", "userSpaceOnUse").attr("width", 5).attr("height", 5).attr("patternTransform", "rotate(45)");
+    const musterLinie = muster.append("rect").attr("width", 1.6).attr("height", 5);
     const pfade = svg.append("g").selectAll("path").data(geo.features).join("path")
       .attr("d", path)
       .on("mousemove", hover).on("mouseleave", tipAus).on("click", klick);
@@ -676,6 +695,10 @@ fetch("countries-50m.json")
     const groessteJeId = new Map();
     for (const f of geo.features) groessteJeId.set(f.id, Math.max(groessteJeId.get(f.id) || 0, flaeche(f)));
     const klein = geo.features.filter(f => mitDaten(f.id) && groessteJeId.get(f.id) < 30 && flaeche(f) === groessteJeId.get(f.id));
+    // Schraffur für "Durch Legal zu klären" (nur in den Anerkennungsansichten)
+    const legalIds = new Set(ABK.flatMap(a => a.laender.map(l => l.iso_n3)));
+    const schraffur = svg.append("g").selectAll("path").data(geo.features.filter(f => legalIds.has(f.id))).join("path")
+      .attr("class", "legal").attr("d", path);
     const punkte = svg.append("g").selectAll("circle").data(klein).join("circle")
       .attr("class", "mini").attr("r", 4)
       .attr("cx", d => path.centroid(d)[0]).attr("cy", d => path.centroid(d)[1])
@@ -684,7 +707,11 @@ fetch("countries-50m.json")
     faerben = () => {
       pfade.attr("class", d => "land" + (anklickbar(d.id) ? " reg" : "")).attr("fill", d => landFarbe(d.id))
         .classed("sel", d => !!(auswahl?.iso && d.id === auswahl.iso));
-      punkte.attr("fill", d => landFarbe(d.id)).style("display", d => anklickbar(d.id) ? null : "none");
+      punkte.attr("fill", d => landFarbe(d.id)).style("display", d => anklickbar(d.id) ? null : "none")
+        .attr("stroke", d => ANSICHT !== "regelungen" && hatLegal(d.id, ANSICHT) ? css("--signal") : null)
+        .attr("stroke-width", d => ANSICHT !== "regelungen" && hatLegal(d.id, ANSICHT) ? 2 : null);
+      musterLinie.attr("fill", css("--signal"));
+      schraffur.style("display", d => ANSICHT !== "regelungen" && hatLegal(d.id, ANSICHT) ? null : "none");
     };
     faerben();
 

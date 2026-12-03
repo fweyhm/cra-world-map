@@ -39,7 +39,7 @@ claude --plugin-dir <Pfad zum geklonten Repository>
 | Befehl | Wirkung |
 |---|---|
 | `/cra-map land <Land>` | Alle erfassten Regelungen eines Landes als Liste mit Links zu den Quellen (z. B. `/cra-map land Schweiz`, `/cra-map land UK`, `/cra-map land DEU`) |
-| `/cra-map abkommen [mvo\|cra]` | Länder außerhalb der EU, in denen die Erfüllung von Maschinenverordnung und/oder CRA über Abkommen Marktzugang verschafft (EWR, MRA mit der Schweiz, Zollunion mit der Türkei, einseitige Anerkennung usw.). Im Dashboard auch als Kartenansicht, z. B. `?ansicht=mvo` |
+| `/cra-map abkommen [mvo\|cra]` | Länder außerhalb der EU, in denen die Erfüllung von Maschinenverordnung und/oder CRA über Abkommen Marktzugang verschafft (EWR, MRA mit der Schweiz, Zollunion mit der Türkei, einseitige Anerkennung usw.). Im Dashboard auch als Kartenansicht, z. B. `?ansicht=mvo`. Fälle mit „⚖ Legal klären“ tragen eine konkrete Frage an die Rechtsabteilung (auf der Karte rot schraffiert) |
 | `/cra-map pdf [regelungen\|mvo\|cra]` | Karte, Kennzahlen und Tabellen als PDF (A4 quer) über Edge/Chrome ohne Fenster exportieren. Im Dashboard gibt es dafür auch den Knopf „PDF / Drucken" |
 | `/cra-map aktualisieren` | Alle Einträge prüfen, nach neuen Vorhaben suchen, Änderungen zur Freigabe vorlegen, übernehmen, rendern und das veröffentlichte Dashboard aktualisieren |
 | `/cra-map` oder `/cra-map render` | Datensatz validieren und Dashboard erzeugen |

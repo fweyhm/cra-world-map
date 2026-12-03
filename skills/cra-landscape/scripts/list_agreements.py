@@ -19,7 +19,7 @@ from list_country import systemsprache  # noqa: E402
 
 RANG = {"ja": 0, "teilweise": 1, "offen": 2, "nein": 3}
 ART_RANG = ["gleiches_recht", "zollunion", "gegenseitige_anerkennung", "einseitige_anerkennung",
-            "assoziierung", "konformitaetsbewertung"]
+            "assoziierung", "nationale_regelung", "konformitaetsbewertung"]
 
 TEXTE = {
     "de": {
@@ -44,6 +44,7 @@ TEXTE = {
             "einseitige_anerkennung": "Einseitige Anerkennung",
             "assoziierung": "Assoziierung",
             "konformitaetsbewertung": "Nur Konformitätsbewertung",
+            "nationale_regelung": "Nationale Regelung",
         },
         "art_erkl": {
             "gleiches_recht": "Die EU-Verordnung gilt dort ebenfalls (z. B. EWR-Übernahme, Windsor-Rahmen); "
@@ -56,6 +57,8 @@ TEXTE = {
             "assoziierung": "Assoziierungs- bzw. Binnenmarktabkommen mit Pflicht zur Rechtsangleichung.",
             "konformitaetsbewertung": "Nur Prüfstellen werden gegenseitig anerkannt: EU-Stellen dürfen nach den "
                                       "Vorschriften des Partnerlands prüfen. EU-Konformität allein genügt nicht.",
+            "nationale_regelung": "Kein Abkommen; nationales Recht ohne allgemeine Anerkennung der EU-Konformität. "
+                                  "EU-Unterlagen können Grundlage für das nationale Verfahren sein.",
         },
         "art_label": "Art", "mvo": "Maschinenverordnung", "cra": "CRA", "stichtage": "Stichtage",
         "quelle": "Quelle", "hinweis": "Hinweis", "laender": "Länder", "offen": "offen",
@@ -66,6 +69,13 @@ TEXTE = {
         "leer": "Im Datensatz sind noch keine Abkommen erfasst. Mit `/cra-map abkommen aktualisieren` "
                 "recherchieren lassen.",
         "geschrieben": "Geschrieben: {}",
+        "legal_marke": "Legal klären",
+        "h_legal": "Durch Legal zu klären",
+        "legal_einl": "Fälle, in denen die Rechtslage eine Auslegung erfordert, widersprüchlich ist oder eine "
+                      "Übergangslücke besteht. Die Stufe in den Tabellen bleibt die fachliche Einschätzung; vor "
+                      "einer Entscheidung die Frage durch die Rechtsabteilung klären lassen.",
+        "legal_kopf": ["Land", "Abkommen", "Rechtsakt", "Stufe", "Frage an Legal"],
+        "legal_label": "Legal klären",
     },
     "en": {
         "titel": "Recognition via agreements: Machinery Regulation and CRA",
@@ -89,6 +99,7 @@ TEXTE = {
             "einseitige_anerkennung": "Unilateral recognition",
             "assoziierung": "Association",
             "konformitaetsbewertung": "Conformity assessment only",
+            "nationale_regelung": "National rules",
         },
         "art_erkl": {
             "gleiches_recht": "The EU regulation applies there as well (e.g. EEA incorporation, Windsor "
@@ -101,6 +112,8 @@ TEXTE = {
             "assoziierung": "Association or internal-market agreement with an obligation to align legislation.",
             "konformitaetsbewertung": "Only conformity assessment bodies are mutually recognised: EU bodies may "
                                       "certify against the partner's rules. EU compliance alone is not enough.",
+            "nationale_regelung": "No agreement; national law without general recognition of EU conformity. EU "
+                                  "documentation may serve as the basis for the national procedure.",
         },
         "art_label": "Type", "mvo": "Machinery Regulation", "cra": "CRA", "stichtage": "Deadlines",
         "quelle": "Source", "hinweis": "Note", "laender": "Countries", "offen": "open",
@@ -110,6 +123,13 @@ TEXTE = {
                 "clarified case by case with the legal department or Product Security / Compliance.",
         "leer": "No agreements are recorded in the dataset yet. Run `/cra-map abkommen aktualisieren` to research them.",
         "geschrieben": "Written: {}",
+        "legal_marke": "legal review",
+        "h_legal": "To be clarified by Legal",
+        "legal_einl": "Cases where the legal position needs interpretation, is contradictory or has a transition "
+                      "gap. The level in the tables remains the technical assessment; have the question clarified "
+                      "by the legal department before deciding.",
+        "legal_kopf": ["Country", "Agreement", "Act", "Level", "Question for Legal"],
+        "legal_label": "Legal review",
     },
 }
 
@@ -134,6 +154,19 @@ def begruendung(a, k):
         if wert:
             return wert
     return a["abdeckung"][k]["begruendung"]
+
+
+def legal_frage(a, k):
+    """Frage an die Rechtsabteilung oder None."""
+    frage = a["abdeckung"][k].get("legal_frage")
+    if frage and SPRACHE == "en":
+        frage = ((a.get("en") or {}).get("legal_frage") or {}).get(k) or frage
+    return frage
+
+
+def stufe_text(a, k):
+    text = t("stufe")[a["abdeckung"][k]["stufe"]]
+    return f"{text} ⚖ {t('legal_marke')}" if a["abdeckung"][k].get("legal_frage") else text
 
 
 def ereignis(a, i):
@@ -168,7 +201,7 @@ def zeilen_tabelle(paare):
     for land, a in paare:
         geprueft = fmt_datum(a["geprueft_am"]) if a.get("geprueft_am") else t("offen")
         z.append(f"| **{zelle(landname(land))}** | {zelle(tx(a, 'kurzname'))} | {t('art')[a['art']]} | "
-                 f"{t('stufe')[a['abdeckung']['mvo']['stufe']]} | {t('stufe')[a['abdeckung']['cra']['stufe']]} | "
+                 f"{stufe_text(a, 'mvo')} | {stufe_text(a, 'cra')} | "
                  f"{geprueft} | [{t('primaer')}]({a['quelle']}) |")
     return z
 
@@ -207,6 +240,19 @@ def main():
         aus += [f"## {t('h_abgedeckt')}", ""] + (zeilen_tabelle(abgedeckt) if abgedeckt else [t("keine")]) + [""]
         if rest:
             aus += [f"## {t('h_rest')}", ""] + zeilen_tabelle(rest) + [""]
+        keys = [args.nur] if args.nur else ["mvo", "cra"]
+        legal = [(a, k) for a in sorted(abkommen, key=lambda a: (bester_rang(a, args.nur),
+                                                                   ART_RANG.index(a["art"])))
+                 for k in keys if legal_frage(a, k)]
+        if legal:
+            kopf = t("legal_kopf")
+            aus += [f"## {t('h_legal')}", "", t("legal_einl"), "",
+                    "| " + " | ".join(kopf) + " |", "|" + "---|" * len(kopf)]
+            for a, k in legal:
+                laender = ", ".join(landname(l) for l in a["laender"])
+                aus.append(f"| **{zelle(laender)}** | {zelle(tx(a, 'kurzname'))} | {t(k)} | "
+                           f"{t('stufe')[a['abdeckung'][k]['stufe']]} | {zelle(legal_frage(a, k))} |")
+            aus.append("")
         if not args.ohne_details:
             aus += [f"## {t('h_details')}", ""]
             for a in sorted(abkommen, key=lambda a: (bester_rang(a, args.nur), ART_RANG.index(a["art"]))):
@@ -215,6 +261,8 @@ def main():
                 aus.append(f"- **{t('art_label')}:** {t('art')[a['art']]}")
                 for k in ([args.nur] if args.nur else ["mvo", "cra"]):
                     aus.append(f"- **{t(k)}:** {t('stufe')[a['abdeckung'][k]['stufe']]}. {begruendung(a, k)}")
+                    if legal_frage(a, k):
+                        aus.append(f"  - **⚖ {t('legal_label')}:** {legal_frage(a, k)}")
                 if a["stichtage"]:
                     aus.append(f"- **{t('stichtage')}:** " + "; ".join(
                         f"{fmt_datum(s['datum'])} {ereignis(a, i)}" for i, s in enumerate(a["stichtage"])))
