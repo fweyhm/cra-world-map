@@ -1,6 +1,6 @@
 ---
 description: CRA-Weltkarte / CRA world map – Länder, Abkommen, aktualisieren, rendern / countries, agreements, refresh, render
-argument-hint: "[land|country <Land> | abkommen|agreements [mvo|cra] | aktualisieren|refresh | render | update <Land> | review]"
+argument-hint: "[land|country <Land> | abkommen|agreements [mvo|cra] | pdf [regelungen|mvo|cra] | aktualisieren|refresh | render | update <Land> | review]"
 ---
 
 Nutze den Skill `cra-landscape` dieses Plugins und führe den passenden Modus aus.
@@ -16,6 +16,7 @@ Jeder Modus hat eine deutsche und eine englische Variante; beide verhalten sich 
 | `abkommen [mvo\|cra]` | `agreements [machinery\|mvo\|cra]` | **Abkommen**: Länder, in denen die Erfüllung von Maschinenverordnung und/oder CRA über Abkommen Marktzugang verschafft |
 | `abkommen aktualisieren` | `agreements refresh` | Abkommen neu recherchieren, Änderungsvorschlag zur Freigabe vorlegen |
 | `aktualisieren` | `refresh` | **Aktualisieren**: alle Einträge prüfen, nach neuen Vorhaben suchen, Vorschlag zur Freigabe vorlegen, danach übernehmen, rendern und das veröffentlichte Dashboard aktualisieren |
+| `pdf [regelungen\|mvo\|cra]` | `pdf [regulations\|machinery\|cra]` | **PDF**: Karte, Kennzahlen und Tabellen als PDF (A4 quer) exportieren. Optionen: `--ansicht` / `--view`, `--datei` / `--file` |
 | kein Argument oder `render` | no argument or `render` | **Render**: Datensatz validieren, Dashboard erzeugen, Ergebnis zeigen |
 | `update <Land>` | `update <country>` | **Update**: ein Land bzw. eine Jurisdiktion nachrecherchieren, Vorschlag zeigen, erst nach Freigabe schreiben, danach rendern |
 | `review` | `review` | **Review**: Einträge mit `geprueft_am` = null oder älter als 180 Tage priorisiert auflisten |

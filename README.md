@@ -40,6 +40,7 @@ claude --plugin-dir <path to the cloned repository>
 |---|---|
 | `/cra-map country <country>` | All recorded regulations for a country as a list with links to the sources (e.g. `/cra-map country Germany`, `/cra-map country UK`, `/cra-map country CHE`) |
 | `/cra-map agreements [machinery\|cra]` | Countries outside the EU where compliance with the Machinery Regulation and/or the CRA gives market access via agreements (EEA, customs union with Türkiye, etc.). Also available in the dashboard as map views, e.g. `?ansicht=mvo` |
+| `/cra-map pdf [regulations\|machinery\|cra]` | Export map, key figures and tables as PDF (A4 landscape) via headless Edge/Chrome. The dashboard also has a "PDF / Print" button |
 | `/cra-map agreements refresh` | Research the agreements again and present changes for approval |
 | `/cra-map refresh` | Full update: check all entries, search for new initiatives, present changes for approval, apply them, render and update the published dashboard |
 | `/cra-map` or `/cra-map render` | Validate the dataset and generate the dashboard |
@@ -63,6 +64,7 @@ Every command also has a German variant (`land`, `abkommen`, `aktualisieren`); s
 | `skills/cra-landscape/scripts/apply_changes.py` | Preview and application of change proposals |
 | `skills/cra-landscape/scripts/list_country.py` | Country list with sources as Markdown |
 | `skills/cra-landscape/scripts/list_agreements.py` | Recognition via agreements as Markdown |
+| `skills/cra-landscape/scripts/export_pdf.py` | PDF export of the dashboard |
 | `agents/regulation-researcher.md` | Source-backed verification and research per jurisdiction |
 | `agents/regulation-scout.md` | Search for new initiatives |
 | `proposals/` | Change proposals per update |
@@ -100,6 +102,15 @@ List recognition via agreements:
 python skills/cra-landscape/scripts/list_agreements.py --only machinery --lang en
 ```
 
+Export as PDF (A4 landscape; needs Edge, Chrome or Chromium and internet access for D3):
+
+```
+python skills/cra-landscape/scripts/export_pdf.py --view machinery --lang en
+python skills/cra-landscape/scripts/export_pdf.py --view cra --lang en --file cra-recognition.pdf
+```
+
+Without `--file` the PDF goes to `dist/cra-karte-<view>-<lang>.pdf`. If the browser is not found, set its path in `CRA_MAP_BROWSER`. Alternatively use the "PDF / Print" button in the dashboard and choose "Save as PDF".
+
 Preview and apply a change proposal:
 
 ```
@@ -107,7 +118,7 @@ python skills/cra-landscape/scripts/apply_changes.py proposals/<file>.json
 python skills/cra-landscape/scripts/apply_changes.py proposals/<file>.json --apply [--only 1,3,eu-cra]
 ```
 
-`--apply` applies the proposal; `--only` restricts it to the given numbers or ids. All options also have German names (`--sprache`, `--nur-anwendbar`, `--ohne-details`, `--datei`, `--nur`, `--anwenden`, `--anwendbarkeit`).
+`--apply` applies the proposal; `--only` restricts it to the given numbers or ids. All options also have German names (`--sprache`, `--nur-anwendbar`, `--ohne-details`, `--datei`, `--nur`, `--anwenden`, `--anwendbarkeit`, `--ansicht`).
 
 ## Data status
 

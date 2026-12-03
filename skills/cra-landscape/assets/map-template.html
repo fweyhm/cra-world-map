@@ -95,6 +95,44 @@
   tbody tr:hover { background: var(--surface); }
   td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   footer { margin-top: 28px; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 10px; }
+  .kopf-rechts { display: flex; gap: 8px; align-items: flex-start; flex: none; }
+  .pdf-knopf { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
+  .pdf-knopf:hover { border-color: var(--primaer); }
+  .pdf-knopf:focus-visible { outline: 2px solid var(--akzent); outline-offset: 1px; }
+  .nur-druck { display: none; }
+
+  /* Drucklayout / PDF: A4 quer, immer helles Farbschema, ohne Bedienelemente */
+  @page { size: A4 landscape; margin: 10mm; }
+  @media print {
+    :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+      --bg: #ffffff; --surface: #f4f6f7; --text: #000000; --text-muted: #5a6166;
+      --border: #d9dee1; --land-leer: #e6e9eb; --land-rand: #ffffff;
+      --st-in_kraft: #005076; --st-verabschiedet: #0e85a7; --st-entwurf: #9fd0de; --st-freiwillig: #7b8388;
+      color-scheme: light;
+    }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 10pt; }
+    .wrap { max-width: none; padding: 0; }
+    .sprache, .pdf-knopf, #ansicht, .tip, aside .leer { display: none !important; }
+    .nur-druck { display: block; }
+    header { margin-bottom: 8px; padding-bottom: 6px; }
+    h1 { font-size: 18pt; }
+    .kpis { grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
+    .kpi { padding: 4px 8px; font-size: 8pt; }
+    .kpi .v { font-size: 14pt; }
+    .main { display: block; }
+    .map-box { break-inside: avoid; }
+    #map { max-height: 100mm; }
+    aside { margin-top: 8px; break-inside: avoid; }
+    aside:has(.leer) { display: none; }
+    tbody tr { cursor: default; }
+    tr, .reg-card { break-inside: avoid; }
+    thead { display: table-header-group; }
+    section.tabelle { margin-top: 12px; }
+    section.tabelle h2 { break-after: avoid; }
+    a { color: var(--text); text-decoration: none; }
+    footer { margin-top: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -102,9 +140,12 @@
   <header>
     <div class="kopf">
       <h1 data-i18n="titel">Cybersicherheitsregularien für Industriemaschinen</h1>
-      <div class="sprache" role="group" aria-label="Sprache / Language">
-        <button type="button" data-lang="de" aria-pressed="false">DE</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <div class="kopf-rechts">
+        <button type="button" class="pdf-knopf" id="pdf-knopf" data-i18n="pdfKnopf"></button>
+        <div class="sprache" role="group" aria-label="Sprache / Language">
+          <button type="button" data-lang="de" aria-pressed="false">DE</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
     <p class="sub"><span data-i18n="untertitel"></span> · <span data-i18n="datenstand"></span> <span id="stand"></span></p>
@@ -180,6 +221,7 @@
   <footer>
     <span data-i18n="fusszeile"></span>
     <span data-i18n="karte"></span>
+    <span class="nur-druck" id="druck-info"></span>
   </footer>
 </div>
 
@@ -192,6 +234,8 @@ const DATA = /*__CRA_DATA__*/null;
 const T = {
   de: {
     seitentitel: "CRA-Weltkarte",
+    pdfKnopf: "PDF / Drucken",
+    druckInfo: (d, a) => `Exportiert am ${d} · Ansicht: ${a}`,
     titel: "Cybersicherheitsregularien für Industriemaschinen",
     untertitel: "Welche Länder haben Regularien ähnlich dem EU Cyber Resilience Act erlassen, die auf industrielle Maschinen anwendbar sind?",
     datenstand: "Datenstand",
@@ -241,6 +285,8 @@ const T = {
   },
   en: {
     seitentitel: "CRA World Map",
+    pdfKnopf: "PDF / Print",
+    druckInfo: (d, a) => `Exported on ${d} · View: ${a}`,
     titel: "Cybersecurity regulations for industrial machinery",
     untertitel: "Which countries have adopted regulations similar to the EU Cyber Resilience Act that apply to industrial machinery?",
     datenstand: "Data as of",
@@ -558,6 +604,30 @@ document.querySelectorAll(".sprache button").forEach(b => b.addEventListener("cl
   renderTexte();
 }));
 renderTexte();
+
+// ---------- PDF / Drucken ----------
+// Vor dem Druck helles Farbschema erzwingen (Kartenfarben werden per JS aus den CSS-Variablen gelesen)
+let themaVorDruck = null;
+function vorDruck() {
+  themaVorDruck = document.documentElement.getAttribute("data-theme");
+  document.documentElement.setAttribute("data-theme", "light");
+  const name = { regelungen: t().ansRegelungen, mvo: t().ansMvo, cra: t().ansCra }[ANSICHT];
+  document.getElementById("druck-info").textContent =
+    t().druckInfo(new Date().toLocaleDateString(t().datum, { day: "2-digit", month: "2-digit", year: "numeric" }), name);
+  faerben();
+}
+function nachDruck() {
+  if (themaVorDruck === null) document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", themaVorDruck);
+  faerben();
+}
+window.addEventListener("beforeprint", vorDruck);
+window.addEventListener("afterprint", nachDruck);
+document.getElementById("pdf-knopf").addEventListener("click", () => {
+  try { window.print(); } catch (e) { console.warn("Drucken nicht möglich:", e); }
+});
+// Für den Export per Skript (Edge/Chrome ohne Fenster): ?druck=1 bereitet die Seite direkt vor
+try { if (new URLSearchParams(location.search).get("druck") === "1") vorDruck(); } catch (e) {}
 
 // ---------- Karte ----------
 const svg = d3.select("#map");
