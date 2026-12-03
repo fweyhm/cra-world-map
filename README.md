@@ -1,23 +1,23 @@
 # cra-world-map
 
-Claude-Code-Plugin für ein Weltkarten-Dashboard: Welche Länder haben Cybersicherheitsregularien ähnlich dem EU Cyber Resilience Act (CRA) erlassen oder in Vorbereitung, die auf **industrielle Maschinen** anwendbar sind?
+**English** · [Deutsch](README.de.md)
 
-Das Dashboard zeigt:
-- eine Weltkarte, eingefärbt nach Status (in Kraft, verabschiedet, Entwurf, freiwillig)
-- Kennzahlen, darunter den nächsten Stichtag und die Zahl der Länder mit Regelung in Vorbereitung
-- Details je Land mit Kernpflichten, Stichtagen und Primärquelle
-- Vorhaben in Vorbereitung mit Verfahrensstand
-- nicht berücksichtigte Regelungen mit Begründung
+Claude Code plugin for a world map dashboard: which countries have adopted or are preparing cybersecurity regulations similar to the EU Cyber Resilience Act (CRA) that apply to **industrial machinery**?
 
-> Informationsübersicht ohne Anspruch auf Vollständigkeit, keine Rechtsberatung.
+The dashboard shows:
+- a world map coloured by status (in force, adopted, draft, voluntary)
+- key figures, including the next deadline and the number of countries with regulation in preparation
+- details per country with key obligations, deadlines and primary source
+- initiatives in preparation with their procedure status
+- regulations not considered, with the rationale
 
-**Sprachen / Languages:** Deutsch und Englisch. Das Dashboard folgt der Browser- bzw. Systemsprache des Betrachters (Deutsch bei `de`, sonst Englisch) und lässt sich oben rechts mit DE/EN umschalten; `?lang=en` erzwingt Englisch. Die Länderliste folgt der Anzeigesprache des Betriebssystems, überschreibbar mit `--sprache en`. Claude antwortet in der Sprache des Nutzers.
+> Informational overview without claim to completeness; not legal advice.
 
-*English:* The dashboard follows the viewer's browser/system language (German for `de`, English otherwise) and has a DE/EN toggle; `?lang=en` forces English. The country list follows the OS display language; override with `--sprache en` or `CRA_MAP_SPRACHE=en`. Claude replies in the user's language, e.g. `/cra-map land Germany`.
+**Languages:** German and English. The dashboard follows the viewer's browser/system language (German for `de`, English otherwise) and has a DE/EN toggle in the top right corner; `?lang=en` forces English. The country list follows the operating system's display language; override it with `--sprache en` or the environment variable `CRA_MAP_SPRACHE=en`. Claude replies in the user's language.
 
-![Dashboard mit Kennzahlen, Weltkarte und Tabellen zu geltenden und geplanten Regelungen (Datenstand 03.12.2026)](docs/screenshot.png)
+![Dashboard with key figures, world map and tables of regulations in force and planned (data as of 2026-12-03, German view)](docs/screenshot.png)
 
-*Datenstand des Screenshots: 03.12.2026*
+*Screenshot data as of 2026-12-03 (German view).*
 
 ## Installation
 
@@ -28,80 +28,83 @@ In Claude Code:
 /plugin install cra-world-map@cra-world-map
 ```
 
-Lokal testen aus einem geklonten Repository:
+To test locally from a cloned repository:
 
 ```
-claude --plugin-dir <Pfad zum geklonten Repository>
+claude --plugin-dir <path to the cloned repository>
 ```
 
-## Verwendung
+## Usage
 
-| Befehl | Wirkung |
+| Command | Effect |
 |---|---|
-| `/cra-map land <Land>` | Alle erfassten Regelungen eines Landes als Liste mit Links zu den Quellen (z. B. `/cra-map land Schweiz`, `/cra-map land UK`, `/cra-map land DEU`) |
-| `/cra-map aktualisieren` | Alle Einträge prüfen, nach neuen Vorhaben suchen, Änderungen zur Freigabe vorlegen, übernehmen, rendern und das veröffentlichte Dashboard aktualisieren |
-| `/cra-map` oder `/cra-map render` | Datensatz validieren und Dashboard erzeugen |
-| `/cra-map update <Land>` | Ein Land bzw. eine Jurisdiktion nachrecherchieren |
-| `/cra-map review` | Ungeprüfte oder veraltete Einträge auflisten |
+| `/cra-map land <country>` | All recorded regulations for a country as a list with links to the sources (e.g. `/cra-map land Germany`, `/cra-map land UK`, `/cra-map land CHE`) |
+| `/cra-map aktualisieren` | Update: check all entries, search for new initiatives, present changes for approval, apply them, render and update the published dashboard |
+| `/cra-map` or `/cra-map render` | Validate the dataset and generate the dashboard |
+| `/cra-map update <country>` | Research a single country or jurisdiction again |
+| `/cra-map review` | List unverified or outdated entries |
 
-Änderungen am Datensatz werden immer erst als Vorschlag gezeigt und nur nach Freigabe geschrieben.
+The command keywords (`land`, `aktualisieren`) are German. Changes to the dataset are always shown as a proposal first and written only after approval.
 
-## Aufbau
+## Structure
 
-| Pfad | Zweck |
+| Path | Purpose |
 |---|---|
-| `.claude-plugin/plugin.json` | Plugin-Manifest |
-| `.claude-plugin/marketplace.json` | Marketplace-Eintrag für die Installation aus GitHub |
-| `commands/cra-map.md` | Befehl `/cra-map` |
-| `skills/cra-landscape/SKILL.md` | Ablauf, Grundsätze, Datenschema, Statusdefinitionen |
-| `skills/cra-landscape/data/regulations.json` | Kuratierter Datensatz (einzige Wahrheitsquelle, Texte deutsch mit englischem Block `en`) |
-| `skills/cra-landscape/assets/map-template.html` | Dashboard-Vorlage (D3) |
-| `skills/cra-landscape/assets/countries-50m.json` | Kartengrundlage ([world-atlas](https://github.com/topojson/world-atlas) 2.0.2, Natural Earth) |
-| `skills/cra-landscape/scripts/render.py` | Validierung und Rendering |
-| `skills/cra-landscape/scripts/apply_changes.py` | Vorschau und Übernahme von Änderungsvorschlägen |
-| `skills/cra-landscape/scripts/list_country.py` | Länderliste mit Quellen als Markdown |
-| `agents/regulation-researcher.md` | Quellenbelegte Prüfung und Recherche je Jurisdiktion |
-| `agents/regulation-scout.md` | Suche nach neuen Vorhaben |
-| `proposals/` | Änderungsvorschläge je Aktualisierung |
-| `publikation.json` | URL des veröffentlichten Dashboards |
+| `.claude-plugin/plugin.json` | Plugin manifest |
+| `.claude-plugin/marketplace.json` | Marketplace entry for installation from GitHub |
+| `commands/cra-map.md` | `/cra-map` command |
+| `skills/cra-landscape/SKILL.md` | Workflow, principles, data schema, status definitions |
+| `skills/cra-landscape/data/regulations.json` | Curated dataset (single source of truth; German texts with an English block `en`) |
+| `skills/cra-landscape/assets/map-template.html` | Dashboard template (D3) |
+| `skills/cra-landscape/assets/countries-50m.json` | Map data ([world-atlas](https://github.com/topojson/world-atlas) 2.0.2, Natural Earth) |
+| `skills/cra-landscape/scripts/render.py` | Validation and rendering |
+| `skills/cra-landscape/scripts/apply_changes.py` | Preview and application of change proposals |
+| `skills/cra-landscape/scripts/list_country.py` | Country list with sources as Markdown |
+| `agents/regulation-researcher.md` | Source-backed verification and research per jurisdiction |
+| `agents/regulation-scout.md` | Search for new initiatives |
+| `proposals/` | Change proposals per update |
+| `publikation.json` | URL of the published dashboard |
 
-## Ohne Claude rendern
+## Rendering without Claude
 
-Voraussetzung: Python 3.10 oder neuer, keine weiteren Pakete.
+Requirement: Python 3.10 or later, no additional packages.
 
 ```
 python skills/cra-landscape/scripts/render.py
 python -m http.server 8765 --directory dist
 ```
 
-Dann `http://localhost:8765/cra-dashboard.html` öffnen. Die Kartendaten werden per `fetch` geladen und funktionieren deshalb nicht über `file://`.
+Then open `http://localhost:8765/cra-dashboard.html` (append `?lang=en` for English). The map data is loaded via `fetch` and therefore does not work over `file://`.
 
-Prüfansicht einschließlich unklarer Fälle:
+Review view including unclear cases:
 
 ```
 python skills/cra-landscape/scripts/render.py --anwendbarkeit ja,teilweise,zu_pruefen
 ```
 
-Regelungen eines Landes mit Quellen ausgeben:
+List a country's regulations with sources:
 
 ```
-python skills/cra-landscape/scripts/list_country.py Schweiz
-python skills/cra-landscape/scripts/list_country.py DEU --nur-anwendbar --datei liste-deutschland.md
-python skills/cra-landscape/scripts/list_country.py "United Kingdom" --sprache en
+python skills/cra-landscape/scripts/list_country.py Switzerland --sprache en
+python skills/cra-landscape/scripts/list_country.py DEU --nur-anwendbar --datei list-germany.md
 ```
 
-Änderungsvorschlag prüfen und übernehmen:
+Options: `--nur-anwendbar` (applicable only), `--ohne-details` (table only), `--datei` (write to file), `--sprache de|en|auto`.
+
+Preview and apply a change proposal:
 
 ```
-python skills/cra-landscape/scripts/apply_changes.py proposals/<datei>.json
-python skills/cra-landscape/scripts/apply_changes.py proposals/<datei>.json --anwenden [--nur 1,3,eu-cra]
+python skills/cra-landscape/scripts/apply_changes.py proposals/<file>.json
+python skills/cra-landscape/scripts/apply_changes.py proposals/<file>.json --anwenden [--nur 1,3,eu-cra]
 ```
 
-## Datenstand
+`--anwenden` applies the proposal; `--nur` restricts it to the given numbers or ids.
 
-Erfasst sind derzeit unter anderem EU-CRA, EU-Maschinenverordnung, deren EWR-Übernahme, die türkische Maschinensicherheitsverordnung, JC-STAR (Japan) sowie Vorhaben in der Schweiz und im Vereinigten Königreich. Einträge mit `geprueft_am = null` sind noch nicht vollständig gegen die Primärquelle verifiziert und werden im Dashboard als ungeprüft markiert.
+## Data status
 
-## Lizenzen Dritter
+The dataset currently covers, among others, the EU CRA, the EU Machinery Regulation and its incorporation into the EEA Agreement, the Turkish Machinery Safety Regulation, JC-STAR (Japan) and initiatives in Switzerland and the United Kingdom. Entries with `geprueft_am = null` have not yet been fully verified against the primary source and are marked as unverified in the dashboard.
 
-- Kartendaten: world-atlas (ISC-Lizenz), basierend auf Natural Earth (gemeinfrei)
-- D3 und topojson-client werden zur Laufzeit von cdnjs bzw. jsDelivr geladen (ISC-Lizenz)
+## Third-party licences
+
+- Map data: world-atlas (ISC licence), based on Natural Earth (public domain)
+- D3 and topojson-client are loaded at runtime from cdnjs and jsDelivr (ISC licence)
