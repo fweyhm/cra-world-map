@@ -225,11 +225,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("land", help="Ländername (deutsch oder englisch), ISO-3-Code (DEU) oder numerischer Code (276)")
     ap.add_argument("--data", default=SKILL_DIR / "data" / "regulations.json", type=Path)
-    ap.add_argument("--nur-anwendbar", action="store_true",
-                    help="nur Regelungen, die auf Industriemaschinen anwendbar sind (ja/teilweise)")
-    ap.add_argument("--ohne-details", action="store_true", help="nur die Tabelle ausgeben")
-    ap.add_argument("--datei", type=Path, help="Ausgabe zusätzlich in diese Markdown-Datei schreiben")
-    ap.add_argument("--sprache", "--lang", choices=["auto", "de", "en"], default="auto",
+    ap.add_argument("--nur-anwendbar", "--applicable-only", dest="nur_anwendbar", action="store_true",
+                    help="nur Regelungen, die auf Industriemaschinen anwendbar sind / applicable regulations only")
+    ap.add_argument("--ohne-details", "--no-details", dest="ohne_details", action="store_true",
+                    help="nur die Tabelle ausgeben / table only")
+    ap.add_argument("--datei", "--file", dest="datei", type=Path,
+                    help="Ausgabe zusätzlich in diese Markdown-Datei schreiben / also write to this Markdown file")
+    ap.add_argument("--sprache", "--lang", dest="sprache", choices=["auto", "de", "en"], default="auto",
                     help="Ausgabesprache (Standard: auto = Betriebssystemsprache)")
     args = ap.parse_args()
     SPRACHE = systemsprache() if args.sprache == "auto" else args.sprache

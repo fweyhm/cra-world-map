@@ -38,14 +38,15 @@ claude --plugin-dir <path to the cloned repository>
 
 | Command | Effect |
 |---|---|
-| `/cra-map land <country>` | All recorded regulations for a country as a list with links to the sources (e.g. `/cra-map land Germany`, `/cra-map land UK`, `/cra-map land CHE`) |
-| `/cra-map abkommen [mvo\|cra]` | Countries outside the EU where compliance with the Machinery Regulation and/or the CRA gives market access via agreements (EEA, MRA with Switzerland, customs union with Türkiye, unilateral recognition, etc.). Also available in the dashboard as map views, e.g. `?ansicht=mvo` |
-| `/cra-map aktualisieren` | Update: check all entries, search for new initiatives, present changes for approval, apply them, render and update the published dashboard |
+| `/cra-map country <country>` | All recorded regulations for a country as a list with links to the sources (e.g. `/cra-map country Germany`, `/cra-map country UK`, `/cra-map country CHE`) |
+| `/cra-map agreements [machinery\|cra]` | Countries outside the EU where compliance with the Machinery Regulation and/or the CRA gives market access via agreements (EEA, customs union with Türkiye, etc.). Also available in the dashboard as map views, e.g. `?ansicht=mvo` |
+| `/cra-map agreements refresh` | Research the agreements again and present changes for approval |
+| `/cra-map refresh` | Full update: check all entries, search for new initiatives, present changes for approval, apply them, render and update the published dashboard |
 | `/cra-map` or `/cra-map render` | Validate the dataset and generate the dashboard |
 | `/cra-map update <country>` | Research a single country or jurisdiction again |
 | `/cra-map review` | List unverified or outdated entries |
 
-The command keywords (`land`, `aktualisieren`) are German. Changes to the dataset are always shown as a proposal first and written only after approval.
+Every command also has a German variant (`land`, `abkommen`, `aktualisieren`); see [README.de.md](README.de.md). English variants make Claude reply in English. Changes to the dataset are always shown as a proposal first and written only after approval.
 
 ## Structure
 
@@ -81,26 +82,32 @@ Then open `http://localhost:8765/cra-dashboard.html` (append `?lang=en` for Engl
 Review view including unclear cases:
 
 ```
-python skills/cra-landscape/scripts/render.py --anwendbarkeit ja,teilweise,zu_pruefen
+python skills/cra-landscape/scripts/render.py --applicability yes,partly,to_check
 ```
 
 List a country's regulations with sources:
 
 ```
-python skills/cra-landscape/scripts/list_country.py Switzerland --sprache en
-python skills/cra-landscape/scripts/list_country.py DEU --nur-anwendbar --datei list-germany.md
+python skills/cra-landscape/scripts/list_country.py Switzerland --lang en
+python skills/cra-landscape/scripts/list_country.py DEU --applicable-only --file list-germany.md --lang en
 ```
 
-Options: `--nur-anwendbar` (applicable only), `--ohne-details` (table only), `--datei` (write to file), `--sprache de|en|auto`.
+Options: `--applicable-only`, `--no-details` (table only), `--file` (write to file), `--lang de|en|auto`.
+
+List recognition via agreements:
+
+```
+python skills/cra-landscape/scripts/list_agreements.py --only machinery --lang en
+```
 
 Preview and apply a change proposal:
 
 ```
 python skills/cra-landscape/scripts/apply_changes.py proposals/<file>.json
-python skills/cra-landscape/scripts/apply_changes.py proposals/<file>.json --anwenden [--nur 1,3,eu-cra]
+python skills/cra-landscape/scripts/apply_changes.py proposals/<file>.json --apply [--only 1,3,eu-cra]
 ```
 
-`--anwenden` applies the proposal; `--nur` restricts it to the given numbers or ids.
+`--apply` applies the proposal; `--only` restricts it to the given numbers or ids. All options also have German names (`--sprache`, `--nur-anwendbar`, `--ohne-details`, `--datei`, `--nur`, `--anwenden`, `--anwendbarkeit`).
 
 ## Data status
 

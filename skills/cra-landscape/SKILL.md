@@ -41,7 +41,22 @@ Das Dashboard zeigt Vorhaben mit Status `entwurf` in einem eigenen Bereich „In
 - **Dashboard:** folgt der Browser-/Systemsprache des Betrachters (`navigator.languages`: Deutsch bei `de`, sonst Englisch), umschaltbar über DE/EN oben rechts; die Wahl wird im Browser gemerkt. `?lang=de` bzw. `?lang=en` erzwingt eine Sprache.
 - **Länderliste:** `list_country.py` folgt der Anzeigesprache des Betriebssystems (Windows-Benutzeroberflächensprache, sonst `LANG`), überschreibbar mit `--sprache de|en` oder der Umgebungsvariablen `CRA_MAP_SPRACHE`. Im Modus Land `--sprache` passend zur Antwortsprache setzen.
 
-## Modus Land (`/cra-map land <Land>`)
+## Befehle in Deutsch und Englisch
+Jeder Unterbefehl hat eine englische Variante mit gleichem Verhalten: `land` = `country`, `abkommen` = `agreements` (`mvo` = `machinery`), `aktualisieren` = `refresh`, `abkommen aktualisieren` = `agreements refresh`; `render`, `update`, `review` gelten in beiden Sprachen. Englische Variante → auf Englisch antworten und den Skripten `--lang en` übergeben; deutsche Variante → Deutsch und `--sprache de`.
+
+Die Skriptoptionen haben ebenfalls englische Namen:
+
+| Deutsch | English |
+|---|---|
+| `--sprache` | `--lang` |
+| `--nur-anwendbar` | `--applicable-only` |
+| `--ohne-details` | `--no-details` |
+| `--datei` | `--file` |
+| `--nur` (list_agreements, apply_changes) | `--only` |
+| `--anwenden` | `--apply` |
+| `--anwendbarkeit ja,teilweise,zu_pruefen,nein` | `--applicability yes,partly,to_check,no` |
+
+## Modus Land (`/cra-map land <Land>` bzw. `/cra-map country <country>`)
 Gibt für ein Land alle erfassten Regelungen mit Links zu den Quellen aus, ausschließlich aus dem Datensatz.
 ```
 python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/list_country.py" "<Land>" --sprache <de|en> [--nur-anwendbar] [--ohne-details] [--datei <pfad.md>]
@@ -51,7 +66,7 @@ python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/list_country.py" "<La
 - Findet das Skript das Land nicht (Exit-Code 2), die vorgeschlagenen Namen nennen und anbieten, das Land mit `/cra-map update <Land>` zu recherchieren. Keine Regelungen aus dem Gedächtnis ergänzen.
 - Wünscht der Nutzer eine Datei, `--datei` verwenden und den Pfad nennen.
 
-## Modus Abkommen (`/cra-map abkommen [mvo|cra]`)
+## Modus Abkommen (`/cra-map abkommen [mvo|cra]` bzw. `/cra-map agreements [machinery|cra]`)
 Zeigt auf Anfrage, in welchen Ländern außerhalb der EU die Erfüllung der Maschinenverordnung (EU) 2023/1230 (`mvo`) bzw. des CRA (EU) 2024/2847 (`cra`) über Abkommen oder Anerkennungsregelungen Marktzugang verschafft. Grundlage ist ausschließlich der Bereich `anerkennungen` im Datensatz.
 ```
 python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/list_agreements.py" [--nur mvo|cra] --sprache <de|en> [--ohne-details] [--datei <pfad.md>]
@@ -67,7 +82,7 @@ python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/list_agreements.py" [
   - `konformitaetsbewertung`: nur Prüfstellen werden anerkannt (z. B. MRA mit Australien, Neuseeland, Kanada); EU-Konformität genügt **nicht**, daher Stufe nur `nein` oder `offen` (von `render.py` erzwungen). Den Umfang (z. B. Sektor Maschinen) in der Begründung nennen.
 - `abkommen aktualisieren`: Agent `regulation-researcher` je Abkommen bzw. Region parallel beauftragen, Ergebnisse als Vorschlag mit `"bereich": "anerkennungen"` im Format von `apply_changes.py` schreiben, Vorschau zeigen, nach Freigabe übernehmen und rendern (wie Modus Aktualisieren).
 
-## Modus Aktualisieren (`/cra-map aktualisieren`)
+## Modus Aktualisieren (`/cra-map aktualisieren` bzw. `/cra-map refresh`)
 Bringt Datensatz und Dashboard in einem Durchlauf auf den aktuellen Stand. Ablauf:
 
 1. **Prüfen (parallel):** Agent `regulation-researcher` im Prüfmodus beauftragen, je Jurisdiktion ein Auftrag mit den zugehörigen `id`s (z. B. EU: `eu-cra`, `eu-mvo`; Schweiz: `ch-csg`, `ch-maschv`). Alle Aufträge in einer Nachricht starten.
@@ -90,7 +105,7 @@ Bringt Datensatz und Dashboard in einem Durchlauf auf den aktuellen Stand. Ablau
 
 Ergibt die Prüfung keine Änderungen, nur `geprueft_am`-Bestätigungen vorschlagen und trotzdem neu rendern, damit der Datenstand aktuell ist.
 
-## Modus Render
+## Modus Render (`/cra-map` oder `/cra-map render`, beide Sprachen)
 1. Validieren und rendern:
    ```
    python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/render.py" --out "<Zielordner>/cra-dashboard.html"
@@ -99,12 +114,12 @@ Ergibt die Prüfung keine Änderungen, nur `geprueft_am`-Bestätigungen vorschla
 2. Bricht die Validierung ab, die gemeldeten Fehler beheben (nach Freigabe) und erneut rendern.
 3. Ergebnis zeigen. Soll das Dashboard geteilt werden, die erzeugte HTML-Datei als Artifact veröffentlichen (bei erneutem Rendern dieselbe Datei erneut veröffentlichen, damit die URL bleibt).
 
-## Modus Update `<Land>`
+## Modus Update `<Land>` (`/cra-map update <Land|country>`, beide Sprachen)
 1. Agent `regulation-researcher` mit dem Land bzw. der Jurisdiktion beauftragen.
 2. Vorschlag mit vorhandenem Eintrag vergleichen, Diff und Belegstellen zeigen.
 3. Nach Freigabe in `regulations.json` schreiben, `stand` auf das heutige Datum setzen, dann Modus Render.
 
-## Modus Review
+## Modus Review (`/cra-map review`, beide Sprachen)
 Alle Einträge mit `geprueft_am` = `null` oder älter als 180 Tage auflisten, nach nächstem Stichtag sortieren und zur Prüfung vorschlagen.
 
 ## Datenschema (Kurzfassung)

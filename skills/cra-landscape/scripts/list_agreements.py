@@ -177,11 +177,16 @@ def main():
     global SPRACHE
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=SKILL_DIR / "data" / "regulations.json", type=Path)
-    ap.add_argument("--nur", choices=["mvo", "cra"], help="nur Maschinenverordnung (mvo) oder CRA (cra)")
-    ap.add_argument("--ohne-details", action="store_true", help="nur die Tabellen ausgeben")
-    ap.add_argument("--datei", type=Path, help="Ausgabe zusätzlich in diese Markdown-Datei schreiben")
-    ap.add_argument("--sprache", "--lang", choices=["auto", "de", "en"], default="auto")
+    ap.add_argument("--nur", "--only", dest="nur", choices=["mvo", "cra", "machinery", "maschinen"],
+                    help="nur Maschinenverordnung (mvo, machinery) oder CRA (cra) / only one act")
+    ap.add_argument("--ohne-details", "--no-details", dest="ohne_details", action="store_true",
+                    help="nur die Tabellen ausgeben / tables only")
+    ap.add_argument("--datei", "--file", dest="datei", type=Path,
+                    help="Ausgabe zusätzlich in diese Markdown-Datei schreiben / also write to this Markdown file")
+    ap.add_argument("--sprache", "--lang", dest="sprache", choices=["auto", "de", "en"], default="auto")
     args = ap.parse_args()
+    if args.nur in ("machinery", "maschinen"):
+        args.nur = "mvo"
     SPRACHE = systemsprache() if args.sprache == "auto" else args.sprache
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")

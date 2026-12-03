@@ -1,11 +1,14 @@
 """Zeigt bzw. übernimmt einen Änderungsvorschlag für regulations.json.
+Previews or applies a change proposal for regulations.json.
 
-Aufruf:
-    python apply_changes.py VORSCHLAG.json                 # Vorschau (Diff), schreibt nichts
-    python apply_changes.py VORSCHLAG.json --anwenden      # alle Änderungen übernehmen
-    python apply_changes.py VORSCHLAG.json --anwenden --nur 1,3,eu-cra
+Aufruf / Usage:
+    python apply_changes.py VORSCHLAG.json                 # Vorschau (Diff) / preview, writes nothing
+    python apply_changes.py VORSCHLAG.json --anwenden      # alle übernehmen / apply all (also --apply)
+    python apply_changes.py VORSCHLAG.json --apply --only 1,3,eu-cra --lang en
 
-Format des Vorschlags:
+Sprache der Meldungen / message language: --sprache|--lang de|en|auto (auto = Betriebssystemsprache).
+
+Format des Vorschlags / proposal format:
 {
   "erstellt_am": "YYYY-MM-DD",
   "aenderungen": [
@@ -25,10 +28,60 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from render import SKILL_DIR, validiere  # noqa: E402
+from render import SKILL_DIR, meldung, validiere  # noqa: E402
+from list_country import systemsprache  # noqa: E402
 
 AKTIONEN = {"aendern", "hinzufuegen", "entfernen"}
 BEREICHE = {"regelungen", "anerkennungen"}
+
+TEXTE = {
+    "de": {
+        "fehler": "FEHLER",
+        "aktion": {"aendern": "ÄNDERN", "hinzufuegen": "HINZUFÜGEN", "entfernen": "ENTFERNEN"},
+        "abkommen": " (Abkommen)",
+        "beleg": "Beleg",
+        "industriemaschinen": "Industriemaschinen",
+        "id_unbekannt": "keine Änderung mit id '{}'",
+        "nummer": "Nummer außerhalb des Vorschlags",
+        "aktion_unbekannt": "Änderung {}: unbekannte aktion '{}'",
+        "bereich_unbekannt": "Änderung {}: unbekannter bereich '{}'",
+        "fehlt": "Änderung {}: id '{}' nicht im Datensatz",
+        "id_aendern": "Änderung {}: id darf nicht geändert werden",
+        "existiert": "Änderung {}: id '{}' existiert bereits",
+        "leer": "Keine Änderungen im Vorschlag.",
+        "ungueltig": "Vorschlag ergibt einen ungültigen Datensatz, nichts geschrieben.",
+        "vorschau": "VORSCHAU: {} von {} Änderungen gültig. Mit --anwenden übernehmen.",
+        "ok": "OK: {} Änderungen übernommen, stand = {}, {} Warnungen (z. B. ungeprüfte Einträge) -> {}",
+    },
+    "en": {
+        "fehler": "ERROR",
+        "aktion": {"aendern": "CHANGE", "hinzufuegen": "ADD", "entfernen": "REMOVE"},
+        "abkommen": " (agreement)",
+        "beleg": "Evidence",
+        "industriemaschinen": "industrial machinery",
+        "id_unbekannt": "no change with id '{}'",
+        "nummer": "number outside the proposal",
+        "aktion_unbekannt": "change {}: unknown action '{}'",
+        "bereich_unbekannt": "change {}: unknown section '{}'",
+        "fehlt": "change {}: id '{}' not in the dataset",
+        "id_aendern": "change {}: id must not be changed",
+        "existiert": "change {}: id '{}' already exists",
+        "leer": "No changes in the proposal.",
+        "ungueltig": "Proposal results in an invalid dataset, nothing written.",
+        "vorschau": "PREVIEW: {} of {} changes valid. Apply with --apply.",
+        "ok": "OK: change(s) applied: {}, stand = {}, warnings (e.g. unverified entries): {} -> {}",
+    },
+}
+
+SPRACHE = "de"
+
+
+def t(k):
+    return TEXTE[SPRACHE][k]
+
+
+def abbruch(text):
+    sys.exit(f"{t('fehler')}: {text}")
 
 
 def titel(e):
@@ -48,16 +101,16 @@ def auswahl(aenderungen, nur):
     if not nur:
         return list(range(len(aenderungen)))
     gewaehlt = []
-    for token in (t.strip() for t in nur.split(",") if t.strip()):
+    for token in (x.strip() for x in nur.split(",") if x.strip()):
         if token.isdigit():
             gewaehlt.append(int(token) - 1)
         else:
             treffer = [i for i, a in enumerate(aenderungen) if ziel_id(a) == token]
             if not treffer:
-                sys.exit(f"FEHLER: keine Änderung mit id '{token}'")
+                abbruch(t("id_unbekannt").format(token))
             gewaehlt.extend(treffer)
     if any(i < 0 or i >= len(aenderungen) for i in gewaehlt):
-        sys.exit("FEHLER: Nummer außerhalb des Vorschlags")
+        abbruch(t("nummer"))
     return sorted(set(gewaehlt))
 
 
@@ -68,22 +121,21 @@ def anwenden(daten, aenderungen, indizes):
         a = aenderungen[i]
         aktion = a.get("aktion")
         if aktion not in AKTIONEN:
-            sys.exit(f"FEHLER: Änderung {i + 1}: unbekannte aktion '{aktion}'")
+            abbruch(t("aktion_unbekannt").format(i + 1, aktion))
         bereich = a.get("bereich", "regelungen")
         if bereich not in BEREICHE:
-            sys.exit(f"FEHLER: Änderung {i + 1}: unbekannter bereich '{bereich}'")
+            abbruch(t("bereich_unbekannt").format(i + 1, bereich))
         regs = neu.setdefault(bereich, [])
         rid = ziel_id(a)
         pos = next((k for k, r in enumerate(regs) if r["id"] == rid), None)
-        kopf = f"[{i + 1}] {aktion.upper()} {rid}{' (Abkommen)' if bereich == 'anerkennungen' else ''}: " \
-               f"{a.get('begruendung', '')}"
-        zeilen.append(kopf)
+        zeilen.append(f"[{i + 1}] {t('aktion')[aktion]} {rid}"
+                      f"{t('abkommen') if bereich == 'anerkennungen' else ''}: {a.get('begruendung', '')}")
         if aktion == "aendern":
             if pos is None:
-                sys.exit(f"FEHLER: Änderung {i + 1}: id '{rid}' nicht im Datensatz")
+                abbruch(t("fehlt").format(i + 1, rid))
             for feld, wert in a.get("felder", {}).items():
                 if feld == "id":
-                    sys.exit(f"FEHLER: Änderung {i + 1}: id darf nicht geändert werden")
+                    abbruch(t("id_aendern").format(i + 1))
                 alt = regs[pos].get(feld)
                 if alt != wert:
                     zeilen.append(f"      {feld}: {kurz(alt)}")
@@ -91,7 +143,7 @@ def anwenden(daten, aenderungen, indizes):
                 regs[pos][feld] = wert
         elif aktion == "hinzufuegen":
             if pos is not None:
-                sys.exit(f"FEHLER: Änderung {i + 1}: id '{rid}' existiert bereits")
+                abbruch(t("existiert").format(i + 1, rid))
             e = a["eintrag"]
             regs.append(e)
             if bereich == "anerkennungen":
@@ -101,30 +153,39 @@ def anwenden(daten, aenderungen, indizes):
                               f"{', '.join(l.get('iso3', '?') for l in e.get('laender', []))})")
             else:
                 zeilen.append(f"   + {titel(e)} ({e.get('status')}, "
-                              f"Industriemaschinen: {e.get('anwendbarkeit_industriemaschinen')})")
+                              f"{t('industriemaschinen')}: {e.get('anwendbarkeit_industriemaschinen')})")
         else:
             if pos is None:
-                sys.exit(f"FEHLER: Änderung {i + 1}: id '{rid}' nicht im Datensatz")
+                abbruch(t("fehlt").format(i + 1, rid))
             zeilen.append(f"   - {titel(regs[pos])}")
             del regs[pos]
         for b in a.get("belege", []):
-            zeilen.append(f"     Beleg: {b}")
+            zeilen.append(f"     {t('beleg')}: {b}")
     return neu, zeilen
 
 
 def main():
+    global SPRACHE
     ap = argparse.ArgumentParser()
     ap.add_argument("vorschlag", type=Path)
     ap.add_argument("--data", default=SKILL_DIR / "data" / "regulations.json", type=Path)
-    ap.add_argument("--anwenden", action="store_true", help="Änderungen schreiben (sonst nur Vorschau)")
-    ap.add_argument("--nur", default="", help="Kommagetrennte Nummern (1-basiert) oder ids")
+    ap.add_argument("--anwenden", "--apply", dest="anwenden", action="store_true",
+                    help="Änderungen schreiben (sonst nur Vorschau) / write changes (otherwise preview only)")
+    ap.add_argument("--nur", "--only", dest="nur", default="",
+                    help="Kommagetrennte Nummern (1-basiert) oder ids / comma-separated numbers or ids")
+    ap.add_argument("--sprache", "--lang", dest="sprache", choices=["auto", "de", "en"], default="auto",
+                    help="Sprache der Meldungen / message language")
     args = ap.parse_args()
+    SPRACHE = systemsprache() if args.sprache == "auto" else args.sprache
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
 
     daten = json.loads(args.data.read_text(encoding="utf-8-sig"))
     vorschlag = json.loads(args.vorschlag.read_text(encoding="utf-8-sig"))
     aenderungen = vorschlag.get("aenderungen", [])
     if not aenderungen:
-        print("Keine Änderungen im Vorschlag.")
+        print(t("leer"))
         return
 
     indizes = auswahl(aenderungen, args.nur)
@@ -135,17 +196,15 @@ def main():
     fehler, warnungen = validiere(neu)
     if fehler:
         for f in fehler:
-            print(f"FEHLER: {f}", file=sys.stderr)
-        sys.exit("Vorschlag ergibt einen ungültigen Datensatz, nichts geschrieben.")
+            print(f"{t('fehler')}: {meldung(f, SPRACHE)}", file=sys.stderr)
+        sys.exit(t("ungueltig"))
 
     if not args.anwenden:
-        print(f"\nVORSCHAU: {len(indizes)} von {len(aenderungen)} Änderungen gültig. "
-              "Mit --anwenden übernehmen.")
+        print("\n" + t("vorschau").format(len(indizes), len(aenderungen)))
         return
 
     args.data.write_text(json.dumps(neu, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"\nOK: {len(indizes)} Änderungen übernommen, stand = {neu['stand']}, "
-          f"{len(warnungen)} Einträge noch ungeprüft -> {args.data}")
+    print("\n" + t("ok").format(len(indizes), neu["stand"], len(warnungen), args.data))
 
 
 if __name__ == "__main__":

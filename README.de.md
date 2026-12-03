@@ -45,6 +45,8 @@ claude --plugin-dir <Pfad zum geklonten Repository>
 | `/cra-map update <Land>` | Ein Land bzw. eine Jurisdiktion nachrecherchieren |
 | `/cra-map review` | Ungeprüfte oder veraltete Einträge auflisten |
 
+Alle Befehle gibt es auch auf Englisch: `country`, `agreements [machinery|cra]`, `agreements refresh`, `refresh` (`render`, `update`, `review` gelten in beiden Sprachen). Englische Befehle führen zu englischen Antworten. Auch die Skriptoptionen haben englische Namen, z. B. `--lang`, `--applicable-only`, `--no-details`, `--file`, `--only`, `--apply`.
+
 Änderungen am Datensatz werden immer erst als Vorschlag gezeigt und nur nach Freigabe geschrieben.
 
 ## Aufbau

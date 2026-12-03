@@ -44,6 +44,59 @@ ANERKENNUNG_PFLICHT = ["id", "abkommen", "kurzname", "art", "laender", "abdeckun
                        "quelle", "geprueft_am"]
 
 
+# Englische Fassung der Prüfmeldungen (Reihenfolge wichtig: längere Muster zuerst)
+MELDUNGEN_EN = [
+    (r"^Regelung #", "Regulation #"),
+    (r"^Abkommen #", "Agreement #"),
+    (r"ungültiger iso3 '(.*?)'", r"invalid iso3 '\1'"),
+    (r"ungültiger iso_n3 '(.*?)' \(dreistellig, String\)", r"invalid iso_n3 '\1' (three digits, string)"),
+    (r"Feld '(.*?)' fehlt", r"field '\1' missing"),
+    (r"doppelte id", "duplicate id"),
+    (r"ungültige art '(.*?)'", r"invalid art '\1'"),
+    (r"abdeckung\.(\w+)\.stufe muss eines von (.*) sein", r"abdeckung.\1.stufe must be one of \2"),
+    (r"abdeckung\.(\w+)\.begruendung ist leer", r"abdeckung.\1.begruendung is empty"),
+    (r"bei art 'konformitaetsbewertung' genügt EU-Konformität nicht; abdeckung\.(\w+)\.stufe muss 'nein' "
+     r"oder 'offen' sein \(Umfang in der Begründung nennen\)",
+     r"with art 'konformitaetsbewertung' EU compliance is not enough; abdeckung.\1.stufe must be 'nein' or "
+     r"'offen' (state the scope in the rationale)"),
+    (r"quelle muss eine https-URL sein", "quelle must be an https URL"),
+    (r"geprueft_am ist kein ISO-Datum", "geprueft_am is not an ISO date"),
+    (r"noch nicht gegen Primärquelle geprüft", "not yet verified against the primary source"),
+    (r"Stichtag mit ungültigem Datum '(.*?)'", r"deadline with invalid date '\1'"),
+    (r"englischer Ländername \(name_en\) fehlt für (\w+)", r"English country name (name_en) missing for \1"),
+    (r"englische Übersetzung \(en\) fehlt, Dashboard zeigt Deutsch",
+     "English translation (en) missing, dashboard shows German"),
+    (r"englische Übersetzung \(en\) fehlt", "English translation (en) missing"),
+    (r"en\.abdeckung\.(\w+) \(Begründung\) fehlt", r"en.abdeckung.\1 (rationale) missing"),
+    (r"en\.(\w+) fehlt oder ist leer", r"en.\1 missing or empty"),
+    (r"en\.stichtage muss je Stichtag einen Ereignistext enthalten \(gleiche Reihenfolge\)",
+     "en.stichtage must contain one event text per deadline (same order)"),
+    (r"en\.stichtage muss je Stichtag einen Ereignistext enthalten",
+     "en.stichtage must contain one event text per deadline"),
+    (r"'en' muss ein Objekt sein", "'en' must be an object"),
+    (r"en\.verfahrensstand fehlt \(status 'entwurf'\)", "en.verfahrensstand missing (status 'entwurf')"),
+    (r"en\.kernpflichten muss gleich viele Einträge haben wie kernpflichten",
+     "en.kernpflichten must have as many entries as kernpflichten"),
+    (r"hinweis und en\.hinweis sind nicht beide gesetzt", "hinweis and en.hinweis are not both set"),
+    (r"'stand' fehlt oder ist kein ISO-Datum", "'stand' missing or not an ISO date"),
+    (r"ungültiger status '(.*?)'", r"invalid status '\1'"),
+    (r"ungültige verbindlichkeit '(.*?)'", r"invalid verbindlichkeit '\1'"),
+    (r"ungültige anwendbarkeit_industriemaschinen '(.*?)'", r"invalid anwendbarkeit_industriemaschinen '\1'"),
+    (r"begruendung_anwendbarkeit ist leer", "begruendung_anwendbarkeit is empty"),
+    (r"Bei status 'entwurf' ist 'verfahrensstand' Pflicht", "with status 'entwurf', 'verfahrensstand' is required"),
+    (r"keine Regelungen im Datensatz", "no regulations in the dataset"),
+]
+
+
+def meldung(text, sprache="de"):
+    """Prüfmeldung in der gewünschten Sprache ('de' unverändert, 'en' übersetzt)."""
+    if sprache != "en":
+        return text
+    for muster, ersatz in MELDUNGEN_EN:
+        text = re.sub(muster, ersatz, text)
+    return text
+
+
 def pruefe_laender(liste, ref, fehler):
     for l in liste:
         if not re.fullmatch(r"[A-Z]{3}", l.get("iso3", "")):
@@ -175,27 +228,44 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=SKILL_DIR / "data" / "regulations.json", type=Path)
     ap.add_argument("--out", default=PLUGIN_DIR / "dist" / "cra-dashboard.html", type=Path)
-    ap.add_argument("--anwendbarkeit", default=STANDARD_FILTER,
+    ap.add_argument("--anwendbarkeit", "--applicability", dest="anwendbarkeit", default=STANDARD_FILTER,
                     help="Kommagetrennte Werte von anwendbarkeit_industriemaschinen, die angezeigt werden "
-                         f"(Standard: {STANDARD_FILTER})")
+                         f"(Standard: {STANDARD_FILTER}) / comma-separated applicability values, also "
+                         "yes,partly,to_check,no")
+    ap.add_argument("--sprache", "--lang", dest="sprache", choices=["auto", "de", "en"], default="auto",
+                    help="Sprache der Meldungen / message language")
     args = ap.parse_args()
+    if args.sprache == "auto":
+        from list_country import systemsprache  # erst hier, list_country importiert render
+        sprache = systemsprache()
+    else:
+        sprache = args.sprache
+    en = sprache == "en"
+    FEHLER, WARNUNG = ("ERROR", "WARNING") if en else ("FEHLER", "WARNUNG")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
 
-    filter_werte = {w.strip() for w in args.anwendbarkeit.split(",") if w.strip()}
+    englisch = {"yes": "ja", "partly": "teilweise", "to_check": "zu_pruefen", "no": "nein"}
+    filter_werte = {englisch.get(w.strip(), w.strip()) for w in args.anwendbarkeit.split(",") if w.strip()}
     if not filter_werte <= ANWENDBARKEIT:
-        sys.exit(f"FEHLER: unbekannte Werte für --anwendbarkeit: {sorted(filter_werte - ANWENDBARKEIT)}")
+        unbekannt = sorted(filter_werte - ANWENDBARKEIT)
+        sys.exit(f"{FEHLER}: " + (f"unknown values for --applicability: {unbekannt}" if en
+                                  else f"unbekannte Werte für --anwendbarkeit: {unbekannt}"))
 
     daten = json.loads(args.data.read_text(encoding="utf-8-sig"))
     fehler, warnungen = validiere(daten)
     for w in warnungen:
-        print(f"WARNUNG: {w}")
+        print(f"{WARNUNG}: {meldung(w, sprache)}")
     if fehler:
         for f in fehler:
-            print(f"FEHLER: {f}", file=sys.stderr)
+            print(f"{FEHLER}: {meldung(f, sprache)}", file=sys.stderr)
         sys.exit(1)
 
     angezeigt = [r for r in daten["regelungen"] if r["anwendbarkeit_industriemaschinen"] in filter_werte]
     if not angezeigt:
-        sys.exit("FEHLER: nach dem Filter bleibt keine Regelung übrig")
+        sys.exit(f"{FEHLER}: " + ("no regulation left after the filter" if en
+                                  else "nach dem Filter bleibt keine Regelung übrig"))
     daten = {
         **daten,
         "regelungen": angezeigt,
@@ -230,8 +300,12 @@ def main():
     (art_dir / args.out.name).write_text(kopf_inhalt.strip() + "\n" + rumpf.group(1).strip() + "\n",
                                          encoding="utf-8")
     shutil.copyfile(karte, art_dir / KARTE)
-    print(f"OK: {len(angezeigt)} Regelungen angezeigt, {len(daten['ausgeschlossen'])} ausgeschlossen "
-          f"(Filter: {','.join(sorted(filter_werte))}) -> {args.out}")
+    if en:
+        print(f"OK: {len(angezeigt)} regulations shown, {len(daten['ausgeschlossen'])} excluded "
+              f"(filter: {','.join(sorted(filter_werte))}) -> {args.out}")
+    else:
+        print(f"OK: {len(angezeigt)} Regelungen angezeigt, {len(daten['ausgeschlossen'])} ausgeschlossen "
+              f"(Filter: {','.join(sorted(filter_werte))}) -> {args.out}")
 
 
 if __name__ == "__main__":
