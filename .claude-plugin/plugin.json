@@ -1,6 +1,6 @@
 {
   "name": "cra-world-map",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Weltkarten-Dashboard: Welche Länder haben Cyber-Resilience-Act-ähnliche Regularien erlassen, die auf industrielle Maschinen anwendbar sind? Kuratierter Datensatz mit Quellenpflicht, Rendering als HTML-Dashboard.",
   "author": {
     "name": "fweyhm"

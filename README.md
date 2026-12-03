@@ -34,6 +34,7 @@ claude --plugin-dir <Pfad zum geklonten Repository>
 
 | Befehl | Wirkung |
 |---|---|
+| `/cra-map land <Land>` | Alle erfassten Regelungen eines Landes als Liste mit Links zu den Quellen (z. B. `/cra-map land Schweiz`, `/cra-map land UK`, `/cra-map land DEU`) |
 | `/cra-map aktualisieren` | Alle Einträge prüfen, nach neuen Vorhaben suchen, Änderungen zur Freigabe vorlegen, übernehmen, rendern und das veröffentlichte Dashboard aktualisieren |
 | `/cra-map` oder `/cra-map render` | Datensatz validieren und Dashboard erzeugen |
 | `/cra-map update <Land>` | Ein Land bzw. eine Jurisdiktion nachrecherchieren |
@@ -54,6 +55,7 @@ claude --plugin-dir <Pfad zum geklonten Repository>
 | `skills/cra-landscape/assets/countries-50m.json` | Kartengrundlage ([world-atlas](https://github.com/topojson/world-atlas) 2.0.2, Natural Earth) |
 | `skills/cra-landscape/scripts/render.py` | Validierung und Rendering |
 | `skills/cra-landscape/scripts/apply_changes.py` | Vorschau und Übernahme von Änderungsvorschlägen |
+| `skills/cra-landscape/scripts/list_country.py` | Länderliste mit Quellen als Markdown |
 | `agents/regulation-researcher.md` | Quellenbelegte Prüfung und Recherche je Jurisdiktion |
 | `agents/regulation-scout.md` | Suche nach neuen Vorhaben |
 | `proposals/` | Änderungsvorschläge je Aktualisierung |
@@ -74,6 +76,13 @@ Prüfansicht einschließlich unklarer Fälle:
 
 ```
 python skills/cra-landscape/scripts/render.py --anwendbarkeit ja,teilweise,zu_pruefen
+```
+
+Regelungen eines Landes mit Quellen ausgeben:
+
+```
+python skills/cra-landscape/scripts/list_country.py Schweiz
+python skills/cra-landscape/scripts/list_country.py DEU --nur-anwendbar --datei liste-deutschland.md
 ```
 
 Änderungsvorschlag prüfen und übernehmen:

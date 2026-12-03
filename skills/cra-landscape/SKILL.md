@@ -35,6 +35,16 @@ Das Dashboard zeigt Vorhaben mit Status `entwurf` in einem eigenen Bereich „In
 - **Keine Rechtsberatung:** Das Dashboard ist eine Informationsübersicht. Bei Fragen zur Betroffenheit konkreter Produkte auf Rechtsabteilung bzw. Product Security / Compliance verweisen.
 - **CI:** Farben und Schriften nicht ändern (Farbschema siehe `assets/map-template.html`).
 
+## Modus Land (`/cra-map land <Land>`)
+Gibt für ein Land alle erfassten Regelungen mit Links zu den Quellen aus, ausschließlich aus dem Datensatz.
+```
+python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/list_country.py" "<Land>" [--nur-anwendbar] [--ohne-details] [--datei <pfad.md>]
+```
+- Das Land kann als deutscher Name (`Deutschland`), ISO-Code (`DEU`), numerischer Code (`276`) oder gängige Kurzform (`UK`, `USA`, `Türkei`) angegeben werden. EU-Mitgliedstaaten erhalten automatisch die EU-Regelungen.
+- Die Ausgabe des Skripts unverändert als Markdown wiedergeben: Tabelle der anwendbaren Regelungen, Tabelle der weiteren erfassten Regelungen, Details mit Stichtagen und Quellen.
+- Findet das Skript das Land nicht (Exit-Code 2), die vorgeschlagenen Namen nennen und anbieten, das Land mit `/cra-map update <Land>` zu recherchieren. Keine Regelungen aus dem Gedächtnis ergänzen.
+- Wünscht der Nutzer eine Datei, `--datei` verwenden und den Pfad nennen.
+
 ## Modus Aktualisieren (`/cra-map aktualisieren`)
 Bringt Datensatz und Dashboard in einem Durchlauf auf den aktuellen Stand. Ablauf:
 
