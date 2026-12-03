@@ -1139,6 +1139,124 @@
         ],
         "hinweis": "As of 3 December 2026: no final rule has been published in the Federal Register; according to CISA, work on it continues. Until the final rule takes effect, there is no reporting obligation. The Unified Agenda (RIN 1670-AA04) projected the final rule for 09/2026; that date has passed. The 2026 town halls aimed at reducing the scope and burden of the proposal, so criteria and deadlines may still change. Operator obligation, not product regulation."
       }
+    },
+    {
+      "id": "us-ca-iot",
+      "name": "California Civil Code §§ 1798.91.04–1798.91.06 (Security of Connected Devices; AB 1906/SB 327, geändert durch AB 2392)",
+      "kurzname": "Kalifornien IoT-Gesetz (SB 327)",
+      "jurisdiktion": "Kalifornien (Vereinigte Staaten)",
+      "laender": [
+        {
+          "iso3": "USA",
+          "iso_n3": "840",
+          "name": "Vereinigte Staaten",
+          "name_en": "United States"
+        }
+      ],
+      "status": "in_kraft",
+      "verbindlichkeit": "pflicht",
+      "anwendbarkeit_industriemaschinen": "zu_pruefen",
+      "begruendung_anwendbarkeit": "Nach dem Wortlaut ist ein „connected device“ jedes Gerät oder physische Objekt, das sich direkt oder indirekt mit dem Internet verbinden kann und eine IP- oder Bluetooth-Adresse hat (§ 1798.91.05(b)). Eine Beschränkung auf Verbraucherprodukte fehlt, anders als in Oregon (ORS 646A.813). Eine vernetzte Maschine mit Fernwartung, die in Kalifornien verkauft wird, ist danach erfasst. Offen ist das, weil „unbefugt“ über die Zustimmung des „consumer“ definiert ist (§ 1798.91.05(f)) und der alternative Erfüllungsweg auf NIST-Kriterien für Consumer-IoT verweist (§ 1798.91.05(d)). Ausgenommen sind Geräte, deren Funktionalität bundesrechtlichen Sicherheitsanforderungen unterliegt (§ 1798.91.06(d)). Durch Legal zu klären.",
+      "geltungsbereich": "Hersteller vernetzter Geräte, die in Kalifornien verkauft oder zum Verkauf angeboten werden, einschließlich Auftraggeber einer Auftragsfertigung. Reine Käufer und Eigenmarken-Händler sind keine Hersteller. Ausgenommen sind Geräte unter bundesrechtlichen Sicherheitsanforderungen. Kein Privatklagerecht; Durchsetzung nur durch Attorney General, City Attorney, County Counsel oder District Attorney.",
+      "kernpflichten": [
+        "Angemessene Sicherheitsfunktionen, passend zu Art und Funktion des Geräts und zu den verarbeiteten Informationen, zum Schutz vor unbefugtem Zugriff, Zerstörung, Nutzung, Änderung oder Offenlegung (§ 1798.91.04(a))",
+        "Bei Authentifizierung außerhalb des lokalen Netzes: Das voreingestellte Passwort ist je Gerät eindeutig, oder vor dem ersten Zugriff muss ein neues Authentifizierungsmittel erzeugt werden (§ 1798.91.04(b))",
+        "Wahlweise Erfüllung über ein NIST-konformes Labeling-Schema mit Basiskriterien, Drittprüfung und binärem Label (§ 1798.91.04(c))"
+      ],
+      "stichtage": [
+        {
+          "datum": "2018-09-28",
+          "ereignis": "AB 1906 als Chapter 860, Statutes of 2018 verkündet (gleichlautend SB 327, Ch. 886)"
+        },
+        {
+          "datum": "2020-01-01",
+          "ereignis": "Pflichten anwendbar (§ 1798.91.06(i))"
+        },
+        {
+          "datum": "2023-01-01",
+          "ereignis": "Änderungen durch AB 2392 (Ch. 785, Stats. 2022) in Kraft: NIST-Labeling als Erfüllungsweg"
+        }
+      ],
+      "quelle": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.26.&part=4.&chapter=&article=",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Durch Legal zu klären: Gilt § 1798.91.04 für vernetzte Industriemaschinen (B2B), obwohl „unbefugt“ über die Zustimmung des „consumer“ definiert ist? Greift für Maschinen oder Komponenten die Ausnahme für Geräte mit bundesrechtlichen Sicherheitsanforderungen (§ 1798.91.06(d))? Der geltende Text beruht auf AB 1906; der gleichlautende Titel aus SB 327 wurde durch AB 2392 aufgehoben. Keine Durchsetzungsfälle auf Grundlage dieser Vorschriften gefunden. Das vergleichbare Gesetz in Oregon (ORS 646A.813) gilt nur für Geräte für persönliche, familiäre oder Haushaltszwecke.",
+      "en": {
+        "name": "California Civil Code §§ 1798.91.04–1798.91.06 (Security of Connected Devices; AB 1906/SB 327, amended by AB 2392)",
+        "kurzname": "California IoT law (SB 327)",
+        "jurisdiktion": "California (United States)",
+        "begruendung_anwendbarkeit": "By its wording, a \"connected device\" is any device or other physical object capable of connecting to the internet, directly or indirectly, and assigned an IP or Bluetooth address (§ 1798.91.05(b)). There is no limitation to consumer products, unlike Oregon (ORS 646A.813). A networked machine with remote maintenance sold in California is therefore covered. This remains open because \"unauthorized\" is defined by reference to the \"consumer\" (§ 1798.91.05(f)) and the alternative compliance route refers to NIST criteria for consumer IoT (§ 1798.91.05(d)). Devices whose functionality is subject to federal security requirements are exempt (§ 1798.91.06(d)). To be clarified by Legal.",
+        "geltungsbereich": "Manufacturers of connected devices sold or offered for sale in California, including those contracting for manufacture. Mere purchasers and private-label resellers are not manufacturers. Devices subject to federal security requirements are exempt. No private right of action; enforcement only by the Attorney General, a city attorney, a county counsel or a district attorney.",
+        "kernpflichten": [
+          "Reasonable security features appropriate to the nature and function of the device and to the information it handles, protecting against unauthorized access, destruction, use, modification or disclosure (§ 1798.91.04(a))",
+          "Where authentication is possible from outside a local area network: preprogrammed password unique to each device, or a new means of authentication must be generated before first access (§ 1798.91.04(b))",
+          "Optional compliance via a NIST conforming labeling scheme with baseline criteria, third-party testing and binary label (§ 1798.91.04(c))"
+        ],
+        "stichtage": [
+          "AB 1906 chaptered as Chapter 860, Statutes of 2018 (identical SB 327, Ch. 886)",
+          "Obligations apply (§ 1798.91.06(i))",
+          "Amendments by AB 2392 (Ch. 785, Stats. 2022) take effect: NIST labeling as compliance route"
+        ],
+        "hinweis": "To be clarified by Legal: Does § 1798.91.04 apply to networked industrial machinery (B2B), given that \"unauthorized\" is defined by reference to the consent of the \"consumer\"? Does the exemption for devices subject to federal security requirements (§ 1798.91.06(d)) apply to machines or components? The text in force is based on AB 1906; the identical title from SB 327 was repealed by AB 2392. No enforcement cases based on these provisions were found. The comparable Oregon law (ORS 646A.813) only covers devices used primarily for personal, family or household purposes."
+      }
+    },
+    {
+      "id": "us-ul2900",
+      "name": "UL 2900 – Software Cybersecurity for Network-Connectable Products (ANSI/CAN/UL 2900-1 und Teile 2-x)",
+      "kurzname": "UL 2900",
+      "jurisdiktion": "Vereinigte Staaten",
+      "laender": [
+        {
+          "iso3": "USA",
+          "iso_n3": "840",
+          "name": "Vereinigte Staaten",
+          "name_en": "United States"
+        }
+      ],
+      "status": "freiwillig",
+      "verbindlichkeit": "freiwillig",
+      "anwendbarkeit_industriemaschinen": "nein",
+      "begruendung_anwendbarkeit": "Private Norm von UL Standards & Engagement, keine staatliche Regelung. Sie wird nur verbindlich, wenn ein Vertrag oder eine Ausschreibung sie fordert. Weder das OSHA-Elektrorecht (29 CFR 1910.303/1910.399) noch die Prüfnormen des NRTL-Programms für UL nehmen UL 2900 auf. UL 2900-1 gilt fachlich für die Software netzwerkfähiger Produkte, also auch für Steuerungskomponenten. Der Teil für industrielle Steuerungssysteme (UL 2900-2-2) ist aber keine ANSI-Norm geworden; die Absichtserklärung dazu wurde 2020 zurückgezogen.",
+      "geltungsbereich": "Software netzwerkfähiger Produkte. Prüft auf Schwachstellen, Softwareschwächen und Malware; Hardware und Funktionsprüfung sind nicht erfasst. Teil 1 enthält allgemeine Anforderungen, Teil 2-1 betrifft Gesundheitswesen und Wellness, Teil 2-3 Sicherheits- und Lebensschutz-Signalsysteme.",
+      "kernpflichten": [
+        "Risikomanagementprozess des Softwareherstellers einschließlich Lieferkette",
+        "Prüfung auf bekannte Schwachstellen, Softwareschwächen und Malware",
+        "Sicherheitsmaßnahmen in Architektur und Design des Produkts"
+      ],
+      "stichtage": [
+        {
+          "datum": "2020-03-18",
+          "ereignis": "Absichtserklärung für ANSI/CAN/UL 2900-2-2 (industrielle Steuerungssysteme) auf Antrag von UL zurückgezogen"
+        },
+        {
+          "datum": "2023-12-13",
+          "ereignis": "UL 2900-1, Ausgabe 2 veröffentlicht"
+        },
+        {
+          "datum": "2026-06-29",
+          "ereignis": "Revision von UL 2900-1 durch ANSI und SCC genehmigt"
+        }
+      ],
+      "quelle": "https://www.shopulstandards.com/ProductDetail.aspx?productId=UL2900-1",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Nicht im NRTL-Anerkennungsumfang von UL (OSHA) enthalten. Der IoT Cybersecurity Improvement Act of 2020 (Pub. L. 116-207, Sec. 7) verbietet Bundesbehörden seit 04.12.2022, IoT-Geräte zu beschaffen, die die NIST-Vorgaben nicht erfüllen; UL 2900 nennt das Gesetz nicht. Für Steuerungskomponenten ist in der Praxis die Reihe ISA/IEC 62443 maßgeblich.",
+      "en": {
+        "name": "UL 2900 – Software Cybersecurity for Network-Connectable Products (ANSI/CAN/UL 2900-1 and Parts 2-x)",
+        "kurzname": "UL 2900",
+        "jurisdiktion": "United States",
+        "begruendung_anwendbarkeit": "Private standard of UL Standards & Engagement, not a government regulation. It only becomes binding where a contract or tender requires it. Neither OSHA electrical rules (29 CFR 1910.303/1910.399) nor the test standards of UL's NRTL recognition include UL 2900. Technically, UL 2900-1 covers the software of network-connectable products, including control components. However, the part for industrial control systems (UL 2900-2-2) never became an ANSI standard; its notice of intent was withdrawn in 2020.",
+        "geltungsbereich": "Software of network-connectable products. Tests for vulnerabilities, software weaknesses and malware; hardware and functional testing are not covered. Part 1 contains general requirements, Part 2-1 covers healthcare and wellness, Part 2-3 security and life safety signaling systems.",
+        "kernpflichten": [
+          "Risk management process of the software developer, including the supply chain",
+          "Testing for known vulnerabilities, software weaknesses and malware",
+          "Security measures in product architecture and design"
+        ],
+        "stichtage": [
+          "Notice of intent for ANSI/CAN/UL 2900-2-2 (industrial control systems) withdrawn at UL's request",
+          "UL 2900-1, Edition 2 published",
+          "Revision of UL 2900-1 approved by ANSI and SCC"
+        ],
+        "hinweis": "Not part of UL's NRTL recognition scope (OSHA). Since 4 December 2022 the IoT Cybersecurity Improvement Act of 2020 (Pub. L. 116-207, Sec. 7) has barred federal agencies from procuring IoT devices that do not meet NIST guidance; the Act does not mention UL 2900. For control components, the ISA/IEC 62443 series is the relevant reference in practice."
+      }
     }
   ],
   "anerkennungen": [
