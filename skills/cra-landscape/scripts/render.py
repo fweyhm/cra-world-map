@@ -33,6 +33,34 @@ def ist_datum(s):
         return False
 
 
+EN_TEXTFELDER = ["name", "kurzname", "jurisdiktion", "begruendung_anwendbarkeit", "geltungsbereich"]
+
+
+def pruefe_englisch(r, ref, fehler, warnungen):
+    """Prüft den optionalen englischen Block 'en' und die Ländernamen 'name_en'."""
+    for l in r.get("laender", []):
+        if not str(l.get("name_en", "")).strip():
+            warnungen.append(f"{ref}: englischer Ländername (name_en) fehlt für {l.get('iso3')}")
+    en = r.get("en")
+    if en is None:
+        warnungen.append(f"{ref}: englische Übersetzung (en) fehlt, Dashboard zeigt Deutsch")
+        return
+    if not isinstance(en, dict):
+        fehler.append(f"{ref}: 'en' muss ein Objekt sein")
+        return
+    for f in EN_TEXTFELDER:
+        if not str(en.get(f, "")).strip():
+            fehler.append(f"{ref}: en.{f} fehlt oder ist leer")
+    if r.get("status") == "entwurf" and not str(en.get("verfahrensstand", "")).strip():
+        fehler.append(f"{ref}: en.verfahrensstand fehlt (status 'entwurf')")
+    if len(en.get("kernpflichten", [])) != len(r.get("kernpflichten", [])):
+        fehler.append(f"{ref}: en.kernpflichten muss gleich viele Einträge haben wie kernpflichten")
+    if len(en.get("stichtage", [])) != len(r.get("stichtage", [])):
+        fehler.append(f"{ref}: en.stichtage muss je Stichtag einen Ereignistext enthalten (gleiche Reihenfolge)")
+    if bool(str(r.get("hinweis", "")).strip()) != bool(str(en.get("hinweis", "")).strip()):
+        warnungen.append(f"{ref}: hinweis und en.hinweis sind nicht beide gesetzt")
+
+
 def validiere(daten):
     fehler, warnungen = [], []
     if not ist_datum(daten.get("stand")):
@@ -71,6 +99,7 @@ def validiere(daten):
         for s in r.get("stichtage", []):
             if not ist_datum(s.get("datum")):
                 fehler.append(f"{ref}: Stichtag mit ungültigem Datum '{s.get('datum')}'")
+        pruefe_englisch(r, ref, fehler, warnungen)
     if not daten.get("regelungen"):
         fehler.append("keine Regelungen im Datensatz")
     return fehler, warnungen
@@ -106,7 +135,7 @@ def main():
         "regelungen": angezeigt,
         "ausgeschlossen": [
             {k: r[k] for k in ("kurzname", "jurisdiktion", "anwendbarkeit_industriemaschinen",
-                               "begruendung_anwendbarkeit")}
+                               "begruendung_anwendbarkeit", "en") if k in r}
             for r in daten["regelungen"] if r["anwendbarkeit_industriemaschinen"] not in filter_werte
         ],
     }

@@ -13,4 +13,5 @@ Argumente: $ARGUMENTS
 - `update <Land>` → Modus **Update**: Regelungsstand für das genannte Land bzw. die Jurisdiktion recherchieren, Änderungsvorschlag zeigen, erst nach Freigabe schreiben, danach rendern.
 - `review` → Modus **Review**: Alle Einträge mit `geprueft_am` = null oder älter als 180 Tage auflisten und priorisiert zur Prüfung vorschlagen.
 
-Antworte auf Deutsch.
+Antworte in der Sprache des Nutzers (Deutsch oder Englisch, im Zweifel Deutsch). Im Modus Land `--sprache de` bzw. `--sprache en` passend dazu setzen.
+Reply in the user's language (German or English). In mode `land`, pass `--sprache en` when replying in English.

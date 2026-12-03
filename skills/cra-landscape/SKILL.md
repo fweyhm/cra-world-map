@@ -34,13 +34,19 @@ Das Dashboard zeigt Vorhaben mit Status `entwurf` in einem eigenen Bereich „In
 - **Freigabe vor Schreiben:** Änderungen am Datensatz erst als Diff zeigen und nach ausdrücklicher Freigabe schreiben.
 - **Keine Rechtsberatung:** Das Dashboard ist eine Informationsübersicht. Bei Fragen zur Betroffenheit konkreter Produkte auf Rechtsabteilung bzw. Product Security / Compliance verweisen.
 - **CI:** Farben und Schriften nicht ändern (Farbschema siehe `assets/map-template.html`).
+- **Zweisprachig (Deutsch/Englisch):** Jeder Eintrag hat einen englischen Block `en` (siehe Datenschema) und je Land `name_en`. Neue oder geänderte Texte immer in beiden Sprachen liefern; ändert sich ein deutsches Textfeld, das englische Gegenstück im selben Vorschlag mit anpassen. `render.py` prüft Vollständigkeit und gleiche Anzahl von Kernpflichten und Stichtagen.
+
+## Sprache der Ausgabe
+- **Antworten im Chat:** in der Sprache des Nutzers (Sprache seiner Nachricht bzw. die in Claude Code eingestellte Sprache). Deutsch, wenn unklar.
+- **Dashboard:** folgt der Browser-/Systemsprache des Betrachters (`navigator.languages`: Deutsch bei `de`, sonst Englisch), umschaltbar über DE/EN oben rechts; die Wahl wird im Browser gemerkt. `?lang=de` bzw. `?lang=en` erzwingt eine Sprache.
+- **Länderliste:** `list_country.py` folgt der Anzeigesprache des Betriebssystems (Windows-Benutzeroberflächensprache, sonst `LANG`), überschreibbar mit `--sprache de|en` oder der Umgebungsvariablen `CRA_MAP_SPRACHE`. Im Modus Land `--sprache` passend zur Antwortsprache setzen.
 
 ## Modus Land (`/cra-map land <Land>`)
 Gibt für ein Land alle erfassten Regelungen mit Links zu den Quellen aus, ausschließlich aus dem Datensatz.
 ```
-python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/list_country.py" "<Land>" [--nur-anwendbar] [--ohne-details] [--datei <pfad.md>]
+python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/list_country.py" "<Land>" --sprache <de|en> [--nur-anwendbar] [--ohne-details] [--datei <pfad.md>]
 ```
-- Das Land kann als deutscher Name (`Deutschland`), ISO-Code (`DEU`), numerischer Code (`276`) oder gängige Kurzform (`UK`, `USA`, `Türkei`) angegeben werden. EU-Mitgliedstaaten erhalten automatisch die EU-Regelungen.
+- Das Land kann als deutscher oder englischer Name (`Deutschland`, `Germany`), ISO-Code (`DEU`), numerischer Code (`276`) oder gängige Kurzform (`UK`, `USA`, `Türkei`) angegeben werden. EU-Mitgliedstaaten erhalten automatisch die EU-Regelungen.
 - Die Ausgabe des Skripts unverändert als Markdown wiedergeben: Tabelle der anwendbaren Regelungen, Tabelle der weiteren erfassten Regelungen, Details mit Stichtagen und Quellen.
 - Findet das Skript das Land nicht (Exit-Code 2), die vorgeschlagenen Namen nennen und anbieten, das Land mit `/cra-map update <Land>` zu recherchieren. Keine Regelungen aus dem Gedächtnis ergänzen.
 - Wünscht der Nutzer eine Datei, `--datei` verwenden und den Pfad nennen.
@@ -92,7 +98,7 @@ Alle Einträge mit `geprueft_am` = `null` oder älter als 180 Tage auflisten, na
   "name": "Verordnung (EU) 2024/2847 (Cyber Resilience Act)",
   "kurzname": "CRA",
   "jurisdiktion": "Europäische Union",
-  "laender": [{ "iso3": "DEU", "iso_n3": "276", "name": "Deutschland" }],
+  "laender": [{ "iso3": "DEU", "iso_n3": "276", "name": "Deutschland", "name_en": "Germany" }],
   "status": "in_kraft | verabschiedet | entwurf | freiwillig",
   "verfahrensstand": "nur bei entwurf: aktueller Verfahrensschritt",
   "verbindlichkeit": "pflicht | teilweise_pflicht | freiwillig",
@@ -103,9 +109,21 @@ Alle Einträge mit `geprueft_am` = `null` oder älter als 180 Tage auflisten, na
   "stichtage": [{ "datum": "YYYY-MM-DD", "ereignis": "..." }],
   "quelle": "https://...",
   "geprueft_am": "YYYY-MM-DD | null",
-  "hinweis": "optional"
+  "hinweis": "optional",
+  "en": {
+    "name": "Regulation (EU) 2024/2847 (Cyber Resilience Act)",
+    "kurzname": "CRA",
+    "jurisdiktion": "European Union",
+    "verfahrensstand": "nur bei entwurf",
+    "begruendung_anwendbarkeit": "...",
+    "geltungsbereich": "...",
+    "kernpflichten": ["gleiche Anzahl und Reihenfolge wie oben"],
+    "stichtage": ["Ereignistext je Stichtag, gleiche Reihenfolge wie oben"],
+    "hinweis": "falls hinweis gesetzt"
+  }
 }
 ```
+- Deutsche Felder sind maßgeblich; `en` enthält nur die Übersetzung der Texte. Daten, Status, Codes und URLs stehen nur einmal. Fehlt eine Übersetzung, zeigt das Dashboard den deutschen Text.
 - `iso_n3` ist der dreistellige numerische ISO-3166-1-Code als String mit führenden Nullen (z. B. `"036"`). Die Karte ordnet Länder darüber zu.
 - Hat ein Land mehrere Regelungen, färbt die Karte nach dem stärksten Status (in_kraft > verabschiedet > entwurf > freiwillig).
 

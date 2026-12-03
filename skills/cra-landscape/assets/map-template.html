@@ -41,8 +41,13 @@
   .wrap { max-width: 1280px; margin: 0 auto; padding-block: 24px 40px;
     padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   header { border-bottom: 4px solid var(--primaer); padding-bottom: 12px; margin-bottom: 20px; }
-  h1 { font-size: 26px; margin: 0 0 4px; color: var(--st-in_kraft); }
+  .kopf { display: flex; flex-wrap: wrap-reverse; align-items: flex-start; justify-content: space-between; gap: 8px 12px; }
+  h1 { font-size: 26px; margin: 0 0 4px; color: var(--st-in_kraft); flex: 1 1 280px; min-width: 0; hyphens: auto; overflow-wrap: break-word; }
   .sub { color: var(--text-muted); margin: 0; }
+  .sprache { display: inline-flex; border: 1px solid var(--border); flex: none; }
+  .sprache button { font: inherit; font-size: 13px; padding: 4px 10px; border: 0; background: transparent; color: var(--text-muted); cursor: pointer; }
+  .sprache button[aria-pressed="true"] { background: var(--primaer); color: #fff; }
+  .sprache button:focus-visible { outline: 2px solid var(--akzent); outline-offset: 1px; }
   .warn { margin: 12px 0 0; padding: 8px 12px; border-left: 4px solid var(--signal); background: var(--surface); font-size: 14px; }
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
   .kpi { background: var(--surface); padding: 14px 16px; border-top: 3px solid var(--neutral); }
@@ -90,66 +95,69 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Cybersicherheitsregularien für Industriemaschinen</h1>
-    <p class="sub">Welche Länder haben Regularien ähnlich dem EU Cyber Resilience Act erlassen, die auf industrielle Maschinen anwendbar sind? · Datenstand <span id="stand"></span></p>
+    <div class="kopf">
+      <h1 data-i18n="titel">Cybersicherheitsregularien für Industriemaschinen</h1>
+      <div class="sprache" role="group" aria-label="Sprache / Language">
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <p class="sub"><span data-i18n="untertitel"></span> · <span data-i18n="datenstand"></span> <span id="stand"></span></p>
     <p class="warn" id="warn" hidden></p>
   </header>
 
   <div class="kpis">
-    <div class="kpi blau"><div class="v" id="k-pflicht">–</div><div class="l">Länder mit verpflichtender Regelung</div></div>
-    <div class="kpi"><div class="v" id="k-gesamt">–</div><div class="l">Länder mit Regelung (inkl. freiwillig)</div></div>
-    <div class="kpi akzent"><div class="v" id="k-entwurf">–</div><div class="l">Länder mit Regelung in Vorbereitung</div></div>
-    <div class="kpi"><div class="v" id="k-reg">–</div><div class="l">Erfasste Regelungen</div></div>
-    <div class="kpi rot"><div class="v" id="k-next">–</div><div class="l" id="k-next-l">Nächster Stichtag</div></div>
+    <div class="kpi blau"><div class="v" id="k-pflicht">–</div><div class="l" data-i18n="kPflicht"></div></div>
+    <div class="kpi"><div class="v" id="k-gesamt">–</div><div class="l" data-i18n="kGesamt"></div></div>
+    <div class="kpi akzent"><div class="v" id="k-entwurf">–</div><div class="l" data-i18n="kEntwurf"></div></div>
+    <div class="kpi"><div class="v" id="k-reg">–</div><div class="l" data-i18n="kReg"></div></div>
+    <div class="kpi rot"><div class="v" id="k-next">–</div><div class="l" id="k-next-l"></div></div>
   </div>
 
   <div class="main">
     <div class="map-box">
-      <svg id="map" viewBox="0 0 960 500" role="img" aria-label="Weltkarte der Regelungen"></svg>
+      <svg id="map" viewBox="0 0 960 500" role="img"></svg>
       <div class="legend" id="legend"></div>
       <div class="tip" id="tip"></div>
     </div>
-    <aside id="detail">
-      <h2>Details</h2>
-      <p class="leer">Land auf der Karte oder Zeile in der Tabelle anklicken.</p>
-    </aside>
+    <aside id="detail"></aside>
   </div>
 
   <section class="tabelle" id="entwurf-box" hidden>
-    <h2>In Vorbereitung</h2>
-    <p class="sub">Staaten, die derzeit an relevanten Regularien arbeiten: angekündigte Vorhaben, Konsultationen und laufende Gesetzgebungsverfahren.</p>
+    <h2 data-i18n="entwurfTitel"></h2>
+    <p class="sub" data-i18n="entwurfSub"></p>
     <div class="scroll">
       <table>
-        <thead><tr><th>Staat</th><th>Vorhaben</th><th>Verfahrensstand</th><th>Industriemaschinen</th><th>Geprüft</th></tr></thead>
+        <thead><tr><th data-i18n="thStaat"></th><th data-i18n="thVorhaben"></th><th data-i18n="thVerfahren"></th><th data-i18n="thIndustrie"></th><th data-i18n="thGeprueft"></th></tr></thead>
         <tbody id="tbody-entwurf"></tbody>
       </table>
     </div>
   </section>
 
   <section class="tabelle">
-    <h2>Geltende und verabschiedete Regelungen</h2>
+    <h2 data-i18n="geltendTitel"></h2>
     <div class="scroll">
       <table>
-        <thead><tr><th>Jurisdiktion</th><th>Regelung</th><th>Status</th><th>Verbindlichkeit</th><th>Nächster Stichtag</th><th>Geprüft</th></tr></thead>
+        <thead><tr><th data-i18n="thJuris"></th><th data-i18n="thRegelung"></th><th data-i18n="thStatus"></th><th data-i18n="thVerb"></th><th data-i18n="thNext"></th><th data-i18n="thGeprueft"></th></tr></thead>
         <tbody id="tbody"></tbody>
       </table>
     </div>
   </section>
 
   <section class="tabelle" id="ausgeschlossen-box" hidden>
-    <h2>Nicht berücksichtigte Regelungen</h2>
-    <p class="sub">Im Datensatz erfasst, aber nicht oder noch nicht nachweislich auf industrielle Maschinen anwendbar.</p>
+    <h2 data-i18n="ausTitel"></h2>
+    <p class="sub" data-i18n="ausSub"></p>
     <div class="scroll">
       <table>
-        <thead><tr><th>Jurisdiktion</th><th>Regelung</th><th>Bewertung</th><th>Begründung</th></tr></thead>
+        <thead><tr><th data-i18n="thJuris"></th><th data-i18n="thRegelung"></th><th data-i18n="thBewertung"></th><th data-i18n="thBegruendung"></th></tr></thead>
         <tbody id="tbody-aus"></tbody>
       </table>
     </div>
   </section>
 
   <footer>
-    Informationsübersicht ohne Anspruch auf Vollständigkeit; keine Rechtsberatung. Verbindliche Bewertungen der Betroffenheit konkreter Produkte über die Rechtsabteilung bzw. Product Security / Compliance.
-    Kartengrundlage: Natural Earth via world-atlas.
+    <span data-i18n="fusszeile"></span>
+    <span data-i18n="karte"></span>
   </footer>
 </div>
 
@@ -158,27 +166,122 @@
 <script>
 const DATA = /*__CRA_DATA__*/null;
 
-const STATUS = {
-  in_kraft:      { label: "In Kraft",      rang: 4 },
-  verabschiedet: { label: "Verabschiedet", rang: 3 },
-  entwurf:       { label: "Entwurf",       rang: 2 },
-  freiwillig:    { label: "Freiwillig",    rang: 1 }
+// ---------- Texte (Deutsch / Englisch) ----------
+const T = {
+  de: {
+    seitentitel: "CRA-Weltkarte",
+    titel: "Cybersicherheitsregularien für Industriemaschinen",
+    untertitel: "Welche Länder haben Regularien ähnlich dem EU Cyber Resilience Act erlassen, die auf industrielle Maschinen anwendbar sind?",
+    datenstand: "Datenstand",
+    ungeprueftHinweis: (n, g) => `${n} von ${g} Regelungen sind noch nicht gegen die Primärquelle geprüft.`,
+    kPflicht: "Länder mit verpflichtender Regelung",
+    kGesamt: "Länder mit Regelung (inkl. freiwillig)",
+    kEntwurf: "Länder mit Regelung in Vorbereitung",
+    kReg: "Erfasste Regelungen",
+    kNext: "Nächster Stichtag",
+    karteLabel: "Weltkarte der Regelungen",
+    keineRegelung: "Keine erfasste Regelung",
+    details: "Details",
+    detailsLeer: "Land auf der Karte oder Zeile in der Tabelle anklicken.",
+    geprueft: "geprüft",
+    ungeprueft: "ungeprüft",
+    verfahrensstand: "Verfahrensstand",
+    industriemaschinen: "Industriemaschinen",
+    quelle: "Primärquelle öffnen",
+    offen: "offen",
+    entwurfTitel: "In Vorbereitung",
+    entwurfSub: "Staaten, die derzeit an relevanten Regularien arbeiten: angekündigte Vorhaben, Konsultationen und laufende Gesetzgebungsverfahren.",
+    geltendTitel: "Geltende und verabschiedete Regelungen",
+    ausTitel: "Nicht berücksichtigte Regelungen",
+    ausSub: "Im Datensatz erfasst, aber nicht oder noch nicht nachweislich auf industrielle Maschinen anwendbar.",
+    thStaat: "Staat", thVorhaben: "Vorhaben", thVerfahren: "Verfahrensstand", thIndustrie: "Industriemaschinen",
+    thGeprueft: "Geprüft", thJuris: "Jurisdiktion", thRegelung: "Regelung", thStatus: "Status",
+    thVerb: "Verbindlichkeit", thNext: "Nächster Stichtag", thBewertung: "Bewertung", thBegruendung: "Begründung",
+    fusszeile: "Informationsübersicht ohne Anspruch auf Vollständigkeit; keine Rechtsberatung. Verbindliche Bewertungen der Betroffenheit konkreter Produkte über die Rechtsabteilung bzw. Product Security / Compliance.",
+    karte: "Kartengrundlage: Natural Earth via world-atlas.",
+    karteFehler: m => `Kartengrundlage konnte nicht geladen werden (${m}). Tabelle und Details funktionieren weiterhin.`,
+    status: { in_kraft: "In Kraft", verabschiedet: "Verabschiedet", entwurf: "Entwurf", freiwillig: "Freiwillig" },
+    verb: { pflicht: "Pflicht", teilweise_pflicht: "Teilweise Pflicht", freiwillig: "Freiwillig" },
+    anw: { ja: "Anwendbar", teilweise: "Teilweise anwendbar", zu_pruefen: "Zu prüfen", nein: "Nicht anwendbar" },
+    datum: "de-DE"
+  },
+  en: {
+    seitentitel: "CRA World Map",
+    titel: "Cybersecurity regulations for industrial machinery",
+    untertitel: "Which countries have adopted regulations similar to the EU Cyber Resilience Act that apply to industrial machinery?",
+    datenstand: "Data as of",
+    ungeprueftHinweis: (n, g) => `${n} of ${g} regulations have not yet been verified against the primary source.`,
+    kPflicht: "Countries with mandatory regulation",
+    kGesamt: "Countries with regulation (incl. voluntary)",
+    kEntwurf: "Countries with regulation in preparation",
+    kReg: "Regulations tracked",
+    kNext: "Next deadline",
+    karteLabel: "World map of regulations",
+    keineRegelung: "No regulation tracked",
+    details: "Details",
+    detailsLeer: "Click a country on the map or a row in the table.",
+    geprueft: "verified",
+    ungeprueft: "unverified",
+    verfahrensstand: "Procedure status",
+    industriemaschinen: "Industrial machinery",
+    quelle: "Open primary source",
+    offen: "open",
+    entwurfTitel: "In preparation",
+    entwurfSub: "States currently working on relevant regulations: announced initiatives, consultations and ongoing legislative procedures.",
+    geltendTitel: "Regulations in force and adopted",
+    ausTitel: "Regulations not considered",
+    ausSub: "Recorded in the dataset but not, or not yet demonstrably, applicable to industrial machinery.",
+    thStaat: "State", thVorhaben: "Initiative", thVerfahren: "Procedure status", thIndustrie: "Industrial machinery",
+    thGeprueft: "Verified", thJuris: "Jurisdiction", thRegelung: "Regulation", thStatus: "Status",
+    thVerb: "Binding force", thNext: "Next deadline", thBewertung: "Assessment", thBegruendung: "Rationale",
+    fusszeile: "Informational overview without claim to completeness; not legal advice. Binding assessments of whether specific products are affected via the legal department or Product Security / Compliance.",
+    karte: "Map data: Natural Earth via world-atlas.",
+    karteFehler: m => `Map data could not be loaded (${m}). Table and details still work.`,
+    status: { in_kraft: "In force", verabschiedet: "Adopted", entwurf: "Draft", freiwillig: "Voluntary" },
+    verb: { pflicht: "Mandatory", teilweise_pflicht: "Partly mandatory", freiwillig: "Voluntary" },
+    anw: { ja: "Applicable", teilweise: "Partly applicable", zu_pruefen: "To be checked", nein: "Not applicable" },
+    datum: "en-GB"
+  }
 };
-const VERB = { pflicht: "Pflicht", teilweise_pflicht: "Teilweise Pflicht", freiwillig: "Freiwillig" };
-const ANW = { ja: "Anwendbar", teilweise: "Teilweise anwendbar", zu_pruefen: "Zu prüfen", nein: "Nicht anwendbar" };
+
+// Sprache: gespeicherte Wahl > ?lang= > Browser-/Systemsprache > Englisch
+function startSprache() {
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "de" || q === "en") return q;
+  } catch (e) {}
+  try {
+    const s = localStorage.getItem("cra-map-sprache");
+    if (s === "de" || s === "en") return s;
+  } catch (e) {}
+  const prefs = navigator.languages?.length ? navigator.languages : [navigator.language || ""];
+  for (const p of prefs) {
+    const k = String(p).slice(0, 2).toLowerCase();
+    if (k === "de" || k === "en") return k;
+  }
+  return "en";
+}
+let LANG = startSprache();
+const t = () => T[LANG];
+// Feld einer Regelung in der aktuellen Sprache (Fallback Deutsch)
+const tx = (r, k) => (LANG === "en" && r.en && r.en[k] != null && r.en[k] !== "") ? r.en[k] : r[k];
+const ereignis = (r, i) => (LANG === "en" && r.en?.stichtage?.[i]) ? r.en.stichtage[i] : r.stichtage[i].ereignis;
+const landName = l => (LANG === "en" && l.name_en) ? l.name_en : l.name;
+
+const RANG = { in_kraft: 4, verabschiedet: 3, entwurf: 2, freiwillig: 1 };
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const farbe = s => css("--st-" + s);
 const heute = new Date(); heute.setHours(0, 0, 0, 0);
 const inEinemJahr = new Date(heute); inEinemJahr.setFullYear(heute.getFullYear() + 1);
-const fmt = iso => new Date(iso + "T00:00:00").toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+const fmt = iso => new Date(iso + "T00:00:00").toLocaleDateString(t().datum, { day: "2-digit", month: "2-digit", year: "numeric" });
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 function naechsterStichtag(reg) {
-  return reg.stichtage.map(s => ({ ...s, d: new Date(s.datum + "T00:00:00") }))
+  return reg.stichtage.map((s, i) => ({ ...s, i, d: new Date(s.datum + "T00:00:00") }))
     .filter(s => s.d >= heute).sort((a, b) => a.d - b.d)[0] || null;
 }
 
-// Länderindex: iso_n3 -> { name, regs[] }
+// Länderindex: iso_n3 -> { name, name_en, regs[] }
 const laender = new Map();
 for (const reg of DATA.regelungen) {
   for (const l of reg.laender) {
@@ -186,97 +289,130 @@ for (const reg of DATA.regelungen) {
     laender.get(l.iso_n3).regs.push(reg);
   }
 }
-const topStatus = land => land.regs.reduce((a, r) => STATUS[r.status].rang > STATUS[a].rang ? r.status : a, land.regs[0].status);
-
-// Kopf & KPIs
-document.getElementById("stand").textContent = fmt(DATA.stand);
-const ungeprueft = DATA.regelungen.filter(r => !r.geprueft_am).length;
-if (ungeprueft) {
-  const w = document.getElementById("warn");
-  w.hidden = false;
-  w.textContent = `${ungeprueft} von ${DATA.regelungen.length} Regelungen sind noch nicht gegen die Primärquelle geprüft.`;
-}
+const topStatus = land => land.regs.reduce((a, r) => RANG[r.status] > RANG[a] ? r.status : a, land.regs[0].status);
 const alle = [...laender.values()];
-document.getElementById("k-pflicht").textContent = alle.filter(l => l.regs.some(r => r.verbindlichkeit !== "freiwillig" && (r.status === "in_kraft" || r.status === "verabschiedet"))).length;
-document.getElementById("k-gesamt").textContent = alle.filter(l => l.regs.some(r => r.status !== "entwurf")).length;
-document.getElementById("k-entwurf").textContent = alle.filter(l => l.regs.some(r => r.status === "entwurf")).length;
-document.getElementById("k-reg").textContent = DATA.regelungen.length;
-const next = DATA.regelungen.map(r => ({ r, s: naechsterStichtag(r) })).filter(x => x.s).sort((a, b) => a.s.d - b.s.d)[0];
-if (next) {
-  document.getElementById("k-next").textContent = fmt(next.s.datum);
-  document.getElementById("k-next-l").textContent = `Nächster Stichtag: ${next.r.kurzname} – ${next.s.ereignis}`;
-}
 
-// Legende
-document.getElementById("legend").innerHTML =
-  Object.entries(STATUS).map(([k, v]) => `<span style="--c:var(--st-${k})">${v.label}</span>`).join("") +
-  `<span style="--c:var(--land-leer)">Keine erfasste Regelung</span>`;
+// Auswahl im Detailpanel (für Neuaufbau beim Sprachwechsel)
+let auswahl = null; // { iso } oder { reg }
 
-// Detailpanel
-function zeigeDetail(titel, regs, iso) {
-  d3.selectAll("#map .land, #map .mini").classed("sel", d => iso && (d.id === iso));
+function zeigeDetail() {
+  const det = document.getElementById("detail");
+  d3.selectAll("#map .land, #map .mini").classed("sel", d => !!(auswahl?.iso && d.id === auswahl.iso));
+  if (!auswahl) {
+    det.innerHTML = `<h2>${esc(t().details)}</h2><p class="leer">${esc(t().detailsLeer)}</p>`;
+    return;
+  }
+  const land = auswahl.iso ? laender.get(auswahl.iso) : null;
+  const titel = land ? landName(land) : tx(auswahl.reg, "jurisdiktion");
+  const regs = land ? land.regs : [auswahl.reg];
   const html = regs.map(r => {
-    const tl = r.stichtage.map(s => {
+    const tl = r.stichtage.map((s, i) => {
       const d = new Date(s.datum + "T00:00:00");
       const cls = d < heute ? "vergangen" : (d <= inEinemJahr ? "bald" : "");
-      return `<li class="${cls}">${fmt(s.datum)} – ${esc(s.ereignis)}</li>`;
+      return `<li class="${cls}">${fmt(s.datum)} – ${esc(ereignis(r, i))}</li>`;
     }).join("");
+    const pflichten = tx(r, "kernpflichten") || [];
     return `<div class="reg-card">
-      <h3>${esc(r.name)}</h3>
+      <h3>${esc(tx(r, "name"))}</h3>
       <div class="badges">
-        <span class="badge" style="--c:var(--st-${r.status})">${STATUS[r.status].label}</span>
-        <span class="badge" style="--c:var(--neutral)">${VERB[r.verbindlichkeit]}</span>
-        ${r.geprueft_am ? `<span class="badge" style="--c:var(--akzent)">geprüft ${fmt(r.geprueft_am)}</span>` : `<span class="badge out">ungeprüft</span>`}
+        <span class="badge" style="--c:var(--st-${r.status})">${t().status[r.status]}</span>
+        <span class="badge" style="--c:var(--neutral)">${t().verb[r.verbindlichkeit]}</span>
+        ${r.geprueft_am ? `<span class="badge" style="--c:var(--akzent)">${t().geprueft} ${fmt(r.geprueft_am)}</span>` : `<span class="badge out">${t().ungeprueft}</span>`}
       </div>
-      ${r.verfahrensstand ? `<div style="margin-bottom:6px"><strong>Verfahrensstand:</strong> ${esc(r.verfahrensstand)}</div>` : ""}
-      <div>${esc(r.geltungsbereich)}</div>
-      <div style="margin-top:6px;font-size:13px"><strong>Industriemaschinen: ${ANW[r.anwendbarkeit_industriemaschinen]}.</strong> ${esc(r.begruendung_anwendbarkeit)}</div>
-      ${r.kernpflichten?.length ? `<ul>${r.kernpflichten.map(k => `<li>${esc(k)}</li>`).join("")}</ul>` : ""}
+      ${r.verfahrensstand ? `<div style="margin-bottom:6px"><strong>${t().verfahrensstand}:</strong> ${esc(tx(r, "verfahrensstand"))}</div>` : ""}
+      <div>${esc(tx(r, "geltungsbereich"))}</div>
+      <div style="margin-top:6px;font-size:13px"><strong>${t().industriemaschinen}: ${t().anw[r.anwendbarkeit_industriemaschinen]}.</strong> ${esc(tx(r, "begruendung_anwendbarkeit"))}</div>
+      ${pflichten.length ? `<ul>${pflichten.map(k => `<li>${esc(k)}</li>`).join("")}</ul>` : ""}
       <ul class="tl">${tl}</ul>
-      ${r.hinweis ? `<div class="sub" style="font-size:13px">${esc(r.hinweis)}</div>` : ""}
-      <div style="margin-top:6px"><a href="${esc(r.quelle)}" target="_blank" rel="noopener">Primärquelle öffnen</a></div>
+      ${r.hinweis ? `<div class="sub" style="font-size:13px">${esc(tx(r, "hinweis"))}</div>` : ""}
+      <div style="margin-top:6px"><a href="${esc(r.quelle)}" target="_blank" rel="noopener">${t().quelle}</a></div>
     </div>`;
   }).join("");
-  document.getElementById("detail").innerHTML = `<h2>${esc(titel)}</h2>${html}`;
+  det.innerHTML = `<h2>${esc(titel)}</h2>${html}`;
 }
 
-// Tabelle
-const tbody = document.getElementById("tbody");
-const entwuerfe = DATA.regelungen.filter(r => r.status === "entwurf");
-if (entwuerfe.length) {
-  document.getElementById("entwurf-box").hidden = false;
-  const tb = document.getElementById("tbody-entwurf");
+function waehle(a) { auswahl = a; zeigeDetail(); }
+
+function geprueftZelle(r) {
+  return r.geprueft_am ? fmt(r.geprueft_am) : `<span style="color:var(--signal)">${t().offen}</span>`;
+}
+
+// Alles Sprachabhängige aufbauen
+function renderTexte() {
+  document.documentElement.lang = LANG;
+  document.title = t().seitentitel;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t()[el.dataset.i18n]; });
+  document.querySelectorAll(".sprache button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+  document.getElementById("map").setAttribute("aria-label", t().karteLabel);
+
+  document.getElementById("stand").textContent = fmt(DATA.stand);
+  const ungeprueft = DATA.regelungen.filter(r => !r.geprueft_am).length;
+  const w = document.getElementById("warn");
+  w.hidden = !ungeprueft;
+  if (ungeprueft) w.textContent = t().ungeprueftHinweis(ungeprueft, DATA.regelungen.length);
+
+  // KPIs
+  document.getElementById("k-pflicht").textContent = alle.filter(l => l.regs.some(r => r.verbindlichkeit !== "freiwillig" && (r.status === "in_kraft" || r.status === "verabschiedet"))).length;
+  document.getElementById("k-gesamt").textContent = alle.filter(l => l.regs.some(r => r.status !== "entwurf")).length;
+  document.getElementById("k-entwurf").textContent = alle.filter(l => l.regs.some(r => r.status === "entwurf")).length;
+  document.getElementById("k-reg").textContent = DATA.regelungen.length;
+  const next = DATA.regelungen.map(r => ({ r, s: naechsterStichtag(r) })).filter(x => x.s).sort((a, b) => a.s.d - b.s.d)[0];
+  document.getElementById("k-next-l").textContent = next
+    ? `${t().kNext}: ${tx(next.r, "kurzname")} – ${ereignis(next.r, next.s.i)}` : t().kNext;
+  if (next) document.getElementById("k-next").textContent = fmt(next.s.datum);
+
+  // Legende
+  document.getElementById("legend").innerHTML =
+    Object.keys(RANG).map(k => `<span style="--c:var(--st-${k})">${t().status[k]}</span>`).join("") +
+    `<span style="--c:var(--land-leer)">${t().keineRegelung}</span>`;
+
+  // In Vorbereitung
+  const entwuerfe = DATA.regelungen.filter(r => r.status === "entwurf");
+  document.getElementById("entwurf-box").hidden = !entwuerfe.length;
+  const tbE = document.getElementById("tbody-entwurf");
+  tbE.innerHTML = "";
   for (const r of entwuerfe) {
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td>${esc(r.jurisdiktion)}</td><td>${esc(r.kurzname)}</td><td>${esc(r.verfahrensstand)}</td>
-      <td>${ANW[r.anwendbarkeit_industriemaschinen]}</td>
-      <td>${r.geprueft_am ? fmt(r.geprueft_am) : '<span style="color:var(--signal)">offen</span>'}</td>`;
-    tr.addEventListener("click", () => zeigeDetail(r.jurisdiktion, [r], null));
+    tr.innerHTML = `<td>${esc(tx(r, "jurisdiktion"))}</td><td>${esc(tx(r, "kurzname"))}</td><td>${esc(tx(r, "verfahrensstand"))}</td>
+      <td>${t().anw[r.anwendbarkeit_industriemaschinen]}</td><td>${geprueftZelle(r)}</td>`;
+    tr.addEventListener("click", () => waehle({ reg: r }));
+    tbE.appendChild(tr);
+  }
+
+  // Geltende und verabschiedete
+  const tb = document.getElementById("tbody");
+  tb.innerHTML = "";
+  for (const r of DATA.regelungen.filter(r => r.status !== "entwurf")) {
+    const n = naechsterStichtag(r);
+    const bald = n && n.d <= inEinemJahr;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${esc(tx(r, "jurisdiktion"))}</td><td>${esc(tx(r, "kurzname"))}</td>
+      <td><span class="badge" style="--c:var(--st-${r.status})">${t().status[r.status]}</span></td>
+      <td>${t().verb[r.verbindlichkeit]}</td>
+      <td class="num" style="${bald ? "color:var(--signal);font-weight:700" : ""}">${n ? fmt(n.datum) : "–"}</td>
+      <td>${geprueftZelle(r)}</td>`;
+    tr.addEventListener("click", () => waehle({ reg: r }));
     tb.appendChild(tr);
   }
-}
-for (const r of DATA.regelungen.filter(r => r.status !== "entwurf")) {
-  const n = naechsterStichtag(r);
-  const bald = n && n.d <= inEinemJahr;
-  const tr = document.createElement("tr");
-  tr.innerHTML = `<td>${esc(r.jurisdiktion)}</td><td>${esc(r.kurzname)}</td>
-    <td><span class="badge" style="--c:var(--st-${r.status})">${STATUS[r.status].label}</span></td>
-    <td>${VERB[r.verbindlichkeit]}</td>
-    <td class="num" style="${bald ? "color:var(--signal);font-weight:700" : ""}">${n ? fmt(n.datum) : "–"}</td>
-    <td>${r.geprueft_am ? fmt(r.geprueft_am) : '<span style="color:var(--signal)">offen</span>'}</td>`;
-  tr.addEventListener("click", () => zeigeDetail(r.jurisdiktion, [r], null));
-  tbody.appendChild(tr);
+
+  // Nicht berücksichtigt
+  const aus = DATA.ausgeschlossen || [];
+  document.getElementById("ausgeschlossen-box").hidden = !aus.length;
+  document.getElementById("tbody-aus").innerHTML = aus.map(r =>
+    `<tr style="cursor:default"><td>${esc(tx(r, "jurisdiktion"))}</td><td>${esc(tx(r, "kurzname"))}</td>
+     <td>${t().anw[r.anwendbarkeit_industriemaschinen]}</td><td>${esc(tx(r, "begruendung_anwendbarkeit"))}</td></tr>`).join("");
+
+  zeigeDetail();
 }
 
-// Ausgeschlossene Regelungen
-if (DATA.ausgeschlossen?.length) {
-  document.getElementById("ausgeschlossen-box").hidden = false;
-  document.getElementById("tbody-aus").innerHTML = DATA.ausgeschlossen.map(r =>
-    `<tr style="cursor:default"><td>${esc(r.jurisdiktion)}</td><td>${esc(r.kurzname)}</td>
-     <td>${ANW[r.anwendbarkeit_industriemaschinen]}</td><td>${esc(r.begruendung_anwendbarkeit)}</td></tr>`).join("");
-}
+document.querySelectorAll(".sprache button").forEach(b => b.addEventListener("click", () => {
+  LANG = b.dataset.lang;
+  try { localStorage.setItem("cra-map-sprache", LANG); } catch (e) {}
+  renderTexte();
+}));
+renderTexte();
 
-// Karte
+// ---------- Karte ----------
 const svg = d3.select("#map");
 const tip = document.getElementById("tip");
 const box = document.querySelector(".map-box");
@@ -297,11 +433,11 @@ fetch("countries-50m.json")
     const path = d3.geoPath(proj);
     const fill = d => laender.has(d.id) ? farbe(topStatus(laender.get(d.id))) : css("--land-leer");
 
-    const klick = (ev, d) => { const l = laender.get(d.id); if (l) zeigeDetail(l.name, l.regs, d.id); };
+    const klick = (ev, d) => { if (laender.has(d.id)) waehle({ iso: d.id }); };
     const hover = (ev, d) => {
       const l = laender.get(d.id);
       if (!l) return tipAus();
-      tipAn(ev, `<strong>${esc(l.name)}</strong><br>${l.regs.map(r => `${esc(r.kurzname)} · ${STATUS[r.status].label}`).join("<br>")}`);
+      tipAn(ev, `<strong>${esc(landName(l))}</strong><br>${l.regs.map(r => `${esc(tx(r, "kurzname"))} · ${t().status[r.status]}`).join("<br>")}`);
     };
 
     svg.append("g").selectAll("path").data(geo.features).join("path")
@@ -326,7 +462,7 @@ fetch("countries-50m.json")
   })
   .catch(err => {
     document.querySelector(".map-box").insertAdjacentHTML("afterbegin",
-      `<p style="padding:16px;color:var(--signal)">Kartengrundlage konnte nicht geladen werden (${esc(err.message)}). Tabelle und Details funktionieren weiterhin.</p>`);
+      `<p style="padding:16px;color:var(--signal)">${esc(t().karteFehler(err.message))}</p>`);
   });
 </script>
 </body>

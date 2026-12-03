@@ -19,7 +19,7 @@ Was nicht zählt: reine Betreiberpflichten (NIS2-artig), Datenschutz, Behörden-
 
 ## Ausgabe
 Gib **nur** zurück:
-1. Eine JSON-Liste von Änderungen im Format von `scripts/apply_changes.py` mit `"aktion": "hinzufuegen"`, vollständigem `eintrag` im Datensatzschema (inkl. `anwendbarkeit_industriemaschinen`, `begruendung_anwendbarkeit`, bei `entwurf` auch `verfahrensstand`), `begruendung` und `belege`.
+1. Eine JSON-Liste von Änderungen im Format von `scripts/apply_changes.py` mit `"aktion": "hinzufuegen"`, vollständigem `eintrag` im Datensatzschema (inkl. `anwendbarkeit_industriemaschinen`, `begruendung_anwendbarkeit`, bei `entwurf` auch `verfahrensstand`, englischer Block `en` und je Land `name_en`), `begruendung` und `belege`.
 2. Hinweise ohne Primärbeleg (Stichpunkte mit URL).
 3. Geprüfte Kandidaten ohne Fund (eine Zeile je Land).
 

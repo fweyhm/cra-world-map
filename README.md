@@ -11,6 +11,10 @@ Das Dashboard zeigt:
 
 > Informationsübersicht ohne Anspruch auf Vollständigkeit, keine Rechtsberatung.
 
+**Sprachen / Languages:** Deutsch und Englisch. Das Dashboard folgt der Browser- bzw. Systemsprache des Betrachters (Deutsch bei `de`, sonst Englisch) und lässt sich oben rechts mit DE/EN umschalten; `?lang=en` erzwingt Englisch. Die Länderliste folgt der Anzeigesprache des Betriebssystems, überschreibbar mit `--sprache en`. Claude antwortet in der Sprache des Nutzers.
+
+*English:* The dashboard follows the viewer's browser/system language (German for `de`, English otherwise) and has a DE/EN toggle; `?lang=en` forces English. The country list follows the OS display language; override with `--sprache en` or `CRA_MAP_SPRACHE=en`. Claude replies in the user's language, e.g. `/cra-map land Germany`.
+
 ![Dashboard mit Kennzahlen, Weltkarte und Tabellen zu geltenden und geplanten Regelungen (Datenstand 03.12.2026)](docs/screenshot.png)
 
 *Datenstand des Screenshots: 03.12.2026*
@@ -50,7 +54,7 @@ claude --plugin-dir <Pfad zum geklonten Repository>
 | `.claude-plugin/marketplace.json` | Marketplace-Eintrag für die Installation aus GitHub |
 | `commands/cra-map.md` | Befehl `/cra-map` |
 | `skills/cra-landscape/SKILL.md` | Ablauf, Grundsätze, Datenschema, Statusdefinitionen |
-| `skills/cra-landscape/data/regulations.json` | Kuratierter Datensatz (einzige Wahrheitsquelle) |
+| `skills/cra-landscape/data/regulations.json` | Kuratierter Datensatz (einzige Wahrheitsquelle, Texte deutsch mit englischem Block `en`) |
 | `skills/cra-landscape/assets/map-template.html` | Dashboard-Vorlage (D3) |
 | `skills/cra-landscape/assets/countries-50m.json` | Kartengrundlage ([world-atlas](https://github.com/topojson/world-atlas) 2.0.2, Natural Earth) |
 | `skills/cra-landscape/scripts/render.py` | Validierung und Rendering |
@@ -83,6 +87,7 @@ Regelungen eines Landes mit Quellen ausgeben:
 ```
 python skills/cra-landscape/scripts/list_country.py Schweiz
 python skills/cra-landscape/scripts/list_country.py DEU --nur-anwendbar --datei liste-deutschland.md
+python skills/cra-landscape/scripts/list_country.py "United Kingdom" --sprache en
 ```
 
 Änderungsvorschlag prüfen und übernehmen:

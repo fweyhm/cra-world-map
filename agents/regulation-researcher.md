@@ -38,4 +38,7 @@ Gib **nur** zurück:
 2. Je Feld die Belegstelle (URL + Abschnitt/Artikel)
 3. Unsicherheiten und offene Punkte
 
+## Zweisprachigkeit
+Der Datensatz ist zweisprachig. Liefere bei neuen Einträgen den Block `en` und je Land `name_en` mit (Schema siehe `skills/cra-landscape/SKILL.md`). Änderst du ein deutsches Textfeld (`name`, `kurzname`, `jurisdiktion`, `verfahrensstand`, `begruendung_anwendbarkeit`, `geltungsbereich`, `kernpflichten`, `stichtage`, `hinweis`), setze in denselben `felder` auch den vollständigen, angepassten Block `en`. Kernpflichten und Stichtag-Ereignisse in `en` in gleicher Anzahl und Reihenfolge.
+
 Keine Rechtsbewertung, keine Empfehlung zur Betroffenheit konkreter Produkte. Schreibe nichts in Dateien.
