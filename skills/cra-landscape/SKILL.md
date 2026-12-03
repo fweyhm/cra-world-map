@@ -51,6 +51,22 @@ python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/list_country.py" "<La
 - Findet das Skript das Land nicht (Exit-Code 2), die vorgeschlagenen Namen nennen und anbieten, das Land mit `/cra-map update <Land>` zu recherchieren. Keine Regelungen aus dem Gedächtnis ergänzen.
 - Wünscht der Nutzer eine Datei, `--datei` verwenden und den Pfad nennen.
 
+## Modus Abkommen (`/cra-map abkommen [mvo|cra]`)
+Zeigt auf Anfrage, in welchen Ländern außerhalb der EU die Erfüllung der Maschinenverordnung (EU) 2023/1230 (`mvo`) bzw. des CRA (EU) 2024/2847 (`cra`) über Abkommen oder Anerkennungsregelungen Marktzugang verschafft. Grundlage ist ausschließlich der Bereich `anerkennungen` im Datensatz.
+```
+python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/list_agreements.py" [--nur mvo|cra] --sprache <de|en> [--ohne-details] [--datei <pfad.md>]
+```
+- Ausgabe unverändert wiedergeben. Im Dashboard gibt es dafür die Kartenansichten „Anerkennung Maschinenverordnung“ und „Anerkennung CRA“, direkt aufrufbar mit `?ansicht=mvo` bzw. `?ansicht=cra`.
+- `abdeckung.<mvo|cra>.stufe` beschreibt, ob **EU-Konformität** dort Marktzugang verschafft: `ja`, `teilweise`, `offen` (z. B. Abkommen noch nicht an die neue Verordnung angepasst) oder `nein`.
+- `art`:
+  - `gleiches_recht`: die EU-Verordnung gilt dort ebenfalls (EWR-Übernahme in Kraft, Nordirland nach Windsor-Rahmen)
+  - `zollunion`: Angleichung im Rahmen einer Zollunion (Türkei)
+  - `gegenseitige_anerkennung`: MRA auf Basis gleichwertigen Rechts (Schweiz)
+  - `einseitige_anerkennung`: das Land akzeptiert EU-Konformität einseitig (z. B. CE in Großbritannien)
+  - `assoziierung`: Assoziierungs- oder Binnenmarktabkommen mit Pflicht zur Rechtsangleichung
+  - `konformitaetsbewertung`: nur Prüfstellen werden anerkannt (z. B. MRA mit Australien, Neuseeland, Kanada); EU-Konformität genügt **nicht**, daher Stufe nur `nein` oder `offen` (von `render.py` erzwungen). Den Umfang (z. B. Sektor Maschinen) in der Begründung nennen.
+- `abkommen aktualisieren`: Agent `regulation-researcher` je Abkommen bzw. Region parallel beauftragen, Ergebnisse als Vorschlag mit `"bereich": "anerkennungen"` im Format von `apply_changes.py` schreiben, Vorschau zeigen, nach Freigabe übernehmen und rendern (wie Modus Aktualisieren).
+
 ## Modus Aktualisieren (`/cra-map aktualisieren`)
 Bringt Datensatz und Dashboard in einem Durchlauf auf den aktuellen Stand. Ablauf:
 
@@ -121,6 +137,25 @@ Alle Einträge mit `geprueft_am` = `null` oder älter als 180 Tage auflisten, na
     "stichtage": ["Ereignistext je Stichtag, gleiche Reihenfolge wie oben"],
     "hinweis": "falls hinweis gesetzt"
   }
+}
+```
+Abkommen (Bereich `anerkennungen`, gleiche Datei):
+```json
+{
+  "id": "ch-mra",
+  "abkommen": "Abkommen EU–Schweiz über die gegenseitige Anerkennung (MRA), Kapitel 1 Maschinen",
+  "kurzname": "MRA EU–CH",
+  "art": "gleiches_recht | zollunion | gegenseitige_anerkennung | einseitige_anerkennung | assoziierung | konformitaetsbewertung",
+  "laender": [{ "iso3": "CHE", "iso_n3": "756", "name": "Schweiz", "name_en": "Switzerland" }],
+  "abdeckung": {
+    "mvo": { "stufe": "ja | teilweise | offen | nein", "begruendung": "..." },
+    "cra": { "stufe": "ja | teilweise | offen | nein", "begruendung": "..." }
+  },
+  "stichtage": [{ "datum": "YYYY-MM-DD", "ereignis": "..." }],
+  "quelle": "https://...",
+  "geprueft_am": "YYYY-MM-DD | null",
+  "hinweis": "optional",
+  "en": { "abkommen": "...", "kurzname": "...", "abdeckung": { "mvo": "...", "cra": "..." }, "stichtage": ["..."], "hinweis": "..." }
 }
 ```
 - Deutsche Felder sind maßgeblich; `en` enthält nur die Übersetzung der Texte. Daten, Status, Codes und URLs stehen nur einmal. Fehlt eine Übersetzung, zeigt das Dashboard den deutschen Text.

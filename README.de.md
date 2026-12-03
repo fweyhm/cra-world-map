@@ -39,6 +39,7 @@ claude --plugin-dir <Pfad zum geklonten Repository>
 | Befehl | Wirkung |
 |---|---|
 | `/cra-map land <Land>` | Alle erfassten Regelungen eines Landes als Liste mit Links zu den Quellen (z. B. `/cra-map land Schweiz`, `/cra-map land UK`, `/cra-map land DEU`) |
+| `/cra-map abkommen [mvo\|cra]` | Länder außerhalb der EU, in denen die Erfüllung von Maschinenverordnung und/oder CRA über Abkommen Marktzugang verschafft (EWR, MRA mit der Schweiz, Zollunion mit der Türkei, einseitige Anerkennung usw.). Im Dashboard auch als Kartenansicht, z. B. `?ansicht=mvo` |
 | `/cra-map aktualisieren` | Alle Einträge prüfen, nach neuen Vorhaben suchen, Änderungen zur Freigabe vorlegen, übernehmen, rendern und das veröffentlichte Dashboard aktualisieren |
 | `/cra-map` oder `/cra-map render` | Datensatz validieren und Dashboard erzeugen |
 | `/cra-map update <Land>` | Ein Land bzw. eine Jurisdiktion nachrecherchieren |
@@ -60,6 +61,7 @@ claude --plugin-dir <Pfad zum geklonten Repository>
 | `skills/cra-landscape/scripts/render.py` | Validierung und Rendering |
 | `skills/cra-landscape/scripts/apply_changes.py` | Vorschau und Übernahme von Änderungsvorschlägen |
 | `skills/cra-landscape/scripts/list_country.py` | Länderliste mit Quellen als Markdown |
+| `skills/cra-landscape/scripts/list_agreements.py` | Anerkennung über Abkommen als Markdown |
 | `agents/regulation-researcher.md` | Quellenbelegte Prüfung und Recherche je Jurisdiktion |
 | `agents/regulation-scout.md` | Suche nach neuen Vorhaben |
 | `proposals/` | Änderungsvorschläge je Aktualisierung |

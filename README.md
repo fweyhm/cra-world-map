@@ -39,6 +39,7 @@ claude --plugin-dir <path to the cloned repository>
 | Command | Effect |
 |---|---|
 | `/cra-map land <country>` | All recorded regulations for a country as a list with links to the sources (e.g. `/cra-map land Germany`, `/cra-map land UK`, `/cra-map land CHE`) |
+| `/cra-map abkommen [mvo\|cra]` | Countries outside the EU where compliance with the Machinery Regulation and/or the CRA gives market access via agreements (EEA, MRA with Switzerland, customs union with Türkiye, unilateral recognition, etc.). Also available in the dashboard as map views, e.g. `?ansicht=mvo` |
 | `/cra-map aktualisieren` | Update: check all entries, search for new initiatives, present changes for approval, apply them, render and update the published dashboard |
 | `/cra-map` or `/cra-map render` | Validate the dataset and generate the dashboard |
 | `/cra-map update <country>` | Research a single country or jurisdiction again |
@@ -60,6 +61,7 @@ The command keywords (`land`, `aktualisieren`) are German. Changes to the datase
 | `skills/cra-landscape/scripts/render.py` | Validation and rendering |
 | `skills/cra-landscape/scripts/apply_changes.py` | Preview and application of change proposals |
 | `skills/cra-landscape/scripts/list_country.py` | Country list with sources as Markdown |
+| `skills/cra-landscape/scripts/list_agreements.py` | Recognition via agreements as Markdown |
 | `agents/regulation-researcher.md` | Source-backed verification and research per jurisdiction |
 | `agents/regulation-scout.md` | Search for new initiatives |
 | `proposals/` | Change proposals per update |

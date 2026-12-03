@@ -14,6 +14,8 @@ Format des Vorschlags:
     {"aktion": "entfernen", "id": "vn-iot", "begruendung": "...", "belege": [...]}
   ]
 }
+Optional je Änderung: "bereich": "regelungen" (Standard) oder "anerkennungen"
+(Abkommen, über die Maschinenverordnung/CRA-Konformität in weiteren Ländern anerkannt wird).
 """
 import argparse
 import copy
@@ -26,6 +28,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from render import SKILL_DIR, validiere  # noqa: E402
 
 AKTIONEN = {"aendern", "hinzufuegen", "entfernen"}
+BEREICHE = {"regelungen", "anerkennungen"}
+
+
+def titel(e):
+    return e.get("name") or e.get("abkommen")
 
 
 def kurz(wert, n=110):
@@ -56,16 +63,20 @@ def auswahl(aenderungen, nur):
 
 def anwenden(daten, aenderungen, indizes):
     neu = copy.deepcopy(daten)
-    regs = neu["regelungen"]
     zeilen = []
     for i in indizes:
         a = aenderungen[i]
         aktion = a.get("aktion")
         if aktion not in AKTIONEN:
             sys.exit(f"FEHLER: Änderung {i + 1}: unbekannte aktion '{aktion}'")
+        bereich = a.get("bereich", "regelungen")
+        if bereich not in BEREICHE:
+            sys.exit(f"FEHLER: Änderung {i + 1}: unbekannter bereich '{bereich}'")
+        regs = neu.setdefault(bereich, [])
         rid = ziel_id(a)
         pos = next((k for k, r in enumerate(regs) if r["id"] == rid), None)
-        kopf = f"[{i + 1}] {aktion.upper()} {rid}: {a.get('begruendung', '')}"
+        kopf = f"[{i + 1}] {aktion.upper()} {rid}{' (Abkommen)' if bereich == 'anerkennungen' else ''}: " \
+               f"{a.get('begruendung', '')}"
         zeilen.append(kopf)
         if aktion == "aendern":
             if pos is None:
@@ -81,13 +92,20 @@ def anwenden(daten, aenderungen, indizes):
         elif aktion == "hinzufuegen":
             if pos is not None:
                 sys.exit(f"FEHLER: Änderung {i + 1}: id '{rid}' existiert bereits")
-            regs.append(a["eintrag"])
-            zeilen.append(f"   + {a['eintrag'].get('name')} ({a['eintrag'].get('status')}, "
-                          f"Industriemaschinen: {a['eintrag'].get('anwendbarkeit_industriemaschinen')})")
+            e = a["eintrag"]
+            regs.append(e)
+            if bereich == "anerkennungen":
+                abd = e.get("abdeckung", {})
+                zeilen.append(f"   + {titel(e)} ({e.get('art')}; MVO: {abd.get('mvo', {}).get('stufe')}, "
+                              f"CRA: {abd.get('cra', {}).get('stufe')}; "
+                              f"{', '.join(l.get('iso3', '?') for l in e.get('laender', []))})")
+            else:
+                zeilen.append(f"   + {titel(e)} ({e.get('status')}, "
+                              f"Industriemaschinen: {e.get('anwendbarkeit_industriemaschinen')})")
         else:
             if pos is None:
                 sys.exit(f"FEHLER: Änderung {i + 1}: id '{rid}' nicht im Datensatz")
-            zeilen.append(f"   - {regs[pos].get('name')}")
+            zeilen.append(f"   - {titel(regs[pos])}")
             del regs[pos]
         for b in a.get("belege", []):
             zeilen.append(f"     Beleg: {b}")

@@ -35,6 +35,71 @@ def ist_datum(s):
 
 EN_TEXTFELDER = ["name", "kurzname", "jurisdiktion", "begruendung_anwendbarkeit", "geltungsbereich"]
 
+# Anerkennung über Abkommen: Länder, in denen Konformität mit EU-Maschinenverordnung (mvo)
+# bzw. CRA (cra) über ein Abkommen oder eine Anerkennungsregelung Marktzugang verschafft.
+ART = {"gleiches_recht", "gegenseitige_anerkennung", "zollunion", "einseitige_anerkennung",
+       "konformitaetsbewertung", "assoziierung"}
+ABDECKUNG = {"ja", "teilweise", "nein", "offen"}
+ANERKENNUNG_PFLICHT = ["id", "abkommen", "kurzname", "art", "laender", "abdeckung", "stichtage",
+                       "quelle", "geprueft_am"]
+
+
+def pruefe_laender(liste, ref, fehler):
+    for l in liste:
+        if not re.fullmatch(r"[A-Z]{3}", l.get("iso3", "")):
+            fehler.append(f"{ref}: ungültiger iso3 '{l.get('iso3')}'")
+        if not re.fullmatch(r"\d{3}", l.get("iso_n3", "")):
+            fehler.append(f"{ref}: ungültiger iso_n3 '{l.get('iso_n3')}' (dreistellig, String)")
+
+
+def validiere_anerkennungen(daten, fehler, warnungen):
+    ids = set()
+    for i, a in enumerate(daten.get("anerkennungen", [])):
+        ref = f"Abkommen #{i + 1} ({a.get('id', '?')})"
+        for f in ANERKENNUNG_PFLICHT:
+            if f not in a:
+                fehler.append(f"{ref}: Feld '{f}' fehlt")
+        if a.get("id") in ids:
+            fehler.append(f"{ref}: doppelte id")
+        ids.add(a.get("id"))
+        if a.get("art") not in ART:
+            fehler.append(f"{ref}: ungültige art '{a.get('art')}'")
+        for k in ("mvo", "cra"):
+            abd = (a.get("abdeckung") or {}).get(k) or {}
+            if abd.get("stufe") not in ABDECKUNG:
+                fehler.append(f"{ref}: abdeckung.{k}.stufe muss eines von {sorted(ABDECKUNG)} sein")
+            if not str(abd.get("begruendung", "")).strip():
+                fehler.append(f"{ref}: abdeckung.{k}.begruendung ist leer")
+            # Stufe beschreibt, ob EU-Konformität Marktzugang verschafft. Reine Prüfstellen-MRAs tun das nicht.
+            if a.get("art") == "konformitaetsbewertung" and abd.get("stufe") in ("ja", "teilweise"):
+                fehler.append(f"{ref}: bei art 'konformitaetsbewertung' genügt EU-Konformität nicht; "
+                              f"abdeckung.{k}.stufe muss 'nein' oder 'offen' sein (Umfang in der Begründung nennen)")
+        if not str(a.get("quelle", "")).startswith("https://"):
+            fehler.append(f"{ref}: quelle muss eine https-URL sein")
+        if a.get("geprueft_am") is not None and not ist_datum(a["geprueft_am"]):
+            fehler.append(f"{ref}: geprueft_am ist kein ISO-Datum")
+        if a.get("geprueft_am") is None:
+            warnungen.append(f"{ref}: noch nicht gegen Primärquelle geprüft")
+        pruefe_laender(a.get("laender", []), ref, fehler)
+        for s in a.get("stichtage", []):
+            if not ist_datum(s.get("datum")):
+                fehler.append(f"{ref}: Stichtag mit ungültigem Datum '{s.get('datum')}'")
+        for l in a.get("laender", []):
+            if not str(l.get("name_en", "")).strip():
+                warnungen.append(f"{ref}: englischer Ländername (name_en) fehlt für {l.get('iso3')}")
+        en = a.get("en")
+        if en is None:
+            warnungen.append(f"{ref}: englische Übersetzung (en) fehlt")
+            continue
+        for f in ("abkommen", "kurzname"):
+            if not str(en.get(f, "")).strip():
+                fehler.append(f"{ref}: en.{f} fehlt oder ist leer")
+        for k in ("mvo", "cra"):
+            if not str((en.get("abdeckung") or {}).get(k, "")).strip():
+                fehler.append(f"{ref}: en.abdeckung.{k} (Begründung) fehlt")
+        if len(en.get("stichtage", [])) != len(a.get("stichtage", [])):
+            fehler.append(f"{ref}: en.stichtage muss je Stichtag einen Ereignistext enthalten")
+
 
 def pruefe_englisch(r, ref, fehler, warnungen):
     """Prüft den optionalen englischen Block 'en' und die Ländernamen 'name_en'."""
@@ -102,6 +167,7 @@ def validiere(daten):
         pruefe_englisch(r, ref, fehler, warnungen)
     if not daten.get("regelungen"):
         fehler.append("keine Regelungen im Datensatz")
+    validiere_anerkennungen(daten, fehler, warnungen)
     return fehler, warnungen
 
 

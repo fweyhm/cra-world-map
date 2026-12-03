@@ -64,6 +64,11 @@
   #map path.land.reg { cursor: pointer; }
   #map path.land.reg:hover, #map path.land.sel { stroke: var(--text); stroke-width: 1; }
   #map circle.mini { stroke: var(--land-rand); stroke-width: 1; cursor: pointer; }
+  .ansicht { display: flex; flex-wrap: wrap; gap: 0; padding: 10px 12px 0; }
+  .ansicht button { font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid var(--border); margin-right: -1px; background: var(--bg); color: var(--text); cursor: pointer; }
+  .ansicht button[aria-pressed="true"] { background: var(--primaer); border-color: var(--primaer); color: #fff; }
+  .ansicht button:focus-visible { outline: 2px solid var(--akzent); outline-offset: 1px; position: relative; }
+  .ansicht-hinweis { padding: 6px 12px 0; font-size: 13px; color: var(--text-muted); margin: 0; }
   .legend { display: flex; flex-wrap: wrap; gap: 14px; padding: 10px 12px; font-size: 13px; }
   .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
   .tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--border); padding: 6px 10px; font-size: 13px; display: none; box-shadow: 0 2px 6px rgba(0,0,0,.15); max-width: 260px; }
@@ -116,12 +121,29 @@
 
   <div class="main">
     <div class="map-box">
+      <div class="ansicht" id="ansicht" role="group" hidden>
+        <button type="button" data-ansicht="regelungen" data-i18n="ansRegelungen"></button>
+        <button type="button" data-ansicht="mvo" data-i18n="ansMvo"></button>
+        <button type="button" data-ansicht="cra" data-i18n="ansCra"></button>
+      </div>
+      <p class="ansicht-hinweis" id="ansicht-hinweis" hidden></p>
       <svg id="map" viewBox="0 0 960 500" role="img"></svg>
       <div class="legend" id="legend"></div>
       <div class="tip" id="tip"></div>
     </div>
     <aside id="detail"></aside>
   </div>
+
+  <section class="tabelle" id="abkommen-box" hidden>
+    <h2 data-i18n="abkTitel"></h2>
+    <p class="sub" data-i18n="abkSub"></p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th data-i18n="thLand"></th><th data-i18n="thAbkommen"></th><th data-i18n="thArt"></th><th data-i18n="thMvo"></th><th data-i18n="thCra"></th><th data-i18n="thGeprueft"></th></tr></thead>
+        <tbody id="tbody-abk"></tbody>
+      </table>
+    </div>
+  </section>
 
   <section class="tabelle" id="entwurf-box" hidden>
     <h2 data-i18n="entwurfTitel"></h2>
@@ -203,6 +225,18 @@ const T = {
     status: { in_kraft: "In Kraft", verabschiedet: "Verabschiedet", entwurf: "Entwurf", freiwillig: "Freiwillig" },
     verb: { pflicht: "Pflicht", teilweise_pflicht: "Teilweise Pflicht", freiwillig: "Freiwillig" },
     anw: { ja: "Anwendbar", teilweise: "Teilweise anwendbar", zu_pruefen: "Zu prüfen", nein: "Nicht anwendbar" },
+    ansRegelungen: "Regelungen", ansMvo: "Anerkennung Maschinenverordnung", ansCra: "Anerkennung CRA",
+    ansHinweis: { mvo: "Länder, in denen die Erfüllung der EU-Maschinenverordnung (EU) 2023/1230 über Abkommen Marktzugang verschafft.",
+                  cra: "Länder, in denen die Erfüllung des Cyber Resilience Act (EU) 2024/2847 über Abkommen Marktzugang verschafft." },
+    legEu: "EU (gilt unmittelbar)",
+    stufe: { ja: "Abgedeckt", teilweise: "Teilweise abgedeckt", offen: "Offen", nein: "Nicht abgedeckt" },
+    art: { gleiches_recht: "Gleiches Recht", zollunion: "Zollunion", gegenseitige_anerkennung: "Gegenseitige Anerkennung",
+           einseitige_anerkennung: "Einseitige Anerkennung", assoziierung: "Assoziierung", konformitaetsbewertung: "Nur Konformitätsbewertung" },
+    euMitglied: "EU-Mitgliedstaat: Maschinenverordnung und CRA gelten unmittelbar.",
+    abkTitel: "Anerkennung über Abkommen",
+    abkSub: "Länder außerhalb der EU, in denen die Erfüllung von Maschinenverordnung bzw. CRA über ein Abkommen oder eine Anerkennungsregelung Marktzugang verschafft. „Nur Konformitätsbewertung“ heißt: EU-Prüfstellen dürfen nach den Vorschriften des Partnerlands prüfen; EU-Konformität allein genügt dort nicht.",
+    thLand: "Land", thAbkommen: "Abkommen", thArt: "Art", thMvo: "Maschinenverordnung", thCra: "CRA",
+    mvo: "Maschinenverordnung", cra: "CRA",
     datum: "de-DE"
   },
   en: {
@@ -240,6 +274,18 @@ const T = {
     status: { in_kraft: "In force", verabschiedet: "Adopted", entwurf: "Draft", freiwillig: "Voluntary" },
     verb: { pflicht: "Mandatory", teilweise_pflicht: "Partly mandatory", freiwillig: "Voluntary" },
     anw: { ja: "Applicable", teilweise: "Partly applicable", zu_pruefen: "To be checked", nein: "Not applicable" },
+    ansRegelungen: "Regulations", ansMvo: "Recognition Machinery Regulation", ansCra: "Recognition CRA",
+    ansHinweis: { mvo: "Countries where compliance with the EU Machinery Regulation (EU) 2023/1230 gives market access via agreements.",
+                  cra: "Countries where compliance with the Cyber Resilience Act (EU) 2024/2847 gives market access via agreements." },
+    legEu: "EU (applies directly)",
+    stufe: { ja: "Covered", teilweise: "Partly covered", offen: "Open", nein: "Not covered" },
+    art: { gleiches_recht: "Same law", zollunion: "Customs union", gegenseitige_anerkennung: "Mutual recognition",
+           einseitige_anerkennung: "Unilateral recognition", assoziierung: "Association", konformitaetsbewertung: "Conformity assessment only" },
+    euMitglied: "EU Member State: the Machinery Regulation and the CRA apply directly.",
+    abkTitel: "Recognition via agreements",
+    abkSub: "Countries outside the EU where compliance with the Machinery Regulation or the CRA gives market access via an agreement or recognition arrangement. \"Conformity assessment only\" means EU bodies may certify against the partner's rules; EU compliance alone is not enough there.",
+    thLand: "Country", thAbkommen: "Agreement", thArt: "Type", thMvo: "Machinery Regulation", thCra: "CRA",
+    mvo: "Machinery Regulation", cra: "CRA",
     datum: "en-GB"
   }
 };
@@ -292,6 +338,32 @@ for (const reg of DATA.regelungen) {
 const topStatus = land => land.regs.reduce((a, r) => RANG[r.status] > RANG[a] ? r.status : a, land.regs[0].status);
 const alle = [...laender.values()];
 
+// Anerkennung über Abkommen: iso_n3 -> { name, name_en, abk[] }; EU-Staaten aus den EU-Regelungen
+const ABK = DATA.anerkennungen || [];
+const anerk = new Map();
+for (const a of ABK) {
+  for (const l of a.laender) {
+    if (!anerk.has(l.iso_n3)) anerk.set(l.iso_n3, { ...l, abk: [] });
+    anerk.get(l.iso_n3).abk.push(a);
+  }
+}
+const EU = new Set(DATA.regelungen.filter(r => r.id === "eu-cra" || r.id === "eu-mvo").flatMap(r => r.laender.map(l => l.iso_n3)));
+const STUFE_RANG = { ja: 0, teilweise: 1, offen: 2, nein: 3 };
+const STUFE_FARBE = { ja: "--st-verabschiedet", teilweise: "--st-entwurf", offen: "--st-freiwillig" };
+const besteStufe = (land, k) => land.abk.map(a => a.abdeckung[k].stufe).sort((x, y) => STUFE_RANG[x] - STUFE_RANG[y])[0];
+const abkBegr = (a, k) => (LANG === "en" && a.en?.abdeckung?.[k]) ? a.en.abdeckung[k] : a.abdeckung[k].begruendung;
+const abkEreignis = (a, i) => (LANG === "en" && a.en?.stichtage?.[i]) ? a.en.stichtage[i] : a.stichtage[i].ereignis;
+
+function startAnsicht() {
+  if (!ABK.length) return "regelungen";
+  try {
+    const q = new URLSearchParams(location.search).get("ansicht");
+    if (q === "mvo" || q === "cra") return q;
+  } catch (e) {}
+  return "regelungen";
+}
+let ANSICHT = startAnsicht();
+
 // Auswahl im Detailpanel (für Neuaufbau beim Sprachwechsel)
 let auswahl = null; // { iso } oder { reg }
 
@@ -302,7 +374,9 @@ function zeigeDetail() {
     det.innerHTML = `<h2>${esc(t().details)}</h2><p class="leer">${esc(t().detailsLeer)}</p>`;
     return;
   }
+  if (ANSICHT !== "regelungen" && auswahl.iso) return zeigeAnerkennung(det);
   const land = auswahl.iso ? laender.get(auswahl.iso) : null;
+  if (auswahl.iso && !land) { auswahl = null; return zeigeDetail(); }
   const titel = land ? landName(land) : tx(auswahl.reg, "jurisdiktion");
   const regs = land ? land.regs : [auswahl.reg];
   const html = regs.map(r => {
@@ -331,7 +405,45 @@ function zeigeDetail() {
   det.innerHTML = `<h2>${esc(titel)}</h2>${html}`;
 }
 
+function zeigeAnerkennung(det) {
+  const iso = auswahl.iso;
+  const land = anerk.get(iso) || laender.get(iso);
+  if (EU.has(iso)) {
+    det.innerHTML = `<h2>${esc(landName(land))}</h2><p>${esc(t().euMitglied)}</p>`;
+    return;
+  }
+  const a0 = anerk.get(iso);
+  if (!a0) { det.innerHTML = `<h2>${esc(t().details)}</h2><p class="leer">${esc(t().detailsLeer)}</p>`; return; }
+  const html = a0.abk.map(a => {
+    const tl = a.stichtage.map((s, i) => `<li>${fmt(s.datum)} – ${esc(abkEreignis(a, i))}</li>`).join("");
+    const zeile = k => `<div style="margin-top:6px;font-size:13px"><strong>${t()[k]}: ${t().stufe[a.abdeckung[k].stufe]}.</strong> ${esc(abkBegr(a, k))}</div>`;
+    return `<div class="reg-card">
+      <h3>${esc(tx(a, "abkommen"))}</h3>
+      <div class="badges">
+        <span class="badge" style="--c:var(--neutral)">${t().art[a.art]}</span>
+        ${a.geprueft_am ? `<span class="badge" style="--c:var(--akzent)">${t().geprueft} ${fmt(a.geprueft_am)}</span>` : `<span class="badge out">${t().ungeprueft}</span>`}
+      </div>
+      ${zeile(ANSICHT)}${zeile(ANSICHT === "mvo" ? "cra" : "mvo")}
+      ${tl ? `<ul class="tl">${tl}</ul>` : ""}
+      ${a.hinweis ? `<div class="sub" style="font-size:13px">${esc(tx(a, "hinweis"))}</div>` : ""}
+      <div style="margin-top:6px"><a href="${esc(a.quelle)}" target="_blank" rel="noopener">${t().quelle}</a></div>
+    </div>`;
+  }).join("");
+  det.innerHTML = `<h2>${esc(landName(a0))}</h2>${html}`;
+}
+
 function waehle(a) { auswahl = a; zeigeDetail(); }
+
+// Kartenfarbe je Ansicht
+function landFarbe(id) {
+  if (ANSICHT === "regelungen") return laender.has(id) ? farbe(topStatus(laender.get(id))) : css("--land-leer");
+  if (EU.has(id)) return css("--st-in_kraft");
+  const l = anerk.get(id);
+  const s = l && besteStufe(l, ANSICHT);
+  return s && STUFE_FARBE[s] ? css(STUFE_FARBE[s]) : css("--land-leer");
+}
+const anklickbar = id => ANSICHT === "regelungen" ? laender.has(id) : (EU.has(id) || anerk.has(id));
+let faerben = () => {};
 
 function geprueftZelle(r) {
   return r.geprueft_am ? fmt(r.geprueft_am) : `<span style="color:var(--signal)">${t().offen}</span>`;
@@ -361,10 +473,38 @@ function renderTexte() {
     ? `${t().kNext}: ${tx(next.r, "kurzname")} – ${ereignis(next.r, next.s.i)}` : t().kNext;
   if (next) document.getElementById("k-next").textContent = fmt(next.s.datum);
 
-  // Legende
-  document.getElementById("legend").innerHTML =
-    Object.keys(RANG).map(k => `<span style="--c:var(--st-${k})">${t().status[k]}</span>`).join("") +
-    `<span style="--c:var(--land-leer)">${t().keineRegelung}</span>`;
+  // Ansicht und Legende
+  const ans = document.getElementById("ansicht");
+  ans.hidden = !ABK.length;
+  ans.setAttribute("aria-label", LANG === "en" ? "Map view" : "Kartenansicht");
+  ans.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.ansicht === ANSICHT)));
+  const ah = document.getElementById("ansicht-hinweis");
+  ah.hidden = ANSICHT === "regelungen";
+  if (!ah.hidden) ah.textContent = t().ansHinweis[ANSICHT];
+  document.getElementById("legend").innerHTML = ANSICHT === "regelungen"
+    ? Object.keys(RANG).map(k => `<span style="--c:var(--st-${k})">${t().status[k]}</span>`).join("") +
+      `<span style="--c:var(--land-leer)">${t().keineRegelung}</span>`
+    : `<span style="--c:var(--st-in_kraft)">${t().legEu}</span>` +
+      Object.entries(STUFE_FARBE).map(([k, v]) => `<span style="--c:var(${v})">${t().stufe[k]}</span>`).join("") +
+      `<span style="--c:var(--land-leer)">${t().stufe.nein}</span>`;
+
+  // Anerkennung über Abkommen (Tabelle)
+  document.getElementById("abkommen-box").hidden = !ABK.length;
+  const tbA = document.getElementById("tbody-abk");
+  tbA.innerHTML = "";
+  const paare = ABK.flatMap(a => a.laender.map(l => ({ l, a })))
+    .sort((x, y) => Math.min(STUFE_RANG[x.a.abdeckung.mvo.stufe], STUFE_RANG[x.a.abdeckung.cra.stufe])
+                  - Math.min(STUFE_RANG[y.a.abdeckung.mvo.stufe], STUFE_RANG[y.a.abdeckung.cra.stufe])
+                  || landName(x.l).localeCompare(landName(y.l)));
+  for (const { l, a } of paare) {
+    const tr = document.createElement("tr");
+    const st = k => { const s = a.abdeckung[k].stufe; return s === "nein" ? t().stufe.nein : `<span class="badge" style="--c:var(${STUFE_FARBE[s]})">${t().stufe[s]}</span>`; };
+    tr.innerHTML = `<td>${esc(landName(l))}</td><td>${esc(tx(a, "kurzname"))}</td><td>${t().art[a.art]}</td>
+      <td>${st("mvo")}</td><td>${st("cra")}</td><td>${geprueftZelle(a)}</td>`;
+    tr.addEventListener("click", () => { if (ANSICHT === "regelungen") setzeAnsicht("mvo"); waehle({ iso: l.iso_n3 }); });
+    tbA.appendChild(tr);
+  }
+  faerben();
 
   // In Vorbereitung
   const entwuerfe = DATA.regelungen.filter(r => r.status === "entwurf");
@@ -405,6 +545,13 @@ function renderTexte() {
   zeigeDetail();
 }
 
+function setzeAnsicht(a) {
+  ANSICHT = a;
+  if (auswahl?.reg) auswahl = null;
+  renderTexte();
+}
+document.querySelectorAll("#ansicht button").forEach(b => b.addEventListener("click", () => setzeAnsicht(b.dataset.ansicht)));
+
 document.querySelectorAll(".sprache button").forEach(b => b.addEventListener("click", () => {
   LANG = b.dataset.lang;
   try { localStorage.setItem("cra-map-sprache", LANG); } catch (e) {}
@@ -431,33 +578,42 @@ fetch("countries-50m.json")
     geo.features = geo.features.filter(f => f.id !== "010"); // Antarktis ausblenden
     const proj = d3.geoNaturalEarth1().fitExtent([[8, 8], [952, 492]], geo);
     const path = d3.geoPath(proj);
-    const fill = d => laender.has(d.id) ? farbe(topStatus(laender.get(d.id))) : css("--land-leer");
-
-    const klick = (ev, d) => { if (laender.has(d.id)) waehle({ iso: d.id }); };
+    const klick = (ev, d) => { if (anklickbar(d.id)) waehle({ iso: d.id }); };
     const hover = (ev, d) => {
-      const l = laender.get(d.id);
-      if (!l) return tipAus();
-      tipAn(ev, `<strong>${esc(landName(l))}</strong><br>${l.regs.map(r => `${esc(tx(r, "kurzname"))} · ${t().status[r.status]}`).join("<br>")}`);
+      if (!anklickbar(d.id)) return tipAus();
+      if (ANSICHT === "regelungen") {
+        const l = laender.get(d.id);
+        return tipAn(ev, `<strong>${esc(landName(l))}</strong><br>${l.regs.map(r => `${esc(tx(r, "kurzname"))} · ${t().status[r.status]}`).join("<br>")}`);
+      }
+      if (EU.has(d.id)) return tipAn(ev, `<strong>${esc(landName(laender.get(d.id)))}</strong><br>${esc(t().legEu)}`);
+      const l = anerk.get(d.id);
+      tipAn(ev, `<strong>${esc(landName(l))}</strong><br>${l.abk.map(a => `${esc(tx(a, "kurzname"))} · ${t().stufe[a.abdeckung[ANSICHT].stufe]}`).join("<br>")}`);
     };
 
-    svg.append("g").selectAll("path").data(geo.features).join("path")
-      .attr("class", d => "land" + (laender.has(d.id) ? " reg" : ""))
-      .attr("d", path).attr("fill", fill)
+    const pfade = svg.append("g").selectAll("path").data(geo.features).join("path")
+      .attr("d", path)
       .on("mousemove", hover).on("mouseleave", tipAus).on("click", klick);
 
-    // Kleine Länder mit Regelung als Punkt hervorheben
-    const klein = geo.features.filter(f => {
-      if (!laender.has(f.id)) return false;
-      const [[x0, y0], [x1, y1]] = path.bounds(f);
-      return (x1 - x0) * (y1 - y0) < 30;
-    });
-    svg.append("g").selectAll("circle").data(klein).join("circle")
+    // Kleine Länder mit Daten als Punkt hervorheben
+    const mitDaten = id => laender.has(id) || anerk.has(id);
+    // Fläche je Kartenobjekt; Gebiete mit gleichem Code (z. B. Außengebiete) zählen nicht als eigenes Land
+    const flaeche = f => { const [[x0, y0], [x1, y1]] = path.bounds(f); return (x1 - x0) * (y1 - y0); };
+    const groessteJeId = new Map();
+    for (const f of geo.features) groessteJeId.set(f.id, Math.max(groessteJeId.get(f.id) || 0, flaeche(f)));
+    const klein = geo.features.filter(f => mitDaten(f.id) && groessteJeId.get(f.id) < 30 && flaeche(f) === groessteJeId.get(f.id));
+    const punkte = svg.append("g").selectAll("circle").data(klein).join("circle")
       .attr("class", "mini").attr("r", 4)
       .attr("cx", d => path.centroid(d)[0]).attr("cy", d => path.centroid(d)[1])
-      .attr("fill", fill)
       .on("mousemove", hover).on("mouseleave", tipAus).on("click", klick);
 
-    const fehlend = [...laender.keys()].filter(id => !geo.features.some(f => f.id === id));
+    faerben = () => {
+      pfade.attr("class", d => "land" + (anklickbar(d.id) ? " reg" : "")).attr("fill", d => landFarbe(d.id))
+        .classed("sel", d => !!(auswahl?.iso && d.id === auswahl.iso));
+      punkte.attr("fill", d => landFarbe(d.id)).style("display", d => anklickbar(d.id) ? null : "none");
+    };
+    faerben();
+
+    const fehlend = [...new Set([...laender.keys(), ...anerk.keys()])].filter(id => !geo.features.some(f => f.id === id));
     if (fehlend.length) console.warn("Nicht in der Kartengrundlage gefunden:", fehlend);
   })
   .catch(err => {

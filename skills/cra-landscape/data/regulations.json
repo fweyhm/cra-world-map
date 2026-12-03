@@ -844,12 +844,12 @@
         },
         {
           "datum": "2027-01-20",
-          "ereignis": "Anwendung der übrigen Bestimmungen (Art. 52, zu verifizieren)"
+          "ereignis": "Anwendung, Aufhebung der Verordnung 2006/42/AT"
         }
       ],
       "quelle": "https://www.resmigazete.gov.tr/eskiler/2026/10/20261016-12.htm",
       "geprueft_am": null,
-      "hinweis": "Ministerium und Amtsblatt-Nr. bestätigt. Anwendungsbeginn, Aufhebung der Verordnung 2006/42/AT und Übernahme von Anhang III Nr. 1.1.9/1.2.1 nur aus Zusammenfassung; Anhänge prüfen: https://www.resmigazete.gov.tr/eskiler/2026/10/20261016-12-1.pdf",
+      "hinweis": "Anwendungsbeginn und Aufhebung der Verordnung 2006/42/AT über Art. 51, 52 und vorläufigen Art. 1 bestätigt. Übernahme von Anhang III Nr. 1.1.9/1.2.1 noch in den Anhängen prüfen: https://www.resmigazete.gov.tr/eskiler/2026/10/20261016-12-1.pdf",
       "en": {
         "name": "Makine Emniyeti Yönetmeliği (2023/1230/AB)",
         "kurzname": "Machinery Safety Regulation",
@@ -861,9 +861,9 @@
         ],
         "stichtage": [
           "Publication in the Official Gazette (Resmî Gazete No. 33402)",
-          "Application of the remaining provisions (Art. 52, to be verified)"
+          "Application, repeal of Regulation 2006/42/AT"
         ],
-        "hinweis": "Ministry and Gazette number confirmed. Date of application, repeal of Regulation 2006/42/AT and adoption of Annex III 1.1.9/1.2.1 only from a summary; check annexes: https://www.resmigazete.gov.tr/eskiler/2026/10/20261016-12-1.pdf"
+        "hinweis": "Date of application and repeal of Regulation 2006/42/AT confirmed via Art. 51, 52 and Provisional Art. 1. Adoption of Annex III 1.1.9/1.2.1 still to be checked in the annexes: https://www.resmigazete.gov.tr/eskiler/2026/10/20261016-12-1.pdf"
       }
     },
     {
@@ -1074,6 +1074,120 @@
           "Announced: mandatory level for home routers rises from level 1 to level 2 by end of 2027"
         ],
         "hinweis": "Voluntary, except for Wi-Fi routers (level 1 mandatory under the Telecommunications Act)."
+      }
+    }
+  ],
+  "anerkennungen": [
+    {
+      "id": "eea-abkommen",
+      "abkommen": "Abkommen über den Europäischen Wirtschaftsraum (EWR)",
+      "kurzname": "EWR-Abkommen",
+      "art": "gleiches_recht",
+      "laender": [
+        {
+          "iso3": "NOR",
+          "iso_n3": "578",
+          "name": "Norwegen",
+          "name_en": "Norway"
+        },
+        {
+          "iso3": "ISL",
+          "iso_n3": "352",
+          "name": "Island",
+          "name_en": "Iceland"
+        },
+        {
+          "iso3": "LIE",
+          "iso_n3": "438",
+          "name": "Liechtenstein",
+          "name_en": "Liechtenstein"
+        }
+      ],
+      "abdeckung": {
+        "mvo": {
+          "stufe": "offen",
+          "begruendung": "Übernahme durch Beschluss Nr. 171/2025 des Gemeinsamen EWR-Ausschusses beschlossen; in Kraft erst, wenn alle drei Staaten ihre verfassungsrechtlichen Anforderungen erfüllt haben (Art. 103 EWR-Abkommen). Danach gilt die Verordnung dort wie in der EU."
+        },
+        "cra": {
+          "stufe": "nein",
+          "begruendung": "Von den EWR/EFTA-Staaten noch in Prüfung; kein Beschluss des Gemeinsamen EWR-Ausschusses."
+        }
+      },
+      "stichtage": [
+        {
+          "datum": "2025-07-11",
+          "ereignis": "Beschluss Nr. 171/2025 zur Übernahme der Maschinenverordnung"
+        },
+        {
+          "datum": "2025-11-06",
+          "ereignis": "Veröffentlichung des Beschlusses (ABl. L 2025/2107)"
+        }
+      ],
+      "quelle": "https://www.efta.int/eea-lex/32023r1230",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Norwegen: Zustimmungsvorlage Prop. 7 LS (2026–2027) im Verfahren. Tritt der Beschluss nicht bis 20.01.2027 in Kraft, entsteht eine zeitliche Lücke. EEA-Lex weist darauf hin, dass die Seite nicht tagesaktuell sein muss.",
+      "en": {
+        "abkommen": "Agreement on the European Economic Area (EEA)",
+        "kurzname": "EEA Agreement",
+        "abdeckung": {
+          "mvo": "Incorporation adopted by EEA Joint Committee Decision No 171/2025; enters into force only once all three states have fulfilled their constitutional requirements (Art. 103 EEA Agreement). The regulation then applies there as in the EU.",
+          "cra": "Still under scrutiny by the EEA EFTA States; no EEA Joint Committee decision."
+        },
+        "stichtage": [
+          "Decision No 171/2025 incorporating the Machinery Regulation",
+          "Publication of the decision (OJ L 2025/2107)"
+        ],
+        "hinweis": "Norway: consent bill Prop. 7 LS (2026–2027) in progress. If the decision has not entered into force by 20 January 2027, there will be a gap. EEA-Lex notes that the page may not be up to date."
+      }
+    },
+    {
+      "id": "tr-zollunion",
+      "abkommen": "Zollunion EU–Türkei (Beschluss Nr. 1/95 des Assoziationsrats), Angleichung der technischen Vorschriften",
+      "kurzname": "Zollunion EU–Türkei",
+      "art": "zollunion",
+      "laender": [
+        {
+          "iso3": "TUR",
+          "iso_n3": "792",
+          "name": "Türkei",
+          "name_en": "Türkiye"
+        }
+      ],
+      "abdeckung": {
+        "mvo": {
+          "stufe": "ja",
+          "begruendung": "Die Makine Emniyeti Yönetmeliği (2023/1230/AB) übernimmt die Verordnung: CE-Kennzeichnung (Art. 24–25), EU-Konformitäts- und Einbauerklärung (Art. 22–23), Konformitätsvermutung über im EU-Amtsblatt veröffentlichte harmonisierte Normen (Art. 21). Anwendung ab 20.01.2027."
+        },
+        "cra": {
+          "stufe": "nein",
+          "begruendung": "Keine türkische Umsetzung des CRA und kein Entwurf gefunden."
+        }
+      },
+      "stichtage": [
+        {
+          "datum": "2026-10-16",
+          "ereignis": "Veröffentlichung im Amtsblatt (Resmî Gazete Nr. 33402)"
+        },
+        {
+          "datum": "2027-01-20",
+          "ereignis": "Anwendung; Aufhebung der bisherigen Maschinenverordnung (2006/42/AT)"
+        }
+      ],
+      "quelle": "https://www.resmigazete.gov.tr/eskiler/2026/10/20261016-12.htm",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Türkische benannte Stellen sind mit NANDO-Nummer gelistet (Art. 34–36). Eine gemeinsame Erklärung EU–Türkei vom 27.10.2026 zur Angleichung ist nur über Presseberichte belegt.",
+      "en": {
+        "abkommen": "EU–Türkiye Customs Union (Association Council Decision No 1/95), alignment of technical legislation",
+        "kurzname": "EU–Türkiye Customs Union",
+        "abdeckung": {
+          "mvo": "The Makine Emniyeti Yönetmeliği (2023/1230/AB) transposes the regulation: CE marking (Art. 24–25), EU declaration of conformity and of incorporation (Art. 22–23), presumption of conformity via harmonised standards published in the EU Official Journal (Art. 21). Applies from 20 January 2027.",
+          "cra": "No Turkish transposition of the CRA and no draft found."
+        },
+        "stichtage": [
+          "Publication in the Official Gazette (Resmî Gazete No. 33402)",
+          "Application; repeal of the previous machinery regulation (2006/42/AT)"
+        ],
+        "hinweis": "Turkish notified bodies are listed with NANDO numbers (Art. 34–36). A joint EU–Türkiye statement of 27 October 2026 on alignment is supported only by press reports."
       }
     }
   ]
