@@ -1,0 +1,418 @@
+{
+  "schema_version": 2,
+  "stand": "2026-12-03",
+  "fokus": "Regularien mit Cybersicherheitsanforderungen, die auf industrielle Maschinen anwendbar sind",
+  "hinweis_datensatz": "Erste Prüfrunde am 2026-12-03 über amtliche Begleitseiten (EU-Kommission, Behördenseiten). Einträge mit geprueft_am = null sind noch nicht vollständig gegen die Primärquelle verifiziert. Einträge mit anwendbarkeit_industriemaschinen = nein bleiben zur Nachvollziehbarkeit im Datensatz, werden aber nicht dargestellt.",
+  "regelungen": [
+    {
+      "id": "eu-cra",
+      "name": "Verordnung (EU) 2024/2847 (Cyber Resilience Act)",
+      "kurzname": "CRA",
+      "jurisdiktion": "Europäische Union",
+      "laender": [
+        { "iso3": "AUT", "iso_n3": "040", "name": "Österreich" },
+        { "iso3": "BEL", "iso_n3": "056", "name": "Belgien" },
+        { "iso3": "BGR", "iso_n3": "100", "name": "Bulgarien" },
+        { "iso3": "HRV", "iso_n3": "191", "name": "Kroatien" },
+        { "iso3": "CYP", "iso_n3": "196", "name": "Zypern" },
+        { "iso3": "CZE", "iso_n3": "203", "name": "Tschechien" },
+        { "iso3": "DNK", "iso_n3": "208", "name": "Dänemark" },
+        { "iso3": "EST", "iso_n3": "233", "name": "Estland" },
+        { "iso3": "FIN", "iso_n3": "246", "name": "Finnland" },
+        { "iso3": "FRA", "iso_n3": "250", "name": "Frankreich" },
+        { "iso3": "DEU", "iso_n3": "276", "name": "Deutschland" },
+        { "iso3": "GRC", "iso_n3": "300", "name": "Griechenland" },
+        { "iso3": "HUN", "iso_n3": "348", "name": "Ungarn" },
+        { "iso3": "IRL", "iso_n3": "372", "name": "Irland" },
+        { "iso3": "ITA", "iso_n3": "380", "name": "Italien" },
+        { "iso3": "LVA", "iso_n3": "428", "name": "Lettland" },
+        { "iso3": "LTU", "iso_n3": "440", "name": "Litauen" },
+        { "iso3": "LUX", "iso_n3": "442", "name": "Luxemburg" },
+        { "iso3": "MLT", "iso_n3": "470", "name": "Malta" },
+        { "iso3": "NLD", "iso_n3": "528", "name": "Niederlande" },
+        { "iso3": "POL", "iso_n3": "616", "name": "Polen" },
+        { "iso3": "PRT", "iso_n3": "620", "name": "Portugal" },
+        { "iso3": "ROU", "iso_n3": "642", "name": "Rumänien" },
+        { "iso3": "SVK", "iso_n3": "703", "name": "Slowakei" },
+        { "iso3": "SVN", "iso_n3": "705", "name": "Slowenien" },
+        { "iso3": "ESP", "iso_n3": "724", "name": "Spanien" },
+        { "iso3": "SWE", "iso_n3": "752", "name": "Schweden" }
+      ],
+      "status": "in_kraft",
+      "verbindlichkeit": "pflicht",
+      "anwendbarkeit_industriemaschinen": "ja",
+      "begruendung_anwendbarkeit": "Gilt für alle Produkte mit digitalen Elementen unabhängig vom Einsatzbereich, also auch für Maschinen mit Steuerungen, Software und Netzwerkschnittstellen sowie für deren Komponenten.",
+      "geltungsbereich": "Alle Produkte mit digitalen Elementen (Hard- und Software), die auf dem EU-Markt bereitgestellt werden, mit Ausnahmen für sektoral geregelte Produkte.",
+      "kernpflichten": [
+        "Grundlegende Cybersicherheitsanforderungen (Anhang I)",
+        "Schwachstellenbehandlung über den Supportzeitraum",
+        "Meldung aktiv ausgenutzter Schwachstellen und schwerwiegender Vorfälle",
+        "Konformitätsbewertung und CE-Kennzeichnung"
+      ],
+      "stichtage": [
+        { "datum": "2024-12-10", "ereignis": "Inkrafttreten" },
+        { "datum": "2026-06-11", "ereignis": "Kapitel IV (notifizierte Stellen, Art. 35–51) gilt" },
+        { "datum": "2026-09-11", "ereignis": "Meldepflichten (Art. 14) gelten" },
+        { "datum": "2027-12-11", "ereignis": "Volle Anwendung" }
+      ],
+      "quelle": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Stichtage geprüft über die Seiten der EU-Kommission (digital-strategy.ec.europa.eu, CRA Implementation und CRA Reporting). Das Digital-Omnibus-Verfahren 2025/0360(COD) zur gemeinsamen Vorfallmeldung ist noch nicht abgeschlossen und könnte die Meldewege ändern. Zusammenspiel mit der Maschinenverordnung (EU) 2023/1230 sowie Übernahme in das EWR-Abkommen separat prüfen."
+    },
+    {
+      "id": "eu-mvo",
+      "name": "Verordnung (EU) 2023/1230 (Maschinenverordnung)",
+      "kurzname": "Maschinenverordnung",
+      "jurisdiktion": "Europäische Union",
+      "laender": [
+        { "iso3": "AUT", "iso_n3": "040", "name": "Österreich" },
+        { "iso3": "BEL", "iso_n3": "056", "name": "Belgien" },
+        { "iso3": "BGR", "iso_n3": "100", "name": "Bulgarien" },
+        { "iso3": "HRV", "iso_n3": "191", "name": "Kroatien" },
+        { "iso3": "CYP", "iso_n3": "196", "name": "Zypern" },
+        { "iso3": "CZE", "iso_n3": "203", "name": "Tschechien" },
+        { "iso3": "DNK", "iso_n3": "208", "name": "Dänemark" },
+        { "iso3": "EST", "iso_n3": "233", "name": "Estland" },
+        { "iso3": "FIN", "iso_n3": "246", "name": "Finnland" },
+        { "iso3": "FRA", "iso_n3": "250", "name": "Frankreich" },
+        { "iso3": "DEU", "iso_n3": "276", "name": "Deutschland" },
+        { "iso3": "GRC", "iso_n3": "300", "name": "Griechenland" },
+        { "iso3": "HUN", "iso_n3": "348", "name": "Ungarn" },
+        { "iso3": "IRL", "iso_n3": "372", "name": "Irland" },
+        { "iso3": "ITA", "iso_n3": "380", "name": "Italien" },
+        { "iso3": "LVA", "iso_n3": "428", "name": "Lettland" },
+        { "iso3": "LTU", "iso_n3": "440", "name": "Litauen" },
+        { "iso3": "LUX", "iso_n3": "442", "name": "Luxemburg" },
+        { "iso3": "MLT", "iso_n3": "470", "name": "Malta" },
+        { "iso3": "NLD", "iso_n3": "528", "name": "Niederlande" },
+        { "iso3": "POL", "iso_n3": "616", "name": "Polen" },
+        { "iso3": "PRT", "iso_n3": "620", "name": "Portugal" },
+        { "iso3": "ROU", "iso_n3": "642", "name": "Rumänien" },
+        { "iso3": "SVK", "iso_n3": "703", "name": "Slowakei" },
+        { "iso3": "SVN", "iso_n3": "705", "name": "Slowenien" },
+        { "iso3": "ESP", "iso_n3": "724", "name": "Spanien" },
+        { "iso3": "SWE", "iso_n3": "752", "name": "Schweden" }
+      ],
+      "status": "verabschiedet",
+      "verbindlichkeit": "pflicht",
+      "anwendbarkeit_industriemaschinen": "ja",
+      "begruendung_anwendbarkeit": "Gilt unmittelbar für Maschinen und zugehörige Produkte; enthält erstmals Sicherheits- und Gesundheitsschutzanforderungen gegen Korrumpierung und an die Sicherheit von Steuerungen.",
+      "geltungsbereich": "Maschinen, auswechselbare Ausrüstungen, Sicherheitsbauteile und weitere zugehörige Produkte, die in der EU in Verkehr gebracht werden.",
+      "kernpflichten": [
+        "Schutz gegen Korrumpierung, auch durch böswillige Dritte (Anhang III, Nr. 1.1.9)",
+        "Sicherheit und Zuverlässigkeit von Steuerungen (Anhang III, Nr. 1.2.1)",
+        "Aufzeichnung von Eingriffen in sicherheitsrelevante Software"
+      ],
+      "stichtage": [
+        { "datum": "2023-07-19", "ereignis": "Inkrafttreten" },
+        { "datum": "2027-01-20", "ereignis": "Anwendung, Ablösung der Maschinenrichtlinie 2006/42/EG" }
+      ],
+      "quelle": "https://eur-lex.europa.eu/eli/reg/2023/1230/oj",
+      "geprueft_am": null,
+      "hinweis": "Stichtage bestätigt über EU-OSHA. Wortlaut von Anhang III Nr. 1.1.9 und 1.2.1 bisher nur über Sekundärquellen (UL) belegt, gegen den Verordnungstext verifizieren. Geändert durch VO (EU) 2026/1744 (Digital Omnibus on AI, in Kraft seit 27.07.2026): Die Kommission soll Anhang III per delegiertem Rechtsakt um KI-bezogene Sicherheitsanforderungen ergänzen; der Anwendungsbeginn 20.01.2027 bleibt nach den Quellen unverändert."
+    },
+    {
+      "id": "jp-jcstar",
+      "name": "JC-STAR (Japan Cyber-Security Technical Assessment Requirements)",
+      "kurzname": "JC-STAR",
+      "jurisdiktion": "Japan",
+      "laender": [
+        { "iso3": "JPN", "iso_n3": "392", "name": "Japan" }
+      ],
+      "status": "freiwillig",
+      "verbindlichkeit": "freiwillig",
+      "anwendbarkeit_industriemaschinen": "teilweise",
+      "begruendung_anwendbarkeit": "IPA nennt als Ziel eine breite Palette internetfähiger IoT-Produkte; die Stufen STAR-3/4 sind ausdrücklich für kritische Systeme von Behörden, KRITIS-Betreibern und Großunternehmen vorgesehen. Eine Ausnahme für Industrieprodukte wurde nicht gefunden. Erfasst sein können vernetzte Komponenten (z. B. Gateways, Steuerungen), nicht die Maschine als Ganzes.",
+      "geltungsbereich": "IoT-Produkte, Konformitätslabel mit mehreren Sicherheitsstufen (★1–★4).",
+      "kernpflichten": [
+        "Erfüllung stufenspezifischer Sicherheitsanforderungen",
+        "Label-Registrierung bei IPA"
+      ],
+      "stichtage": [
+        { "datum": "2024-09-30", "ereignis": "Start des Schemes" },
+        { "datum": "2025-03-25", "ereignis": "Antragsannahme für STAR-1" },
+        { "datum": "2026-06-01", "ereignis": "Gegenseitige Anerkennung mit Singapur CLS" },
+        { "datum": "2026-09-02", "ereignis": "STAR-3-Anforderungen für Netzwerkgeräte und -kameras veröffentlicht (vorläufig)" }
+      ],
+      "quelle": "https://www.ipa.go.jp/en/security/jc-star/index.html",
+      "geprueft_am": null,
+      "hinweis": "Geltungsbereich und Ausnahmen im Scheme-Dokument JSS-01 noch nicht ausgewertet (die japanische Fassung ist maßgeblich). STAR-2 und STAR-4 in Vorbereitung."
+    },
+    {
+      "id": "ch-csg",
+      "name": "Cybersicherheitsgesetz (CSG), geplant",
+      "kurzname": "Cybersicherheitsgesetz",
+      "jurisdiktion": "Schweiz",
+      "laender": [
+        { "iso3": "CHE", "iso_n3": "756", "name": "Schweiz" }
+      ],
+      "status": "entwurf",
+      "verfahrensstand": "Bundesrat hat am 25.09.2026 das VBS beauftragt, bis Juni 2027 eine Vernehmlassungsvorlage auszuarbeiten.",
+      "verbindlichkeit": "pflicht",
+      "anwendbarkeit_industriemaschinen": "ja",
+      "begruendung_anwendbarkeit": "Soll sich am EU-CRA orientieren und verbindliche Anforderungen an Hersteller, Importeure und Händler von Soft- und Hardwareprodukten mit digitalen Elementen stellen; damit wären nach Ankündigung auch Maschinen mit digitalen Elementen erfasst.",
+      "geltungsbereich": "Produkte mit digitalen Elementen (geplant); zusätzlich Schutz besonders wichtiger Daten und Pflichten für Hosting- und Cloud-Anbieter.",
+      "kernpflichten": [
+        "Verbindliche Anforderungen an Hersteller, Importeure und Händler von Soft- und Hardware (geplant)",
+        "Grundlagen für Marktüberwachung und Vertriebsverbot unsicherer Produkte (geplant)",
+        "Verlagerung der Meldepflicht für Cyberangriffe auf kritische Infrastrukturen aus dem ISG"
+      ],
+      "stichtage": [
+        { "datum": "2025-08-20", "ereignis": "Erster Auftrag des Bundesrats zur Cyberresilienz digitaler Produkte (Motion 24.3810)" },
+        { "datum": "2026-09-25", "ereignis": "Bundesrat beauftragt VBS mit Vernehmlassungsvorlage für das CSG" }
+      ],
+      "quelle": "https://www.admin.ch/de/newnsb/zX9oNK8tuI-Z",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Führt die Motionen 24.3810 (Produkte), 23.3002 (Daten) und 25.3011 (Cloud) in einem Erlass zusammen. Der ursprüngliche Zeitplan (Vorlage bis Herbst 2026, Mitteilung vom 20.08.2025) ist überholt. Sektorielle Regeln (z. B. Fernmeldegesetz) bleiben bestehen."
+    },
+    {
+      "id": "ch-maschv",
+      "name": "Totalrevision der Maschinenverordnung (MaschV, SR 819.14)",
+      "kurzname": "MaschV-Revision",
+      "jurisdiktion": "Schweiz",
+      "laender": [
+        { "iso3": "CHE", "iso_n3": "756", "name": "Schweiz" }
+      ],
+      "status": "entwurf",
+      "verfahrensstand": "Vernehmlassung im September 2025 eröffnet; Verabschiedung durch den Bundesrat noch nicht bestätigt.",
+      "verbindlichkeit": "pflicht",
+      "anwendbarkeit_industriemaschinen": "ja",
+      "begruendung_anwendbarkeit": "Angleichung an die EU-Maschinenverordnung (EU) 2023/1230, um die Gleichwertigkeit für das Abkommen über die gegenseitige Anerkennung (MRA) mit der EU zu sichern; übernimmt damit voraussichtlich auch deren Anforderungen gegen Korrumpierung und an Steuerungen.",
+      "geltungsbereich": "Maschinen und zugehörige Produkte, die in der Schweiz in Verkehr gebracht werden.",
+      "kernpflichten": [
+        "Gleichwertige Anforderungen wie die EU-Maschinenverordnung (voraussichtlich inkl. Cybersicherheitsanforderungen)",
+        "Konformitätsbewertung durch eine Drittstelle neu für sechs Maschinenkategorien"
+      ],
+      "stichtage": [
+        { "datum": "2025-09-19", "ereignis": "Vernehmlassung eröffnet" }
+      ],
+      "quelle": "https://www.seco.admin.ch/de/newnsb/Vw47o_OIAjefyvEdNuC0o",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Verabschiedung durch den Bundesrat und Inkrafttreten sind auf den SECO-Seiten nicht ersichtlich; auf Fedlex (SR 819.14) bzw. im Bundesblatt nachverfolgen. Ziel ist die Aktualisierung des MRA (SR 0.946.526.81)."
+    },
+    {
+      "id": "eea-cra",
+      "name": "Übernahme des Cyber Resilience Act in das EWR-Abkommen",
+      "kurzname": "CRA (EWR-Übernahme)",
+      "jurisdiktion": "EWR/EFTA-Staaten",
+      "laender": [
+        { "iso3": "NOR", "iso_n3": "578", "name": "Norwegen" },
+        { "iso3": "ISL", "iso_n3": "352", "name": "Island" },
+        { "iso3": "LIE", "iso_n3": "438", "name": "Liechtenstein" }
+      ],
+      "status": "entwurf",
+      "verfahrensstand": "Von den EWR/EFTA-Staaten in Prüfung; noch kein Beschluss des Gemeinsamen EWR-Ausschusses.",
+      "verbindlichkeit": "pflicht",
+      "anwendbarkeit_industriemaschinen": "ja",
+      "begruendung_anwendbarkeit": "Übernahme des CRA, der für alle Produkte mit digitalen Elementen gilt, also auch für Maschinen mit digitalen Elementen.",
+      "geltungsbereich": "Wie CRA: alle Produkte mit digitalen Elementen.",
+      "kernpflichten": [
+        "Wie CRA (nach Übernahme)"
+      ],
+      "stichtage": [],
+      "quelle": "https://www.efta.int/eea-lex/32024R2847",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Norwegen bereitet bereits die Aufhebung der RED-Cybersicherheitsverordnung (EU) 2022/30 wegen des CRA vor (EØS-notat, Juni 2026). Die Maschinenverordnung ist bereits übernommen, siehe Eintrag eea-mvo."
+    },
+    {
+      "id": "eea-mvo",
+      "name": "Übernahme der Maschinenverordnung (EU) 2023/1230 in das EWR-Abkommen",
+      "kurzname": "Maschinenverordnung (EWR)",
+      "jurisdiktion": "EWR/EFTA-Staaten",
+      "laender": [
+        { "iso3": "NOR", "iso_n3": "578", "name": "Norwegen" },
+        { "iso3": "ISL", "iso_n3": "352", "name": "Island" },
+        { "iso3": "LIE", "iso_n3": "438", "name": "Liechtenstein" }
+      ],
+      "status": "verabschiedet",
+      "verbindlichkeit": "pflicht",
+      "anwendbarkeit_industriemaschinen": "ja",
+      "begruendung_anwendbarkeit": "Übernahme der EU-Maschinenverordnung, die unmittelbar für Maschinen gilt und Anforderungen gegen Korrumpierung und an Steuerungen enthält.",
+      "geltungsbereich": "Wie EU-Maschinenverordnung: Maschinen und zugehörige Produkte.",
+      "kernpflichten": [
+        "Wie EU-Maschinenverordnung (nach Inkrafttreten des Beschlusses)"
+      ],
+      "stichtage": [
+        { "datum": "2025-07-11", "ereignis": "Beschluss Nr. 171/2025 des Gemeinsamen EWR-Ausschusses" },
+        { "datum": "2025-11-06", "ereignis": "Veröffentlichung des Beschlusses (ABl. L 2025/2107)" }
+      ],
+      "quelle": "https://www.efta.int/eea-lex/32023R1230",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Inkrafttreten des Beschlusses steht noch aus, bis Island, Liechtenstein bzw. Norwegen ihre verfassungsrechtlichen Anforderungen erfüllt haben (Art. 103 EWR-Abkommen)."
+    },
+    {
+      "id": "gb-machinery",
+      "name": "Aktualisierung der Supply of Machinery (Safety) Regulations 2008",
+      "kurzname": "UK-Maschinenrecht",
+      "jurisdiktion": "Vereinigtes Königreich",
+      "laender": [
+        { "iso3": "GBR", "iso_n3": "826", "name": "Vereinigtes Königreich" }
+      ],
+      "status": "entwurf",
+      "verfahrensstand": "Regierungsantwort vom 25.02.2026 kündigt an, die Regulations 2008 mit Maßnahmen ähnlich der EU-Maschinenverordnung zu aktualisieren und die CE-Anerkennung fortzuführen, „when Parliamentary time allows“; Rechtstext noch nicht veröffentlicht.",
+      "verbindlichkeit": "pflicht",
+      "anwendbarkeit_industriemaschinen": "teilweise",
+      "begruendung_anwendbarkeit": "Betrifft Maschinen direkt. Die Regierung nennt Cybersicherheit nur als „emerging challenge“; ob die Anforderungen der EU-Maschinenverordnung gegen Korrumpierung und an Steuerungen übernommen werden, ist offen. Eine vollständige Angleichung an die EU hält die Regierung für nicht möglich.",
+      "geltungsbereich": "Maschinen, die in Großbritannien in Verkehr gebracht werden.",
+      "kernpflichten": [
+        "Maßnahmen ähnlich der EU-Maschinenverordnung, auf den britischen Markt zugeschnitten (geplant)"
+      ],
+      "stichtage": [
+        { "datum": "2025-07-28", "ereignis": "Call for Evidence zum Maschinenrecht gestartet (bis 20.10.2025)" },
+        { "datum": "2026-02-25", "ereignis": "Regierungsantwort auf den Call for Evidence" }
+      ],
+      "quelle": "https://www.gov.uk/government/calls-for-evidence/machinery-safety-legislation-call-for-evidence/outcome/government-response-to-the-call-for-evidence-on-machinery-safety-legislation",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Für Nordirland (Windsor Framework) sollte die Gesetzgebung bis Oktober 2026 ins Parlament eingebracht werden; ob das geschehen ist, ist offen."
+    },
+    {
+      "id": "gb-ecd",
+      "name": "Cyber Security of Enterprise Connected Devices",
+      "kurzname": "Enterprise Connected Devices",
+      "jurisdiktion": "Vereinigtes Königreich",
+      "laender": [
+        { "iso3": "GBR", "iso_n3": "826", "name": "Vereinigtes Königreich" }
+      ],
+      "status": "entwurf",
+      "verfahrensstand": "Regierungsantwort vom 08.04.2026: Code of Practice wird überarbeitet; gesetzliche Maßnahmen und ein Zertifizierungsschema werden geprüft. Vor einem Gesetz ist eine formelle Konsultation vorgesehen.",
+      "verbindlichkeit": "freiwillig",
+      "anwendbarkeit_industriemaschinen": "zu_pruefen",
+      "begruendung_anwendbarkeit": "Erfasst Geräte, die Organisationen zur Verarbeitung oder Speicherung von Unternehmensdaten nutzen (bewusst weit gefasst). Industrie-, OT-Geräte und Maschinen werden weder ein- noch ausgeschlossen.",
+      "geltungsbereich": "Vernetzte Geräte für den Unternehmenseinsatz.",
+      "kernpflichten": [
+        "Code of Practice for Enterprise Connected Device Security (freiwillig)"
+      ],
+      "stichtage": [
+        { "datum": "2026-04-08", "ereignis": "Regierungsantwort auf den Call for Views" }
+      ],
+      "quelle": "https://www.gov.uk/government/calls-for-evidence/call-for-views-on-enterprise-connected-device-security/outcome/government-response-to-the-call-for-views-on-enterprise-connected-device-security",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Die Regierung will die Normungsarbeit zum EU-CRA abwarten und prüft eine Ausweitung des Geltungsbereichs."
+    },
+    {
+      "id": "tr-mvo",
+      "name": "Makine Emniyeti Yönetmeliği (2023/1230/AB)",
+      "kurzname": "Maschinensicherheitsverordnung",
+      "jurisdiktion": "Türkei",
+      "laender": [
+        { "iso3": "TUR", "iso_n3": "792", "name": "Türkei" }
+      ],
+      "status": "verabschiedet",
+      "verbindlichkeit": "pflicht",
+      "anwendbarkeit_industriemaschinen": "ja",
+      "begruendung_anwendbarkeit": "Übernahme der EU-Maschinenverordnung (EU) 2023/1230 in türkisches Recht (Zollunion); gilt unmittelbar für Maschinen.",
+      "geltungsbereich": "Maschinen und zugehörige Produkte, die in der Türkei in Verkehr gebracht werden.",
+      "kernpflichten": [
+        "Anforderungen entsprechend der EU-Maschinenverordnung (Cybersicherheitsanforderungen am Volltext zu prüfen)"
+      ],
+      "stichtage": [
+        { "datum": "2026-10-16", "ereignis": "Veröffentlichung im Amtsblatt (Resmî Gazete Nr. 33402)" },
+        { "datum": "2027-01-20", "ereignis": "Anwendung der übrigen Bestimmungen (Art. 52, zu verifizieren)" }
+      ],
+      "quelle": "https://www.resmigazete.gov.tr/eskiler/2026/10/20261016-12.htm",
+      "geprueft_am": null,
+      "hinweis": "Ministerium und Amtsblatt-Nr. bestätigt. Anwendungsbeginn, Aufhebung der Verordnung 2006/42/AT und Übernahme von Anhang III Nr. 1.1.9/1.2.1 nur aus Zusammenfassung; Anhänge prüfen: https://www.resmigazete.gov.tr/eskiler/2026/10/20261016-12-1.pdf"
+    },
+    {
+      "id": "gb-psti",
+      "name": "Product Security and Telecommunications Infrastructure Act 2022 (PSTI)",
+      "kurzname": "PSTI",
+      "jurisdiktion": "Vereinigtes Königreich",
+      "laender": [
+        { "iso3": "GBR", "iso_n3": "826", "name": "Vereinigtes Königreich" }
+      ],
+      "status": "in_kraft",
+      "verbindlichkeit": "pflicht",
+      "anwendbarkeit_industriemaschinen": "nein",
+      "begruendung_anwendbarkeit": "Erfasst nur vernetzbare Verbraucherprodukte, Industrieprodukte grundsätzlich nicht.",
+      "geltungsbereich": "Vernetzbare Verbraucherprodukte (Consumer Connectable Products).",
+      "kernpflichten": [
+        "Verbot universeller Standardpasswörter",
+        "Kontaktstelle für Schwachstellenmeldungen",
+        "Angabe des Mindestzeitraums für Sicherheitsupdates"
+      ],
+      "stichtage": [
+        { "datum": "2024-04-29", "ereignis": "Produktsicherheitsregime in Kraft" }
+      ],
+      "quelle": "https://www.legislation.gov.uk/ukpga/2022/46/contents",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Anforderungen in den Product Security (Security Requirements for Relevant Connectable Products) Regulations 2023, SI 2023/1007: https://www.legislation.gov.uk/uksi/2023/1007"
+    },
+    {
+      "id": "au-csa",
+      "name": "Cyber Security Act 2024, Part 2 (Security standards for smart devices)",
+      "kurzname": "Cyber Security Act",
+      "jurisdiktion": "Australien",
+      "laender": [
+        { "iso3": "AUS", "iso_n3": "036", "name": "Australien" }
+      ],
+      "status": "in_kraft",
+      "verbindlichkeit": "pflicht",
+      "anwendbarkeit_industriemaschinen": "nein",
+      "begruendung_anwendbarkeit": "Smart-Device-Standards richten sich an Verbraucherprodukte.",
+      "geltungsbereich": "Vernetzbare Verbraucherprodukte (Smart Devices), Anforderungen über Rules/Standards festgelegt.",
+      "kernpflichten": [
+        "Mindestsicherheitsstandards für Smart Devices",
+        "Statement of Compliance durch Hersteller/Lieferanten"
+      ],
+      "stichtage": [
+        { "datum": "2024-11-29", "ereignis": "Gesetz verkündet (Royal Assent)" },
+        { "datum": "2026-03-04", "ereignis": "Smart-Device-Standard gilt für ab diesem Tag hergestellte Geräte" }
+      ],
+      "quelle": "https://www.homeaffairs.gov.au/about-us/our-portfolios/cyber-security/security-standards-for-smart-devices",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Gilt für Geräte für den persönlichen oder häuslichen Gebrauch. Rechtsgrundlage: Cyber Security (Security Standards for Smart Devices) Rules 2025, F2025L00276."
+    },
+    {
+      "id": "us-ctm",
+      "name": "U.S. Cyber Trust Mark (FCC IoT Labeling Program)",
+      "kurzname": "Cyber Trust Mark",
+      "jurisdiktion": "Vereinigte Staaten",
+      "laender": [
+        { "iso3": "USA", "iso_n3": "840", "name": "Vereinigte Staaten" }
+      ],
+      "status": "freiwillig",
+      "verbindlichkeit": "freiwillig",
+      "anwendbarkeit_industriemaschinen": "nein",
+      "begruendung_anwendbarkeit": "Freiwilliges Label für drahtlose IoT-Verbraucherprodukte.",
+      "geltungsbereich": "Drahtlose IoT-Verbraucherprodukte, freiwilliges Label.",
+      "kernpflichten": [
+        "Prüfung gegen NIST-basierte Kriterien durch akkreditierte Stellen",
+        "Label mit QR-Code zu Supportzeitraum und Sicherheitsinformationen"
+      ],
+      "stichtage": [
+        { "datum": "2024-03-14", "ereignis": "Programm durch FCC beschlossen" },
+        { "datum": "2025-01-07", "ereignis": "Programmstart angekündigt" },
+        { "datum": "2025-12-19", "ereignis": "Rückzug von UL Solutions als Lead Administrator (FCC DA 26-18)" }
+      ],
+      "quelle": "https://www.fcc.gov/CyberTrustMark",
+      "geprueft_am": null,
+      "hinweis": "Programm nicht stabil: seit Oktober 2026 läuft ein FCC-Konsultationsverfahren zur Umsetzung. Neuer Lead Administrator nur aus einer Quelle bekannt, daher nicht übernommen."
+    },
+    {
+      "id": "sg-cls",
+      "name": "Cybersecurity Labelling Scheme (CLS)",
+      "kurzname": "CLS",
+      "jurisdiktion": "Singapur",
+      "laender": [
+        { "iso3": "SGP", "iso_n3": "702", "name": "Singapur" }
+      ],
+      "status": "freiwillig",
+      "verbindlichkeit": "teilweise_pflicht",
+      "anwendbarkeit_industriemaschinen": "nein",
+      "begruendung_anwendbarkeit": "Richtet sich an Verbraucher-IoT-Geräte. Ein separates Schema für Medizingeräte bzw. andere Sektoren gesondert prüfen.",
+      "geltungsbereich": "Verbraucher-IoT-Geräte, abgestufte Sicherheitslevel 1–4.",
+      "kernpflichten": [
+        "Stufenweise Anforderungen auf Basis ETSI EN 303 645",
+        "Sicherheitslabel mit Gültigkeitszeitraum"
+      ],
+      "stichtage": [
+        { "datum": "2020-10-07", "ereignis": "Start des Labelling Scheme" },
+        { "datum": "2026-03-02", "ereignis": "Angekündigt: Pflichtstufe für Heimrouter steigt bis Ende 2027 von Level 1 auf Level 2" }
+      ],
+      "quelle": "https://www.csa.gov.sg/our-programmes/certification-and-labelling-schemes/cybersecurity-labelling-scheme",
+      "geprueft_am": "2026-12-03",
+      "hinweis": "Freiwillig, außer für WLAN-Router (Level 1 verpflichtend nach dem Telecommunications Act)."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "cra-world-map",
+  "owner": {
+    "name": "fweyhm"
+  },
+  "metadata": {
+    "description": "Weltkarten-Dashboard zu Cybersicherheitsregularien für Industriemaschinen"
+  },
+  "plugins": [
+    {
+      "name": "cra-world-map",
+      "source": "./",
+      "description": "Kuratierter Datensatz und Weltkarten-Dashboard zu CRA-ähnlichen Regularien, die auf industrielle Maschinen anwendbar sind."
+    }
+  ]
+}

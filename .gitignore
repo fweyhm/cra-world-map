@@ -1,0 +1,13 @@
+# Erzeugte Dashboards (mit /cra-map render neu erstellen)
+dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

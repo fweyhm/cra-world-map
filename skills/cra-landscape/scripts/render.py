@@ -1,0 +1,143 @@
+"""Validiert regulations.json und rendert das CRA-Weltkarten-Dashboard.
+
+Aufruf:
+    python render.py [--data PFAD] [--out PFAD]
+"""
+import argparse
+import json
+import re
+import shutil
+import sys
+from datetime import date
+from pathlib import Path
+
+SKILL_DIR = Path(__file__).resolve().parent.parent
+PLUGIN_DIR = SKILL_DIR.parent.parent
+PLATZHALTER = "/*__CRA_DATA__*/null"
+KARTE = "countries-50m.json"  # world-atlas@2.0.2 (Natural Earth), liegt in assets/
+
+STATUS = {"in_kraft", "verabschiedet", "entwurf", "freiwillig"}
+VERBINDLICHKEIT = {"pflicht", "teilweise_pflicht", "freiwillig"}
+ANWENDBARKEIT = {"ja", "teilweise", "zu_pruefen", "nein"}
+STANDARD_FILTER = "ja,teilweise"
+PFLICHTFELDER = ["id", "name", "kurzname", "jurisdiktion", "laender", "status",
+                 "verbindlichkeit", "anwendbarkeit_industriemaschinen", "begruendung_anwendbarkeit",
+                 "geltungsbereich", "stichtage", "quelle", "geprueft_am"]
+
+
+def ist_datum(s):
+    try:
+        date.fromisoformat(s)
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+def validiere(daten):
+    fehler, warnungen = [], []
+    if not ist_datum(daten.get("stand")):
+        fehler.append("'stand' fehlt oder ist kein ISO-Datum")
+    ids = set()
+    for i, r in enumerate(daten.get("regelungen", [])):
+        ref = f"Regelung #{i + 1} ({r.get('id', '?')})"
+        for f in PFLICHTFELDER:
+            if f not in r:
+                fehler.append(f"{ref}: Feld '{f}' fehlt")
+        if r.get("id") in ids:
+            fehler.append(f"{ref}: doppelte id")
+        ids.add(r.get("id"))
+        if r.get("status") not in STATUS:
+            fehler.append(f"{ref}: ungültiger status '{r.get('status')}'")
+        if r.get("verbindlichkeit") not in VERBINDLICHKEIT:
+            fehler.append(f"{ref}: ungültige verbindlichkeit '{r.get('verbindlichkeit')}'")
+        if r.get("anwendbarkeit_industriemaschinen") not in ANWENDBARKEIT:
+            fehler.append(f"{ref}: ungültige anwendbarkeit_industriemaschinen "
+                          f"'{r.get('anwendbarkeit_industriemaschinen')}'")
+        if not str(r.get("begruendung_anwendbarkeit", "")).strip():
+            fehler.append(f"{ref}: begruendung_anwendbarkeit ist leer")
+        if r.get("status") == "entwurf" and not str(r.get("verfahrensstand", "")).strip():
+            fehler.append(f"{ref}: Bei status 'entwurf' ist 'verfahrensstand' Pflicht")
+        if not str(r.get("quelle", "")).startswith("https://"):
+            fehler.append(f"{ref}: quelle muss eine https-URL sein")
+        if r.get("geprueft_am") is not None and not ist_datum(r["geprueft_am"]):
+            fehler.append(f"{ref}: geprueft_am ist kein ISO-Datum")
+        if r.get("geprueft_am") is None:
+            warnungen.append(f"{ref}: noch nicht gegen Primärquelle geprüft")
+        for l in r.get("laender", []):
+            if not re.fullmatch(r"[A-Z]{3}", l.get("iso3", "")):
+                fehler.append(f"{ref}: ungültiger iso3 '{l.get('iso3')}'")
+            if not re.fullmatch(r"\d{3}", l.get("iso_n3", "")):
+                fehler.append(f"{ref}: ungültiger iso_n3 '{l.get('iso_n3')}' (dreistellig, String)")
+        for s in r.get("stichtage", []):
+            if not ist_datum(s.get("datum")):
+                fehler.append(f"{ref}: Stichtag mit ungültigem Datum '{s.get('datum')}'")
+    if not daten.get("regelungen"):
+        fehler.append("keine Regelungen im Datensatz")
+    return fehler, warnungen
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default=SKILL_DIR / "data" / "regulations.json", type=Path)
+    ap.add_argument("--out", default=PLUGIN_DIR / "dist" / "cra-dashboard.html", type=Path)
+    ap.add_argument("--anwendbarkeit", default=STANDARD_FILTER,
+                    help="Kommagetrennte Werte von anwendbarkeit_industriemaschinen, die angezeigt werden "
+                         f"(Standard: {STANDARD_FILTER})")
+    args = ap.parse_args()
+
+    filter_werte = {w.strip() for w in args.anwendbarkeit.split(",") if w.strip()}
+    if not filter_werte <= ANWENDBARKEIT:
+        sys.exit(f"FEHLER: unbekannte Werte für --anwendbarkeit: {sorted(filter_werte - ANWENDBARKEIT)}")
+
+    daten = json.loads(args.data.read_text(encoding="utf-8-sig"))
+    fehler, warnungen = validiere(daten)
+    for w in warnungen:
+        print(f"WARNUNG: {w}")
+    if fehler:
+        for f in fehler:
+            print(f"FEHLER: {f}", file=sys.stderr)
+        sys.exit(1)
+
+    angezeigt = [r for r in daten["regelungen"] if r["anwendbarkeit_industriemaschinen"] in filter_werte]
+    if not angezeigt:
+        sys.exit("FEHLER: nach dem Filter bleibt keine Regelung übrig")
+    daten = {
+        **daten,
+        "regelungen": angezeigt,
+        "ausgeschlossen": [
+            {k: r[k] for k in ("kurzname", "jurisdiktion", "anwendbarkeit_industriemaschinen",
+                               "begruendung_anwendbarkeit")}
+            for r in daten["regelungen"] if r["anwendbarkeit_industriemaschinen"] not in filter_werte
+        ],
+    }
+
+    vorlage = (SKILL_DIR / "assets" / "map-template.html").read_text(encoding="utf-8-sig")
+    if PLATZHALTER not in vorlage:
+        sys.exit("FEHLER: Platzhalter in der Vorlage nicht gefunden")
+    # '</' escapen, damit Daten das <script>-Tag nicht schließen können
+    json_text = json.dumps(daten, ensure_ascii=False).replace("</", "<\\/")
+    seite = vorlage.replace(PLATZHALTER, json_text)
+    karte = SKILL_DIR / "assets" / KARTE
+
+    # 1) Vollständige Seite für die lokale Ansicht
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(seite, encoding="utf-8")
+    shutil.copyfile(karte, args.out.parent / KARTE)
+
+    # 2) Artifact-Variante: ohne doctype/html/head/body, da das Artifact-Gerüst diese selbst setzt
+    art_dir = args.out.parent / "artifact"
+    art_dir.mkdir(exist_ok=True)
+    kopf = re.search(r"<head>(.*?)</head>", seite, re.S | re.I)
+    rumpf = re.search(r"<body>(.*?)</body>", seite, re.S | re.I)
+    if not (kopf and rumpf):
+        sys.exit("FEHLER: <head>/<body> in der Vorlage nicht gefunden")
+    kopf_inhalt = re.sub(r"<meta (charset|name=\"viewport\")[^>]*>\s*", "", kopf.group(1), flags=re.I)
+    (art_dir / args.out.name).write_text(kopf_inhalt.strip() + "\n" + rumpf.group(1).strip() + "\n",
+                                         encoding="utf-8")
+    shutil.copyfile(karte, art_dir / KARTE)
+    print(f"OK: {len(angezeigt)} Regelungen angezeigt, {len(daten['ausgeschlossen'])} ausgeschlossen "
+          f"(Filter: {','.join(sorted(filter_werte))}) -> {args.out}")
+
+
+if __name__ == "__main__":
+    main()

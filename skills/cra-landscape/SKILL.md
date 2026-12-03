@@ -1,0 +1,106 @@
+---
+name: cra-landscape
+description: Pflegt einen kuratierten Datensatz zu Cyber-Resilience-Act-ähnlichen Regularien weltweit, die auf industrielle Maschinen anwendbar sind, und rendert daraus ein Weltkarten-Dashboard. Verwenden, wenn nach CRA-ähnlichen Gesetzen in anderen Ländern, Cybersicherheitsanforderungen an Maschinen (z. B. Maschinenverordnung), einer Weltkarte zur Produkt-Cybersicherheitsregulierung oder /cra-map gefragt wird.
+---
+
+# CRA-Landscape
+
+Der Datensatz `data/regulations.json` ist die einzige Wahrheitsquelle. Das Dashboard wird **immer** aus dieser Datei erzeugt, nie frei aus dem Gedächtnis formuliert.
+
+## Fokus: Industriemaschinen
+Dargestellt werden nur Regelungen, die auf **industrielle Maschinen** (einschließlich ihrer Steuerungen, Software und vernetzten Komponenten) anwendbar sind. Jeder Eintrag trägt dazu:
+- `anwendbarkeit_industriemaschinen`:
+  - `ja`: gilt ausdrücklich oder unabhängig vom Einsatzbereich auch für Industriemaschinen
+  - `teilweise`: gilt nur für bestimmte Maschinen bzw. Komponenten oder nur in bestimmten Sektoren
+  - `zu_pruefen`: Anwendbarkeit unklar
+  - `nein`: gilt nur für Verbraucherprodukte oder andere Produktgruppen
+- `begruendung_anwendbarkeit`: kurze, belegbare Begründung (Pflichtfeld)
+
+Standardmäßig werden `ja` und `teilweise` dargestellt. Einträge mit `zu_pruefen` und `nein` bleiben zur Nachvollziehbarkeit im Datensatz und erscheinen im Dashboard nur in der Liste „Nicht berücksichtigte Regelungen“. Für eine Prüfansicht inklusive unklarer Fälle:
+```
+python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/render.py" --anwendbarkeit ja,teilweise,zu_pruefen
+```
+
+## Statusdefinition
+- `in_kraft`: in Kraft und zumindest teilweise anwendbar
+- `verabschiedet`: beschlossen bzw. in Kraft getreten, aber noch nicht anwendbar
+- `entwurf`: in Vorbereitung, also angekündigt, in Konsultation/Vernehmlassung oder im Gesetzgebungsverfahren. Pflichtfeld `verfahrensstand` beschreibt den aktuellen Schritt (z. B. „Vernehmlassung eröffnet 19.09.2025“). Geplante, noch nicht feststehende Termine stehen im `verfahrensstand`, nicht in `stichtage`.
+
+Das Dashboard zeigt Vorhaben mit Status `entwurf` in einem eigenen Bereich „In Vorbereitung“ und zählt die betroffenen Staaten als Kennzahl.
+- `freiwillig`: freiwilliges Programm oder Label
+
+## Grundsätze
+- **Quellenpflicht:** Jeder Eintrag hat eine `quelle` (Primärquelle). `geprueft_am` wird nur gesetzt, wenn alle Angaben gegen die Primärquelle geprüft sind, sonst bleibt es `null`. Das Dashboard markiert ungeprüfte Einträge sichtbar.
+- **Freigabe vor Schreiben:** Änderungen am Datensatz erst als Diff zeigen und nach ausdrücklicher Freigabe schreiben.
+- **Keine Rechtsberatung:** Das Dashboard ist eine Informationsübersicht. Bei Fragen zur Betroffenheit konkreter Produkte auf Rechtsabteilung bzw. Product Security / Compliance verweisen.
+- **CI:** Farben und Schriften nicht ändern (Farbschema siehe `assets/map-template.html`).
+
+## Modus Aktualisieren (`/cra-map aktualisieren`)
+Bringt Datensatz und Dashboard in einem Durchlauf auf den aktuellen Stand. Ablauf:
+
+1. **Prüfen (parallel):** Agent `regulation-researcher` im Prüfmodus beauftragen, je Jurisdiktion ein Auftrag mit den zugehörigen `id`s (z. B. EU: `eu-cra`, `eu-mvo`; Schweiz: `ch-csg`, `ch-maschv`). Alle Aufträge in einer Nachricht starten.
+2. **Suchen (parallel dazu):** Agent `regulation-scout` nach neuen Vorhaben suchen lassen.
+3. **Vorschlag bündeln:** Alle Rückmeldungen in eine Datei `${CLAUDE_PLUGIN_ROOT}/proposals/aenderungen-<YYYY-MM-DD>.json` im Format von `scripts/apply_changes.py` schreiben. Widersprüche zwischen Agenten nicht auflösen, sondern als offenen Punkt festhalten. Änderungen ohne Primärbeleg nicht aufnehmen.
+4. **Vorschau:**
+   ```
+   python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/apply_changes.py" "<vorschlag>.json"
+   ```
+   Dem Nutzer eine kompakte Tabelle zeigen (Nr., Aktion, Eintrag, Änderung, Beleg) plus offene Punkte und die Auswirkung auf Karte und Kennzahlen.
+5. **Freigabe einholen:** alle, eine Auswahl (Nummern oder ids) oder keine. Ohne ausdrückliche Freigabe nichts schreiben.
+6. **Übernehmen:**
+   ```
+   python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/apply_changes.py" "<vorschlag>.json" --anwenden [--nur 1,3,eu-cra]
+   ```
+   Das Skript validiert, setzt `stand` auf heute und schreibt nur, wenn der Datensatz gültig bleibt.
+7. **Rendern** wie im Modus Render.
+8. **Veröffentlichen:** Steht in `${CLAUDE_PLUGIN_ROOT}/publikation.json` eine `artifact_url`, das Artifact zuerst lesen (Artifact-Tool, `action: "read"`) und dann unter derselben URL neu veröffentlichen: `file_path` = `dist/artifact/cra-dashboard.html` (die Artifact-Variante ohne eigenes HTML-Gerüst), `url` = die `artifact_url`, `files` = `{"countries-50m.json": "dist/artifact/countries-50m.json"}`. Die Kartendaten müssen als Zusatzdatei mitgehen, weil die Artifact-Umgebung Datenabrufe von CDNs blockiert. Fehlt die URL, fragen, ob veröffentlicht werden soll, und die neue URL anschließend in `publikation.json` eintragen.
+9. **Abschluss:** Kurzbericht mit Anzahl übernommener Änderungen, neuen Stichtagen innerhalb von 12 Monaten, verbleibenden ungeprüften Einträgen und Link zum Dashboard.
+
+Ergibt die Prüfung keine Änderungen, nur `geprueft_am`-Bestätigungen vorschlagen und trotzdem neu rendern, damit der Datenstand aktuell ist.
+
+## Modus Render
+1. Validieren und rendern:
+   ```
+   python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/render.py" --out "<Zielordner>/cra-dashboard.html"
+   ```
+   Ohne `--out` landet die Datei unter `dist/cra-dashboard.html` im Plugin-Ordner. Zusätzlich entsteht `dist/artifact/cra-dashboard.html` für die Veröffentlichung; neben beiden liegt die Kartengrundlage `countries-50m.json`. Die lokale Ansicht braucht einen Webserver (z. B. `python -m http.server --directory dist`), weil Browser Dateien per `file://` nicht nachladen.
+2. Bricht die Validierung ab, die gemeldeten Fehler beheben (nach Freigabe) und erneut rendern.
+3. Ergebnis zeigen. Soll das Dashboard geteilt werden, die erzeugte HTML-Datei als Artifact veröffentlichen (bei erneutem Rendern dieselbe Datei erneut veröffentlichen, damit die URL bleibt).
+
+## Modus Update `<Land>`
+1. Agent `regulation-researcher` mit dem Land bzw. der Jurisdiktion beauftragen.
+2. Vorschlag mit vorhandenem Eintrag vergleichen, Diff und Belegstellen zeigen.
+3. Nach Freigabe in `regulations.json` schreiben, `stand` auf das heutige Datum setzen, dann Modus Render.
+
+## Modus Review
+Alle Einträge mit `geprueft_am` = `null` oder älter als 180 Tage auflisten, nach nächstem Stichtag sortieren und zur Prüfung vorschlagen.
+
+## Datenschema (Kurzfassung)
+```json
+{
+  "id": "eu-cra",
+  "name": "Verordnung (EU) 2024/2847 (Cyber Resilience Act)",
+  "kurzname": "CRA",
+  "jurisdiktion": "Europäische Union",
+  "laender": [{ "iso3": "DEU", "iso_n3": "276", "name": "Deutschland" }],
+  "status": "in_kraft | verabschiedet | entwurf | freiwillig",
+  "verfahrensstand": "nur bei entwurf: aktueller Verfahrensschritt",
+  "verbindlichkeit": "pflicht | teilweise_pflicht | freiwillig",
+  "anwendbarkeit_industriemaschinen": "ja | teilweise | zu_pruefen | nein",
+  "begruendung_anwendbarkeit": "Kurzbegründung",
+  "geltungsbereich": "Kurzbeschreibung",
+  "kernpflichten": ["..."],
+  "stichtage": [{ "datum": "YYYY-MM-DD", "ereignis": "..." }],
+  "quelle": "https://...",
+  "geprueft_am": "YYYY-MM-DD | null",
+  "hinweis": "optional"
+}
+```
+- `iso_n3` ist der dreistellige numerische ISO-3166-1-Code als String mit führenden Nullen (z. B. `"036"`). Die Karte ordnet Länder darüber zu.
+- Hat ein Land mehrere Regelungen, färbt die Karte nach dem stärksten Status (in_kraft > verabschiedet > entwurf > freiwillig).
+
+## Kandidaten für die Recherche (noch nicht im Datensatz)
+Schwerpunkt auf Anforderungen an Industrie- und OT-Produkte (häufig auf Basis IEC 62443):
+China (Zertifizierung kritischer Netzwerkausrüstung, Normen für industrielle Steuerungssysteme), Südkorea, Indien, Schweiz (Maschinen- und Produktrecht im Nachvollzug der EU), Norwegen/Island/Liechtenstein (EWR-Übernahme von CRA und Maschinenverordnung), Türkei (Übernahme der Maschinenverordnung), Vereinigtes Königreich (Maschinenrecht nach dem Brexit), Kanada, Brasilien, Vereinigte Arabische Emirate, Saudi-Arabien.
+
+Betreiberpflichten (z. B. NIS2, KRITIS) zählen nicht als Produktregulierung, können aber als Hinweis im Eintrag genannt werden.
