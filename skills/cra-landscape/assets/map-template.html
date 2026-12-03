@@ -115,14 +115,19 @@
     .wrap { max-width: none; padding: 0; }
     .sprache, .pdf-knopf, #ansicht, .tip, aside .leer { display: none !important; }
     .nur-druck { display: block; }
-    header { margin-bottom: 8px; padding-bottom: 6px; }
-    h1 { font-size: 18pt; }
-    .kpis { grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
-    .kpi { padding: 4px 8px; font-size: 8pt; }
-    .kpi .v { font-size: 14pt; }
+    header { margin-bottom: 4px; padding-bottom: 4px; }
+    h1 { font-size: 15pt; margin-bottom: 1px; }
+    header .sub { font-size: 8pt; }
+    .warn { margin-top: 4px; padding: 3px 8px; font-size: 8pt; border-left-width: 3px; }
+    .kpis { grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 4px; }
+    .kpi { padding: 3px 6px; border-top-width: 2px; display: flex; align-items: center; gap: 6px; }
+    .kpi .v { font-size: 12pt; white-space: nowrap; }
+    .kpi .l { font-size: 7pt; line-height: 1.2; }
     .main { display: block; }
-    .map-box { break-inside: avoid; }
-    #map { max-height: 100mm; }
+    .map-box { break-inside: avoid; background: none; }
+    #map { max-height: 125mm; }
+    .ansicht-hinweis { margin: 0 0 2px; font-size: 8pt; }
+    .legend { margin-top: 2px; font-size: 8pt; }
     aside { margin-top: 8px; break-inside: avoid; }
     aside:has(.leer) { display: none; }
     tbody tr { cursor: default; }
