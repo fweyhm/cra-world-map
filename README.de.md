@@ -40,13 +40,15 @@ claude --plugin-dir <Pfad zum geklonten Repository>
 |---|---|
 | `/cra-map land <Land>` | Alle erfassten Regelungen eines Landes als Liste mit Links zu den Quellen (z. B. `/cra-map land Schweiz`, `/cra-map land UK`, `/cra-map land DEU`) |
 | `/cra-map abkommen [mvo\|cra]` | Länder außerhalb der EU, in denen die Erfüllung von Maschinenverordnung und/oder CRA über Abkommen Marktzugang verschafft (EWR, MRA mit der Schweiz, Zollunion mit der Türkei, einseitige Anerkennung usw.). Im Dashboard auch als Kartenansicht, z. B. `?ansicht=mvo`. Fälle mit „⚖ Legal klären“ tragen eine konkrete Frage an die Rechtsabteilung (auf der Karte rot schraffiert) |
+| `/cra-map news [mvo\|cra]` | Neuigkeiten der letzten 30 Tage zu Maschinenverordnung und CRA (auch im Dashboard). Sekundärquellen wie Fachpresse sind gekennzeichnet |
+| `/cra-map news aktualisieren` | Neuigkeiten der letzten 30 Tage recherchieren und zur Freigabe vorlegen; läuft bei Bedarf auch als wöchentliche geplante Aufgabe |
 | `/cra-map pdf [regelungen\|mvo\|cra]` | Karte, Kennzahlen und Tabellen als PDF (A4 quer) über Edge/Chrome ohne Fenster exportieren. Im Dashboard gibt es dafür auch den Knopf „PDF / Drucken" |
 | `/cra-map aktualisieren` | Alle Einträge prüfen, nach neuen Vorhaben suchen, Änderungen zur Freigabe vorlegen, übernehmen, rendern und das veröffentlichte Dashboard aktualisieren |
 | `/cra-map` oder `/cra-map render` | Datensatz validieren und Dashboard erzeugen |
 | `/cra-map update <Land>` | Ein Land bzw. eine Jurisdiktion nachrecherchieren |
 | `/cra-map review` | Ungeprüfte oder veraltete Einträge auflisten |
 
-Alle Befehle gibt es auch auf Englisch: `country`, `agreements [machinery|cra]`, `agreements refresh`, `refresh`, `pdf [regulations|machinery|cra]` (`pdf`, `render`, `update`, `review` gelten in beiden Sprachen). Englische Befehle führen zu englischen Antworten. Auch die Skriptoptionen haben englische Namen, z. B. `--lang`, `--applicable-only`, `--no-details`, `--file`, `--only`, `--apply`, `--view`.
+Alle Befehle gibt es auch auf Englisch: `country`, `agreements [machinery|cra]`, `agreements refresh`, `refresh`, `news [machinery|cra]`, `news refresh`, `pdf [regulations|machinery|cra]` (`pdf`, `render`, `update`, `review` gelten in beiden Sprachen). Englische Befehle führen zu englischen Antworten. Auch die Skriptoptionen haben englische Namen, z. B. `--lang`, `--applicable-only`, `--no-details`, `--file`, `--only`, `--apply`, `--view`.
 
 Änderungen am Datensatz werden immer erst als Vorschlag gezeigt und nur nach Freigabe geschrieben.
 
@@ -66,6 +68,8 @@ Alle Befehle gibt es auch auf Englisch: `country`, `agreements [machinery|cra]`,
 | `skills/cra-landscape/scripts/list_country.py` | Länderliste mit Quellen als Markdown |
 | `skills/cra-landscape/scripts/list_agreements.py` | Anerkennung über Abkommen als Markdown |
 | `skills/cra-landscape/scripts/export_pdf.py` | PDF-Export des Dashboards |
+| `skills/cra-landscape/scripts/list_news.py` | Newsfeed als Markdown |
+| `agents/news-scout.md` | Recherche von Neuigkeiten zu Maschinenverordnung und CRA |
 | `agents/regulation-researcher.md` | Quellenbelegte Prüfung und Recherche je Jurisdiktion |
 | `agents/regulation-scout.md` | Suche nach neuen Vorhaben |
 | `proposals/` | Änderungsvorschläge je Aktualisierung |

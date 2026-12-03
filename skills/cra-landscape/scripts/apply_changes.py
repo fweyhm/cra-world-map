@@ -17,8 +17,10 @@ Format des Vorschlags / proposal format:
     {"aktion": "entfernen", "id": "vn-iot", "begruendung": "...", "belege": [...]}
   ]
 }
-Optional je Änderung: "bereich": "regelungen" (Standard) oder "anerkennungen"
-(Abkommen, über die Maschinenverordnung/CRA-Konformität in weiteren Ländern anerkannt wird).
+Optional je Änderung: "bereich": "regelungen" (Standard), "anerkennungen"
+(Abkommen, über die Maschinenverordnung/CRA-Konformität in weiteren Ländern anerkannt wird)
+oder "meldungen" (Newsfeed). Optional im Vorschlag: "meldungen_stand": "YYYY-MM-DD"
+(Ende des Recherchezeitraums für den Newsfeed; wird beim Übernehmen gesetzt).
 """
 import argparse
 import copy
@@ -32,7 +34,7 @@ from render import SKILL_DIR, meldung, validiere  # noqa: E402
 from list_country import systemsprache  # noqa: E402
 
 AKTIONEN = {"aendern", "hinzufuegen", "entfernen"}
-BEREICHE = {"regelungen", "anerkennungen"}
+BEREICHE = {"regelungen", "anerkennungen", "meldungen"}
 
 TEXTE = {
     "de": {
@@ -85,7 +87,7 @@ def abbruch(text):
 
 
 def titel(e):
-    return e.get("name") or e.get("abkommen")
+    return e.get("name") or e.get("abkommen") or e.get("titel")
 
 
 def kurz(wert, n=110):
@@ -151,6 +153,9 @@ def anwenden(daten, aenderungen, indizes):
                 zeilen.append(f"   + {titel(e)} ({e.get('art')}; MVO: {abd.get('mvo', {}).get('stufe')}, "
                               f"CRA: {abd.get('cra', {}).get('stufe')}; "
                               f"{', '.join(l.get('iso3', '?') for l in e.get('laender', []))})")
+            elif bereich == "meldungen":
+                zeilen.append(f"   + {e.get('datum')} {titel(e)} ({'/'.join(e.get('rechtsakt', []))}; "
+                              f"{e.get('herausgeber')}; {e.get('quellentyp')})")
             else:
                 zeilen.append(f"   + {titel(e)} ({e.get('status')}, "
                               f"{t('industriemaschinen')}: {e.get('anwendbarkeit_industriemaschinen')})")
@@ -184,13 +189,17 @@ def main():
     daten = json.loads(args.data.read_text(encoding="utf-8-sig"))
     vorschlag = json.loads(args.vorschlag.read_text(encoding="utf-8-sig"))
     aenderungen = vorschlag.get("aenderungen", [])
-    if not aenderungen:
+    if not aenderungen and not vorschlag.get("meldungen_stand"):
         print(t("leer"))
         return
 
-    indizes = auswahl(aenderungen, args.nur)
+    indizes = auswahl(aenderungen, args.nur) if aenderungen else []
     neu, zeilen = anwenden(daten, aenderungen, indizes)
     neu["stand"] = date.today().isoformat()
+    if vorschlag.get("meldungen_stand"):
+        # Auch ohne neue Meldungen: der Zeitraum wurde geprüft, der Feed ist aktuell
+        neu["meldungen_stand"] = vorschlag["meldungen_stand"]
+        zeilen.append(f"meldungen_stand = {neu['meldungen_stand']}")
     print("\n".join(zeilen))
 
     fehler, warnungen = validiere(neu)

@@ -40,6 +40,9 @@ EN_TEXTFELDER = ["name", "kurzname", "jurisdiktion", "begruendung_anwendbarkeit"
 ART = {"gleiches_recht", "gegenseitige_anerkennung", "zollunion", "einseitige_anerkennung",
        "konformitaetsbewertung", "assoziierung", "nationale_regelung"}
 ABDECKUNG = {"ja", "teilweise", "nein", "offen"}
+QUELLENTYP = {"primaer", "sekundaer"}
+RECHTSAKT = {"mvo", "cra"}
+MELDUNG_PFLICHT = ["id", "datum", "rechtsakt", "titel", "zusammenfassung", "herausgeber", "quelle", "quellentyp"]
 ANERKENNUNG_PFLICHT = ["id", "abkommen", "kurzname", "art", "laender", "abdeckung", "stichtage",
                        "quelle", "geprueft_am"]
 
@@ -58,6 +61,13 @@ MELDUNGEN_EN = [
     (r"abdeckung\.(\w+)\.legal_frage ist leer \(Feld weglassen oder Frage angeben\)",
      r"abdeckung.\1.legal_frage is empty (omit the field or state the question)"),
     (r"en\.legal_frage\.(\w+) fehlt", r"en.legal_frage.\1 missing"),
+    (r"^Meldung #", "News item #"),
+    (r"datum ist kein ISO-Datum", "datum is not an ISO date"),
+    (r"rechtsakt muss eine nicht leere Liste aus (.*) sein", r"rechtsakt must be a non-empty list of \1"),
+    (r"quellentyp muss eines von (.*) sein", r"quellentyp must be one of \1"),
+    (r"'meldungen_stand' ist kein ISO-Datum", "'meldungen_stand' is not an ISO date"),
+    (r"liegt nach meldungen_stand", "is after meldungen_stand"),
+    (r"en\.(titel|zusammenfassung) fehlt", r"en.\1 missing"),
     (r"bei art 'konformitaetsbewertung' genügt EU-Konformität nicht; abdeckung\.(\w+)\.stufe muss 'nein' "
      r"oder 'offen' sein \(Umfang in der Begründung nennen\)",
      r"with art 'konformitaetsbewertung' EU compliance is not enough; abdeckung.\1.stufe must be 'nein' or "
@@ -230,7 +240,40 @@ def validiere(daten):
     if not daten.get("regelungen"):
         fehler.append("keine Regelungen im Datensatz")
     validiere_anerkennungen(daten, fehler, warnungen)
+    validiere_meldungen(daten, fehler)
     return fehler, warnungen
+
+
+def validiere_meldungen(daten, fehler):
+    """Newsfeed: Meldungen zu Maschinenverordnung und CRA (Anzeige: 30 Tage bis meldungen_stand)."""
+    stand = daten.get("meldungen_stand")
+    if stand is not None and not ist_datum(stand):
+        fehler.append("'meldungen_stand' ist kein ISO-Datum")
+        stand = None
+    ids = set()
+    for i, m in enumerate(daten.get("meldungen", [])):
+        ref = f"Meldung #{i + 1} ({m.get('id', '?')})"
+        for f in MELDUNG_PFLICHT:
+            if f not in m:
+                fehler.append(f"{ref}: Feld '{f}' fehlt")
+        if m.get("id") in ids:
+            fehler.append(f"{ref}: doppelte id")
+        ids.add(m.get("id"))
+        if not ist_datum(m.get("datum")):
+            fehler.append(f"{ref}: datum ist kein ISO-Datum")
+        elif stand and m["datum"] > stand:
+            fehler.append(f"{ref}: datum {m['datum']} liegt nach meldungen_stand {stand}")
+        ra = m.get("rechtsakt")
+        if not isinstance(ra, list) or not ra or not set(ra) <= RECHTSAKT:
+            fehler.append(f"{ref}: rechtsakt muss eine nicht leere Liste aus {sorted(RECHTSAKT)} sein")
+        if m.get("quellentyp") not in QUELLENTYP:
+            fehler.append(f"{ref}: quellentyp muss eines von {sorted(QUELLENTYP)} sein")
+        if not str(m.get("quelle", "")).startswith("https://"):
+            fehler.append(f"{ref}: quelle muss eine https-URL sein")
+        en = m.get("en") or {}
+        for f in ("titel", "zusammenfassung"):
+            if not str(en.get(f, "")).strip():
+                fehler.append(f"{ref}: en.{f} fehlt")
 
 
 def main():

@@ -42,7 +42,7 @@ Das Dashboard zeigt Vorhaben mit Status `entwurf` in einem eigenen Bereich „In
 - **Länderliste:** `list_country.py` folgt der Anzeigesprache des Betriebssystems (Windows-Benutzeroberflächensprache, sonst `LANG`), überschreibbar mit `--sprache de|en` oder der Umgebungsvariablen `CRA_MAP_SPRACHE`. Im Modus Land `--sprache` passend zur Antwortsprache setzen.
 
 ## Befehle in Deutsch und Englisch
-Jeder Unterbefehl hat eine englische Variante mit gleichem Verhalten: `land` = `country`, `abkommen` = `agreements` (`mvo` = `machinery`), `aktualisieren` = `refresh`, `abkommen aktualisieren` = `agreements refresh`, `pdf regelungen` = `pdf regulations`; `pdf`, `render`, `update`, `review` gelten in beiden Sprachen. Englische Variante → auf Englisch antworten und den Skripten `--lang en` übergeben; deutsche Variante → Deutsch und `--sprache de`.
+Jeder Unterbefehl hat eine englische Variante mit gleichem Verhalten: `land` = `country`, `abkommen` = `agreements` (`mvo` = `machinery`), `aktualisieren` = `refresh`, `abkommen aktualisieren` = `agreements refresh`, `pdf regelungen` = `pdf regulations`, `news aktualisieren` = `news refresh`; `pdf`, `render`, `update`, `review` gelten in beiden Sprachen. Englische Variante → auf Englisch antworten und den Skripten `--lang en` übergeben; deutsche Variante → Deutsch und `--sprache de`.
 
 Die Skriptoptionen haben ebenfalls englische Namen:
 
@@ -117,6 +117,20 @@ Ergibt die Prüfung keine Änderungen, nur `geprueft_am`-Bestätigungen vorschla
 2. Bricht die Validierung ab, die gemeldeten Fehler beheben (nach Freigabe) und erneut rendern.
 3. Ergebnis zeigen. Soll das Dashboard geteilt werden, die erzeugte HTML-Datei als Artifact veröffentlichen (bei erneutem Rendern dieselbe Datei erneut veröffentlichen, damit die URL bleibt).
 
+## Modus News (`/cra-map news [mvo|cra]` bzw. `/cra-map news [machinery|cra]`)
+Newsfeed mit Meldungen zu Maschinenverordnung (EU) 2023/1230 und CRA (EU) 2024/2847; angezeigt werden die 30 Tage bis `meldungen_stand` (Ende des zuletzt recherchierten Zeitraums).
+- Anzeigen:
+  ```
+  python "${CLAUDE_PLUGIN_ROOT}/skills/cra-landscape/scripts/list_news.py" [--nur mvo|cra] [--tage 30] [--sprache de|en] [--datei "<pfad.md>"]
+  ```
+  Ausgabe direkt zeigen. Ist `meldungen_stand` nicht gesetzt, auf `news aktualisieren` hinweisen.
+- `news aktualisieren` / `news refresh`:
+  1. Agent `news-scout` mit dem Zeitraum beauftragen (30 Tage bis heute; liegt `meldungen_stand` länger als 30 Tage zurück, ab `meldungen_stand`).
+  2. Ergebnis als Vorschlag `proposals/news-<YYYY-MM-DD>.json` speichern: `"meldungen_stand": "<heute>"` auf oberster Ebene und je Meldung eine Änderung mit `"bereich": "meldungen"`. Auch ohne Fund den Vorschlag mit leerer Änderungsliste speichern, damit der Zeitraum als geprüft gilt.
+  3. Vorschau mit `apply_changes.py` zeigen und **auf Freigabe warten**. Nach Freigabe übernehmen, rendern und das veröffentlichte Dashboard aktualisieren (wie Modus Aktualisieren).
+- Quellen: Primärquellen (EU-Amtsblatt, Kommission, ENISA, CEN/CENELEC/ETSI, nationale Behörden) und Fachpresse/Verbände; Letztere mit `quellentyp: "sekundaer"`, im Dashboard als „Sekundärquelle“ gekennzeichnet. Dieselbe Nachricht nur einmal, bevorzugt mit Primärquelle.
+- Läuft der Modus unbeaufsichtigt (geplanter Lauf), nur Schritt 1–2 ausführen, die Vorschau ausgeben und **nichts übernehmen, committen oder veröffentlichen**.
+
 ## Modus PDF (`/cra-map pdf [regelungen|mvo|cra]` bzw. `/cra-map pdf [regulations|machinery|cra]`)
 1. Exportieren (Standardansicht `regelungen`; Ziel ohne `--datei`: `dist/cra-karte-<ansicht>-<sprache>.pdf`):
    ```
@@ -187,6 +201,19 @@ Abkommen (Bereich `anerkennungen`, gleiche Datei):
 - Deutsche Felder sind maßgeblich; `en` enthält nur die Übersetzung der Texte. Daten, Status, Codes und URLs stehen nur einmal. Fehlt eine Übersetzung, zeigt das Dashboard den deutschen Text.
 - `iso_n3` ist der dreistellige numerische ISO-3166-1-Code als String mit führenden Nullen (z. B. `"036"`). Die Karte ordnet Länder darüber zu.
 - Hat ein Land mehrere Regelungen, färbt die Karte nach dem stärksten Status (in_kraft > verabschiedet > entwurf > freiwillig).
+
+### Newsfeed (`meldungen`)
+```json
+"meldungen_stand": "YYYY-MM-DD",
+"meldungen": [{
+  "id": "YYYY-MM-DD-stichwort", "datum": "YYYY-MM-DD", "rechtsakt": ["mvo", "cra"],
+  "titel": "...", "zusammenfassung": "1–3 Sätze", "herausgeber": "...",
+  "quelle": "https://...", "quellentyp": "primaer | sekundaer",
+  "en": { "titel": "...", "zusammenfassung": "..." }
+}]
+```
+- `meldungen_stand`: Ende des zuletzt recherchierten Zeitraums; Dashboard und `list_news.py` zeigen die 30 Tage davor. `render.py` lehnt Meldungen mit Datum nach `meldungen_stand` ab.
+- Ältere Meldungen bleiben als Archiv im Datensatz (`list_news.py --tage 365`).
 
 ## Kandidaten für die Recherche (noch nicht im Datensatz)
 Schwerpunkt auf Anforderungen an Industrie- und OT-Produkte (häufig auf Basis IEC 62443):

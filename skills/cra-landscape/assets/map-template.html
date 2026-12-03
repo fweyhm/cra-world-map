@@ -98,6 +98,20 @@
   tbody tr { cursor: pointer; }
   tbody tr:hover { background: var(--surface); }
   td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .news-filter { display: inline-flex; border: 1px solid var(--border); margin: 0 0 10px; }
+  .news-filter button { font: inherit; font-size: 13px; padding: 4px 10px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
+  .news-filter button[aria-pressed="true"] { background: var(--primaer); color: #fff; }
+  .news-filter button:focus-visible { outline: 2px solid var(--akzent); outline-offset: -2px; }
+  ul.news { list-style: none; padding: 0; margin: 0; }
+  ul.news li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  ul.news .datum { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: 13px; padding-top: 2px; }
+  ul.news h3 { font-size: 15px; margin: 0 0 4px; }
+  ul.news h3 a { color: var(--text); text-decoration: none; }
+  ul.news h3 a:hover { color: var(--akzent); text-decoration: underline; }
+  ul.news p { margin: 0 0 4px; font-size: 14px; }
+  ul.news .meta { font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  ul.news .badge { font-size: 11px; padding: 1px 6px; }
+  @media (max-width: 600px) { ul.news li { grid-template-columns: 1fr; } }
   footer { margin-top: 28px; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 10px; }
   .kopf-rechts { display: flex; gap: 8px; align-items: flex-start; flex: none; }
   .pdf-knopf { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; }
@@ -183,6 +197,17 @@
     </div>
     <aside id="detail"></aside>
   </div>
+
+  <section class="tabelle" id="news-box" hidden>
+    <h2 data-i18n="newsTitel"></h2>
+    <p class="sub" id="news-sub"></p>
+    <div class="news-filter" role="group" id="news-filter">
+      <button type="button" data-filter="alle" data-i18n="newsAlle"></button>
+      <button type="button" data-filter="mvo" data-i18n="mvo"></button>
+      <button type="button" data-filter="cra" data-i18n="cra"></button>
+    </div>
+    <ul class="news" id="news-liste"></ul>
+  </section>
 
   <section class="tabelle" id="abkommen-box" hidden>
     <h2 data-i18n="abkTitel"></h2>
@@ -282,6 +307,10 @@ const T = {
     ansHinweis: { mvo: "Länder, in denen die Erfüllung der EU-Maschinenverordnung (EU) 2023/1230 über Abkommen Marktzugang verschafft.",
                   cra: "Länder, in denen die Erfüllung des Cyber Resilience Act (EU) 2024/2847 über Abkommen Marktzugang verschafft." },
     legEu: "EU (gilt unmittelbar)",
+    newsTitel: "Neuigkeiten zu Maschinenverordnung und CRA",
+    newsSub: (von, bis) => `Meldungen der letzten 30 Tage (${von} bis ${bis}). Neue Meldungen werden wöchentlich recherchiert und nach Freigabe aufgenommen.`,
+    newsAlle: "Alle", newsLeer: "Keine Meldungen in diesem Zeitraum.", newsSekundaer: "Sekundärquelle",
+    newsFilterLabel: "Meldungen filtern",
     legalMarke: "⚖ Legal klären",
     legalLeg: "Durch Legal zu klären",
     legalFrage: "Frage an Legal",
@@ -336,6 +365,10 @@ const T = {
     ansHinweis: { mvo: "Countries where compliance with the EU Machinery Regulation (EU) 2023/1230 gives market access via agreements.",
                   cra: "Countries where compliance with the Cyber Resilience Act (EU) 2024/2847 gives market access via agreements." },
     legEu: "EU (applies directly)",
+    newsTitel: "News on the Machinery Regulation and the CRA",
+    newsSub: (von, bis) => `News from the last 30 days (${von} to ${bis}). New items are researched weekly and added after approval.`,
+    newsAlle: "All", newsLeer: "No news in this period.", newsSekundaer: "Secondary source",
+    newsFilterLabel: "Filter news",
     legalMarke: "⚖ Legal review",
     legalLeg: "To be clarified by Legal",
     legalFrage: "Question for Legal",
@@ -553,6 +586,9 @@ function renderTexte() {
       `<span style="--c:var(--land-leer)">${t().stufe.nein}</span>` +
       (ABK.some(a => a.abdeckung[ANSICHT].legal_frage) ? `<span class="legal">${t().legalLeg}</span>` : "");
 
+  // Newsfeed: 30 Tage bis meldungen_stand
+  renderNews();
+
   // Anerkennung über Abkommen (Tabelle)
   document.getElementById("abkommen-box").hidden = !ABK.length;
   const tbA = document.getElementById("tbody-abk");
@@ -611,6 +647,38 @@ function renderTexte() {
 
   zeigeDetail();
 }
+
+let NEWS_FILTER = "alle";
+function renderNews() {
+  const box = document.getElementById("news-box");
+  const bis = DATA.meldungen_stand;
+  box.hidden = !bis;
+  if (!bis) return;
+  const ende = new Date(bis + "T00:00:00");
+  const start = new Date(ende); start.setDate(start.getDate() - 30);
+  const vonIso = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(start.getDate()).padStart(2, "0")}`;
+  document.getElementById("news-sub").textContent = t().newsSub(fmt(vonIso), fmt(bis));
+  const f = document.getElementById("news-filter");
+  f.setAttribute("aria-label", t().newsFilterLabel);
+  f.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === NEWS_FILTER)));
+  const liste = (DATA.meldungen || [])
+    .filter(m => m.datum >= vonIso && m.datum <= bis)
+    .filter(m => NEWS_FILTER === "alle" || m.rechtsakt.includes(NEWS_FILTER))
+    .sort((a, b) => b.datum.localeCompare(a.datum) || a.id.localeCompare(b.id));
+  const ul = document.getElementById("news-liste");
+  ul.innerHTML = liste.length ? liste.map(m => `<li>
+      <div class="datum">${fmt(m.datum)}</div>
+      <div>
+        <h3><a href="${esc(m.quelle)}" target="_blank" rel="noopener">${esc(tx(m, "titel"))}</a></h3>
+        <p>${esc(tx(m, "zusammenfassung"))}</p>
+        <div class="meta">
+          ${m.rechtsakt.map(k => `<span class="badge" style="--c:var(${k === "mvo" ? "--primaer" : "--akzent"})">${t()[k]}</span>`).join("")}
+          <span>${esc(m.herausgeber)}</span>
+          ${m.quellentyp === "sekundaer" ? `<span class="badge out">${t().newsSekundaer}</span>` : ""}
+        </div>
+      </div></li>`).join("") : `<li style="display:block" class="sub">${esc(t().newsLeer)}</li>`;
+}
+document.querySelectorAll("#news-filter button").forEach(b => b.addEventListener("click", () => { NEWS_FILTER = b.dataset.filter; renderNews(); }));
 
 function setzeAnsicht(a) {
   ANSICHT = a;
